@@ -6,7 +6,7 @@
 // no filtro, mesmo os que ainda não têm questões.
 // As questões herdadas da LAMMI são classificadas pelo tema/subtema antigo
 // (src/services/content-hierarchy.ts) e levadas ao tema novo pela tabela
-// scripts/mapa-temas-lammi.csv. Sem correspondência, ficam só na especialidade.
+// scripts/mapa-arquivos-lammi.csv (por arquivo) e scripts/mapa-temas-lammi.csv (por tema). Sem correspondência, ficam só na especialidade.
 //
 // Campos de prova (instituição, ano, finalidade, UF) são lidos do campo "source"
 // das questões (ex.: "USP R1 2025"). Questões sem "source" ficam como
@@ -69,13 +69,13 @@ const AREA_MAP = {
   'ortopedia':            ['Cirurgia', 'Ortopedia e Traumatologia'],
   'otorrinolaringologia': ['Cirurgia', 'Otorrinolaringologia'],
   'urologia':             ['Cirurgia', 'Urologia'],
-  'ginecologia':          ['Ginecologia', null],
-  'obstetricia':          ['Obstetrícia', null],
+  'ginecologia':          ['Ginecologia e Obstetrícia', null],
+  'obstetricia':          ['Ginecologia e Obstetrícia', null],
   'pediatria':            ['Pediatria', null],
   'medicina-preventiva':  ['Medicina Preventiva', null],
   'medicina-militar':     ['Cirurgia', 'Cirurgia Geral e Trauma'],
 }
-const GA_ORDER = ['Clínica Médica', 'Cirurgia', 'Ginecologia', 'Obstetrícia', 'Pediatria', 'Medicina Preventiva', 'Outros']
+const GA_ORDER = ['Clínica Médica', 'Cirurgia', 'Ginecologia e Obstetrícia', 'Pediatria', 'Medicina Preventiva', 'Outros']
 
 // ── 3. Instituições (lista pública coletada no levantamento) -> UF ────────────
 const instUF = new Map()
@@ -147,6 +147,16 @@ function lerCsv(arquivo) {
 const taxonomia = lerCsv(path.join(__dirname, 'taxonomia.csv'))
 const espDaGa = new Map() // especialidade -> grande área
 for (const t of taxonomia) espDaGa.set(t.especialidade, t.grande_area)
+function validarMapa(nome, m) {
+  if (!espDaGa.has(m.especialidade)) throw new Error(`${nome}: especialidade fora da taxonomia: ${m.especialidade}`)
+  if (m.tema && !taxonomia.some(t => t.especialidade === m.especialidade && t.tema === m.tema)) throw new Error(`${nome}: tema fora da taxonomia: ${m.especialidade} > ${m.tema}`)
+}
+// mapa por arquivo (vale primeiro): "pasta/arquivo|theme" ou "pasta/arquivo|*" -> [especialidade, tema]
+const mapaArq = new Map()
+for (const m of lerCsv(path.join(__dirname, 'mapa-arquivos-lammi.csv'))) {
+  validarMapa('mapa-arquivos-lammi.csv', m)
+  mapaArq.set(`${m.arquivo}|${m.theme}`, [m.especialidade, m.tema])
+}
 const mapa = new Map() // "pasta|tema|subtema" -> [especialidade, tema]
 for (const m of lerCsv(path.join(__dirname, 'mapa-temas-lammi.csv'))) {
   if (!espDaGa.has(m.especialidade)) throw new Error(`mapa-temas-lammi.csv: especialidade fora da taxonomia: ${m.especialidade}`)
@@ -176,7 +186,12 @@ for (const ga of GA_ORDER) {
 }
 for (const t of taxonomia) subjectIdx([t.grande_area, t.especialidade, t.tema])
 
-function assuntoDaQuestao(area, info) {
+function assuntoDaQuestao(area, info, arquivo, theme) {
+  const ma = mapaArq.get(`${arquivo}|${theme}`) || mapaArq.get(`${arquivo}|*`)
+  if (ma) {
+    const [esp, tema] = ma
+    return subjectIdx(tema ? [espDaGa.get(esp), esp, tema] : [espDaGa.get(esp), esp])
+  }
   if (info) {
     const m = mapa.get(`${area}|${info.tema}|${info.subtema ?? ''}`) || mapa.get(`${area}|${info.tema}|*`)
     if (m) {
@@ -214,7 +229,7 @@ for (const area of fs.readdirSync(qDir).sort()) {
     for (const q of qs) {
       const info = themeInfo.get(q.theme)
       if (!info) unknownThemes.add(q.theme)
-      const sIdx = assuntoDaQuestao(area, info)
+      const sIdx = assuntoDaQuestao(area, info, `${area}/${file.replace(/\.json$/, '')}`, q.theme)
       const src = parseSource(q.source)
       rows.push([
         q.id,

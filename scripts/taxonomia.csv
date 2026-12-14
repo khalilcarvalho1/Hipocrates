@@ -1,14 +1,16 @@
 codigo,grande_area,especialidade,tema
 clinica-medica.cardiologia.hipertensao-arterial,Clínica Médica,Cardiologia,Hipertensão arterial
 clinica-medica.cardiologia.insuficiencia-cardiaca,Clínica Médica,Cardiologia,Insuficiência cardíaca
-clinica-medica.cardiologia.doenca-arterial-coronariana-e-sindromes-coronarianas-agudas,Clínica Médica,Cardiologia,Doença arterial coronariana e síndromes coronarianas agudas
+clinica-medica.cardiologia.doenca-arterial-coronariana-cronica,Clínica Médica,Cardiologia,Doença arterial coronariana crônica
+clinica-medica.cardiologia.sindromes-coronarianas-agudas,Clínica Médica,Cardiologia,Síndromes coronarianas agudas
 clinica-medica.cardiologia.arritmias-e-ecg,Clínica Médica,Cardiologia,Arritmias e ECG
 clinica-medica.cardiologia.valvopatias,Clínica Médica,Cardiologia,Valvopatias
 clinica-medica.cardiologia.endocardite-infecciosa,Clínica Médica,Cardiologia,Endocardite infecciosa
-clinica-medica.cardiologia.pericardiopatias-e-miocardiopatias,Clínica Médica,Cardiologia,Pericardiopatias e miocardiopatias
+clinica-medica.cardiologia.miocardiopatias-e-miocardites,Clínica Médica,Cardiologia,Miocardiopatias e miocardites
+clinica-medica.cardiologia.pericardiopatias,Clínica Médica,Cardiologia,Pericardiopatias
 clinica-medica.cardiologia.dislipidemia-e-risco-cardiovascular,Clínica Médica,Cardiologia,Dislipidemia e risco cardiovascular
 clinica-medica.cardiologia.doencas-da-aorta,Clínica Médica,Cardiologia,Doenças da aorta
-clinica-medica.cardiologia.choque-e-parada-cardiorrespiratoria,Clínica Médica,Cardiologia,Choque e parada cardiorrespiratória
+clinica-medica.cardiologia.parada-cardiorrespiratoria-e-ressuscitacao,Clínica Médica,Cardiologia,Parada cardiorrespiratória e ressuscitação
 clinica-medica.cardiologia.semiologia-cardiovascular,Clínica Médica,Cardiologia,Semiologia cardiovascular
 clinica-medica.pneumologia.asma,Clínica Médica,Pneumologia,Asma
 clinica-medica.pneumologia.dpoc,Clínica Médica,Pneumologia,DPOC
@@ -23,6 +25,7 @@ clinica-medica.pneumologia.disturbios-do-sono,Clínica Médica,Pneumologia,Dist�
 clinica-medica.pneumologia.hipertensao-pulmonar,Clínica Médica,Pneumologia,Hipertensão pulmonar
 clinica-medica.pneumologia.bronquiectasias,Clínica Médica,Pneumologia,Bronquiectasias
 clinica-medica.pneumologia.pneumotorax-espontaneo,Clínica Médica,Pneumologia,Pneumotórax espontâneo
+clinica-medica.pneumologia.provas-de-funcao-pulmonar,Clínica Médica,Pneumologia,Provas de função pulmonar
 clinica-medica.gastroenterologia.doenca-do-refluxo-e-esofago,Clínica Médica,Gastroenterologia,Doença do refluxo e esôfago
 clinica-medica.gastroenterologia.dispepsia-h-pylori-e-ulcera,Clínica Médica,Gastroenterologia,"Dispepsia, H. pylori e úlcera"
 clinica-medica.gastroenterologia.hemorragia-digestiva,Clínica Médica,Gastroenterologia,Hemorragia digestiva
@@ -31,6 +34,7 @@ clinica-medica.gastroenterologia.diarreias-e-ma-absorcao,Clínica Médica,Gastro
 clinica-medica.gastroenterologia.pancreatites,Clínica Médica,Gastroenterologia,Pancreatites
 clinica-medica.gastroenterologia.neoplasias-do-trato-digestivo,Clínica Médica,Gastroenterologia,Neoplasias do trato digestivo
 clinica-medica.gastroenterologia.procedimentos-endoscopicos,Clínica Médica,Gastroenterologia,Procedimentos endoscópicos
+clinica-medica.gastroenterologia.sindrome-do-intestino-irritavel-e-disturbios-funcionais,Clínica Médica,Gastroenterologia,Síndrome do intestino irritável e distúrbios funcionais
 clinica-medica.hepatologia.hepatites-virais,Clínica Médica,Hepatologia,Hepatites virais
 clinica-medica.hepatologia.cirrose-e-complicacoes,Clínica Médica,Hepatologia,Cirrose e complicações
 clinica-medica.hepatologia.doenca-hepatica-gordurosa,Clínica Médica,Hepatologia,Doença hepática gordurosa
@@ -39,6 +43,7 @@ clinica-medica.hepatologia.insuficiencia-hepatica-aguda,Clínica Médica,Hepatol
 clinica-medica.hepatologia.lesoes-focais-hepaticas,Clínica Médica,Hepatologia,Lesões focais hepáticas
 clinica-medica.hepatologia.ictericias-hereditarias-nao-obstrutivas,Clínica Médica,Hepatologia,Icterícias hereditárias não obstrutivas
 clinica-medica.hepatologia.transplante-hepatico,Clínica Médica,Hepatologia,Transplante hepático
+clinica-medica.hepatologia.lesao-hepatica-induzida-por-drogas,Clínica Médica,Hepatologia,Lesão hepática induzida por drogas
 clinica-medica.nefrologia.lesao-renal-aguda,Clínica Médica,Nefrologia,Lesão renal aguda
 clinica-medica.nefrologia.doenca-renal-cronica,Clínica Médica,Nefrologia,Doença renal crônica
 clinica-medica.nefrologia.disturbios-hidroeletroliticos,Clínica Médica,Nefrologia,Distúrbios hidroeletrolíticos
@@ -46,6 +51,10 @@ clinica-medica.nefrologia.disturbios-acido-base,Clínica Médica,Nefrologia,Dist
 clinica-medica.nefrologia.glomerulopatias,Clínica Médica,Nefrologia,Glomerulopatias
 clinica-medica.nefrologia.nefrolitiase-e-infeccao-urinaria,Clínica Médica,Nefrologia,Nefrolitíase e infecção urinária
 clinica-medica.nefrologia.doencas-tubulointersticiais,Clínica Médica,Nefrologia,Doenças tubulointersticiais
+clinica-medica.nefrologia.avaliacao-da-funcao-renal-e-exame-de-urina,Clínica Médica,Nefrologia,Avaliação da função renal e exame de urina
+clinica-medica.nefrologia.nefropatia-diabetica-e-hipertensiva,Clínica Médica,Nefrologia,Nefropatia diabética e hipertensiva
+clinica-medica.nefrologia.doencas-renais-hereditarias-e-cisticas,Clínica Médica,Nefrologia,Doenças renais hereditárias e císticas
+clinica-medica.nefrologia.terapia-renal-substitutiva-e-transplante-renal,Clínica Médica,Nefrologia,Terapia renal substitutiva e transplante renal
 clinica-medica.endocrinologia.diabetes-mellitus,Clínica Médica,Endocrinologia,Diabetes mellitus
 clinica-medica.endocrinologia.emergencias-hiperglicemicas-e-hipoglicemia,Clínica Médica,Endocrinologia,Emergências hiperglicêmicas e hipoglicemia
 clinica-medica.endocrinologia.tireoide,Clínica Médica,Endocrinologia,Tireoide
@@ -68,6 +77,11 @@ clinica-medica.hematologia.sindromes-mielodisplasicas,Clínica Médica,Hematolog
 clinica-medica.hematologia.neoplasias-mieloproliferativas,Clínica Médica,Hematologia,Neoplasias mieloproliferativas
 clinica-medica.hematologia.gamopatias-monoclonais,Clínica Médica,Hematologia,Gamopatias monoclonais
 clinica-medica.hematologia.porfirias,Clínica Médica,Hematologia,Porfirias
+clinica-medica.hematologia.plaquetopenias-e-purpuras,Clínica Médica,Hematologia,Plaquetopenias e púrpuras
+clinica-medica.hematologia.coagulopatias-hereditarias,Clínica Médica,Hematologia,Coagulopatias hereditárias
+clinica-medica.hematologia.anticoagulacao,Clínica Médica,Hematologia,Anticoagulação
+clinica-medica.hematologia.aplasia-medular-e-falencias-da-medula,Clínica Médica,Hematologia,Aplasia medular e falências da medula
+clinica-medica.hematologia.alteracoes-dos-leucocitos-e-neutropenias,Clínica Médica,Hematologia,Alterações dos leucócitos e neutropenias
 clinica-medica.reumatologia.artrite-reumatoide,Clínica Médica,Reumatologia,Artrite reumatoide
 clinica-medica.reumatologia.lupus-e-colagenoses,Clínica Médica,Reumatologia,Lúpus e colagenoses
 clinica-medica.reumatologia.espondiloartrites,Clínica Médica,Reumatologia,Espondiloartrites
@@ -78,6 +92,10 @@ clinica-medica.reumatologia.fibromialgia-e-dor-cronica,Clínica Médica,Reumatol
 clinica-medica.reumatologia.artrite-septica,Clínica Médica,Reumatologia,Artrite séptica
 clinica-medica.reumatologia.sarcoidose,Clínica Médica,Reumatologia,Sarcoidose
 clinica-medica.reumatologia.amiloidose,Clínica Médica,Reumatologia,Amiloidose
+clinica-medica.reumatologia.esclerose-sistemica,Clínica Médica,Reumatologia,Esclerose sistêmica
+clinica-medica.reumatologia.sindrome-de-sjogren,Clínica Médica,Reumatologia,Síndrome de Sjögren
+clinica-medica.reumatologia.miopatias-inflamatorias,Clínica Médica,Reumatologia,Miopatias inflamatórias
+clinica-medica.reumatologia.sindrome-antifosfolipide,Clínica Médica,Reumatologia,Síndrome antifosfolípide
 clinica-medica.infectologia.hiv-aids-e-infeccoes-oportunistas,Clínica Médica,Infectologia,HIV/aids e infecções oportunistas
 clinica-medica.infectologia.arboviroses,Clínica Médica,Infectologia,Arboviroses
 clinica-medica.infectologia.sepse,Clínica Médica,Infectologia,Sepse
@@ -93,6 +111,13 @@ clinica-medica.infectologia.parasitoses-intestinais,Clínica Médica,Infectologi
 clinica-medica.infectologia.esquistossomose,Clínica Médica,Infectologia,Esquistossomose
 clinica-medica.infectologia.leishmaniose-visceral,Clínica Médica,Infectologia,Leishmaniose visceral
 clinica-medica.infectologia.infeccoes-no-imunossuprimido-sem-hiv,Clínica Médica,Infectologia,Infecções no imunossuprimido sem HIV
+clinica-medica.infectologia.leptospirose,Clínica Médica,Infectologia,Leptospirose
+clinica-medica.infectologia.malaria,Clínica Médica,Infectologia,Malária
+clinica-medica.infectologia.doenca-de-chagas,Clínica Médica,Infectologia,Doença de Chagas
+clinica-medica.infectologia.profilaxia-da-raiva,Clínica Médica,Infectologia,Profilaxia da raiva
+clinica-medica.infectologia.tetano,Clínica Médica,Infectologia,Tétano
+clinica-medica.infectologia.febre-de-origem-indeterminada,Clínica Médica,Infectologia,Febre de origem indeterminada
+clinica-medica.infectologia.riquetsioses-e-hantavirose,Clínica Médica,Infectologia,Riquetsioses e hantavirose
 clinica-medica.neurologia.acidente-vascular-cerebral,Clínica Médica,Neurologia,Acidente vascular cerebral
 clinica-medica.neurologia.cefaleias,Clínica Médica,Neurologia,Cefaleias
 clinica-medica.neurologia.epilepsia-e-crises,Clínica Médica,Neurologia,Epilepsia e crises
@@ -104,6 +129,9 @@ clinica-medica.neurologia.coma-e-rebaixamento-de-consciencia,Clínica Médica,Ne
 clinica-medica.neurologia.mielopatias,Clínica Médica,Neurologia,Mielopatias
 clinica-medica.neurologia.tumores-do-sistema-nervoso-central,Clínica Médica,Neurologia,Tumores do sistema nervoso central
 clinica-medica.neurologia.vertigem-de-origem-central,Clínica Médica,Neurologia,Vertigem de origem central
+clinica-medica.neurologia.semiologia-neurologica-e-topografia-de-lesoes,Clínica Médica,Neurologia,Semiologia neurológica e topografia de lesões
+clinica-medica.neurologia.neuropatias-perifericas,Clínica Médica,Neurologia,Neuropatias periféricas
+clinica-medica.neurologia.hipertensao-intracraniana,Clínica Médica,Neurologia,Hipertensão intracraniana
 clinica-medica.psiquiatria.transtornos-depressivos-e-bipolar,Clínica Médica,Psiquiatria,Transtornos depressivos e bipolar
 clinica-medica.psiquiatria.transtornos-de-ansiedade,Clínica Médica,Psiquiatria,Transtornos de ansiedade
 clinica-medica.psiquiatria.psicoses,Clínica Médica,Psiquiatria,Psicoses
@@ -117,6 +145,7 @@ clinica-medica.psiquiatria.transtornos-de-personalidade,Clínica Médica,Psiquia
 clinica-medica.psiquiatria.transtornos-somatoformes,Clínica Médica,Psiquiatria,Transtornos somatoformes
 clinica-medica.psiquiatria.psiquiatria-da-infancia-e-adolescencia,Clínica Médica,Psiquiatria,Psiquiatria da infância e adolescência
 clinica-medica.psiquiatria.reforma-psiquiatrica-e-rede-de-atencao-psicossocial,Clínica Médica,Psiquiatria,Reforma psiquiátrica e rede de atenção psicossocial
+clinica-medica.psiquiatria.estresse-pos-traumatico-e-transtornos-de-adaptacao,Clínica Médica,Psiquiatria,Estresse pós-traumático e transtornos de adaptação
 clinica-medica.dermatologia.lesoes-elementares,Clínica Médica,Dermatologia,Lesões elementares
 clinica-medica.dermatologia.dermatoses-inflamatorias,Clínica Médica,Dermatologia,Dermatoses inflamatórias
 clinica-medica.dermatologia.infeccoes-de-pele,Clínica Médica,Dermatologia,Infecções de pele
@@ -126,18 +155,26 @@ clinica-medica.dermatologia.farmacodermias,Clínica Médica,Dermatologia,Farmaco
 clinica-medica.dermatologia.psoriase,Clínica Médica,Dermatologia,Psoríase
 clinica-medica.dermatologia.eczemas-e-dermatites,Clínica Médica,Dermatologia,Eczemas e dermatites
 clinica-medica.dermatologia.dermatoses-bolhosas-autoimunes,Clínica Médica,Dermatologia,Dermatoses bolhosas autoimunes
+clinica-medica.dermatologia.acne-e-rosacea,Clínica Médica,Dermatologia,Acne e rosácea
+clinica-medica.dermatologia.micoses-superficiais,Clínica Médica,Dermatologia,Micoses superficiais
+clinica-medica.dermatologia.urticaria-e-angioedema,Clínica Médica,Dermatologia,Urticária e angioedema
 clinica-medica.oncologia.rastreamento-de-cancer,Clínica Médica,Oncologia,Rastreamento de câncer
 clinica-medica.oncologia.emergencias-oncologicas,Clínica Médica,Oncologia,Emergências oncológicas
 clinica-medica.oncologia.sindromes-paraneoplasicas,Clínica Médica,Oncologia,Síndromes paraneoplásicas
 clinica-medica.oncologia.principios-de-tratamento-oncologico,Clínica Médica,Oncologia,Princípios de tratamento oncológico
+clinica-medica.oncologia.sindromes-de-cancer-hereditario,Clínica Médica,Oncologia,Síndromes de câncer hereditário
 clinica-medica.geriatria.sindromes-geriatricas,Clínica Médica,Geriatria,Síndromes geriátricas
 clinica-medica.geriatria.polifarmacia,Clínica Médica,Geriatria,Polifarmácia
 clinica-medica.geriatria.cuidados-paliativos,Clínica Médica,Geriatria,Cuidados paliativos
+clinica-medica.geriatria.delirium-no-idoso,Clínica Médica,Geriatria,Delirium no idoso
 clinica-medica.medicina-de-emergencia-e-terapia-intensiva.atendimento-inicial-na-emergencia,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Atendimento inicial na emergência
 clinica-medica.medicina-de-emergencia-e-terapia-intensiva.intoxicacoes-exogenas,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Intoxicações exógenas
 clinica-medica.medicina-de-emergencia-e-terapia-intensiva.disturbios-termicos-e-acidentes,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Distúrbios térmicos e acidentes
 clinica-medica.medicina-de-emergencia-e-terapia-intensiva.sedacao-e-analgesia,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Sedação e analgesia
 clinica-medica.medicina-de-emergencia-e-terapia-intensiva.acidentes-por-animais-peconhentos,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Acidentes por animais peçonhentos
+clinica-medica.medicina-de-emergencia-e-terapia-intensiva.choque,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Choque
+clinica-medica.medicina-de-emergencia-e-terapia-intensiva.anafilaxia,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Anafilaxia
+clinica-medica.medicina-de-emergencia-e-terapia-intensiva.morte-encefalica-e-doacao-de-orgaos,Clínica Médica,Medicina de Emergência e Terapia Intensiva,Morte encefálica e doação de órgãos
 cirurgia.cirurgia-geral-e-trauma.atendimento-inicial-ao-politraumatizado,Cirurgia,Cirurgia Geral e Trauma,Atendimento inicial ao politraumatizado
 cirurgia.cirurgia-geral-e-trauma.trauma-toracico,Cirurgia,Cirurgia Geral e Trauma,Trauma torácico
 cirurgia.cirurgia-geral-e-trauma.trauma-abdominal,Cirurgia,Cirurgia Geral e Trauma,Trauma abdominal
@@ -151,6 +188,8 @@ cirurgia.cirurgia-geral-e-trauma.trauma-vascular-de-extremidades,Cirurgia,Cirurg
 cirurgia.cirurgia-geral-e-trauma.trauma-na-gestante-no-idoso-e-na-crianca,Cirurgia,Cirurgia Geral e Trauma,"Trauma na gestante, no idoso e na criança"
 cirurgia.cirurgia-geral-e-trauma.queimadura-eletrica,Cirurgia,Cirurgia Geral e Trauma,Queimadura elétrica
 cirurgia.cirurgia-geral-e-trauma.sindrome-compartimental-abdominal,Cirurgia,Cirurgia Geral e Trauma,Síndrome compartimental abdominal
+cirurgia.cirurgia-geral-e-trauma.cirurgia-de-controle-de-danos,Cirurgia,Cirurgia Geral e Trauma,Cirurgia de controle de danos
+cirurgia.cirurgia-geral-e-trauma.lesao-inalatoria-e-intoxicacao-por-monoxido-de-carbono,Cirurgia,Cirurgia Geral e Trauma,Lesão inalatória e intoxicação por monóxido de carbono
 cirurgia.perioperatorio-e-anestesiologia.avaliacao-pre-operatoria,Cirurgia,Perioperatório e Anestesiologia,Avaliação pré-operatória
 cirurgia.perioperatorio-e-anestesiologia.resposta-metabolica-ao-trauma,Cirurgia,Perioperatório e Anestesiologia,Resposta metabólica ao trauma
 cirurgia.perioperatorio-e-anestesiologia.complicacoes-pos-operatorias,Cirurgia,Perioperatório e Anestesiologia,Complicações pós-operatórias
@@ -168,10 +207,18 @@ cirurgia.perioperatorio-e-anestesiologia.febre-no-pos-operatorio,Cirurgia,Periop
 cirurgia.perioperatorio-e-anestesiologia.anestesia-regional-e-bloqueios-perifericos,Cirurgia,Perioperatório e Anestesiologia,Anestesia regional e bloqueios periféricos
 cirurgia.perioperatorio-e-anestesiologia.bloqueadores-neuromusculares,Cirurgia,Perioperatório e Anestesiologia,Bloqueadores neuromusculares
 cirurgia.perioperatorio-e-anestesiologia.recuperacao-pos-anestesica,Cirurgia,Perioperatório e Anestesiologia,Recuperação pós-anestésica
+cirurgia.perioperatorio-e-anestesiologia.antibioticoprofilaxia-cirurgica,Cirurgia,Perioperatório e Anestesiologia,Antibioticoprofilaxia cirúrgica
+cirurgia.perioperatorio-e-anestesiologia.anticoagulantes-e-antiagregantes-no-perioperatorio,Cirurgia,Perioperatório e Anestesiologia,Anticoagulantes e antiagregantes no perioperatório
+cirurgia.perioperatorio-e-anestesiologia.jejum-pre-operatorio,Cirurgia,Perioperatório e Anestesiologia,Jejum pré-operatório
+cirurgia.perioperatorio-e-anestesiologia.hipertermia-maligna,Cirurgia,Perioperatório e Anestesiologia,Hipertermia maligna
+cirurgia.perioperatorio-e-anestesiologia.toxicidade-dos-anestesicos-locais,Cirurgia,Perioperatório e Anestesiologia,Toxicidade dos anestésicos locais
+cirurgia.perioperatorio-e-anestesiologia.fistulas-digestivas,Cirurgia,Perioperatório e Anestesiologia,Fístulas digestivas
 cirurgia.abdome-agudo.abdome-agudo-inflamatorio,Cirurgia,Abdome Agudo,Abdome agudo inflamatório
 cirurgia.abdome-agudo.abdome-agudo-obstrutivo,Cirurgia,Abdome Agudo,Abdome agudo obstrutivo
 cirurgia.abdome-agudo.abdome-agudo-perfurativo,Cirurgia,Abdome Agudo,Abdome agudo perfurativo
 cirurgia.abdome-agudo.abdome-agudo-vascular-e-hemorragico,Cirurgia,Abdome Agudo,Abdome agudo vascular e hemorrágico
+cirurgia.abdome-agudo.apendicite-aguda,Cirurgia,Abdome Agudo,Apendicite aguda
+cirurgia.abdome-agudo.pancreatite-aguda-grave-e-necrose-infectada,Cirurgia,Abdome Agudo,Pancreatite aguda grave e necrose infectada
 cirurgia.cirurgia-do-aparelho-digestivo.esofago-e-estomago,Cirurgia,Cirurgia do Aparelho Digestivo,Esôfago e estômago
 cirurgia.cirurgia-do-aparelho-digestivo.vesicula-e-vias-biliares,Cirurgia,Cirurgia do Aparelho Digestivo,Vesícula e vias biliares
 cirurgia.cirurgia-do-aparelho-digestivo.pancreas,Cirurgia,Cirurgia do Aparelho Digestivo,Pâncreas
@@ -181,20 +228,35 @@ cirurgia.cirurgia-do-aparelho-digestivo.cirurgia-bariatrica-e-metabolica,Cirurgi
 cirurgia.cirurgia-do-aparelho-digestivo.lesao-iatrogenica-da-via-biliar,Cirurgia,Cirurgia do Aparelho Digestivo,Lesão iatrogênica da via biliar
 cirurgia.cirurgia-do-aparelho-digestivo.cisto-de-coledoco,Cirurgia,Cirurgia do Aparelho Digestivo,Cisto de colédoco
 cirurgia.cirurgia-do-aparelho-digestivo.colangiocarcinoma,Cirurgia,Cirurgia do Aparelho Digestivo,Colangiocarcinoma
+cirurgia.cirurgia-do-aparelho-digestivo.coledocolitiase-e-colangite,Cirurgia,Cirurgia do Aparelho Digestivo,Coledocolitíase e colangite
+cirurgia.cirurgia-do-aparelho-digestivo.tumores-periampulares,Cirurgia,Cirurgia do Aparelho Digestivo,Tumores periampulares
+cirurgia.cirurgia-do-aparelho-digestivo.cancer-de-vesicula-biliar,Cirurgia,Cirurgia do Aparelho Digestivo,Câncer de vesícula biliar
+cirurgia.cirurgia-do-aparelho-digestivo.complicacoes-da-cirurgia-bariatrica,Cirurgia,Cirurgia do Aparelho Digestivo,Complicações da cirurgia bariátrica
+cirurgia.cirurgia-do-aparelho-digestivo.cancer-gastrico,Cirurgia,Cirurgia do Aparelho Digestivo,Câncer gástrico
+cirurgia.cirurgia-do-aparelho-digestivo.cancer-de-esofago,Cirurgia,Cirurgia do Aparelho Digestivo,Câncer de esôfago
+cirurgia.cirurgia-do-aparelho-digestivo.megaesofago,Cirurgia,Cirurgia do Aparelho Digestivo,Megaesôfago
+cirurgia.cirurgia-do-aparelho-digestivo.tumores-neuroendocrinos-e-gist,Cirurgia,Cirurgia do Aparelho Digestivo,Tumores neuroendócrinos e GIST
 cirurgia.coloproctologia.doencas-anorretais,Cirurgia,Coloproctologia,Doenças anorretais
 cirurgia.coloproctologia.cancer-colorretal,Cirurgia,Coloproctologia,Câncer colorretal
 cirurgia.coloproctologia.doenca-diverticular,Cirurgia,Coloproctologia,Doença diverticular
 cirurgia.coloproctologia.ostomias,Cirurgia,Coloproctologia,Ostomias
 cirurgia.coloproctologia.gastrostomia-e-jejunostomia,Cirurgia,Coloproctologia,Gastrostomia e jejunostomia
 cirurgia.coloproctologia.megacolon-chagasico,Cirurgia,Coloproctologia,Megacólon chagásico
+cirurgia.coloproctologia.polipos-e-sindromes-polipoides,Cirurgia,Coloproctologia,Pólipos e síndromes polipoides
+cirurgia.coloproctologia.volvo-e-pseudo-obstrucao-colonica,Cirurgia,Coloproctologia,Volvo e pseudo-obstrução colônica
 cirurgia.hernias-e-parede-abdominal.hernias-inguinais-e-femorais,Cirurgia,Hérnias e Parede Abdominal,Hérnias inguinais e femorais
 cirurgia.hernias-e-parede-abdominal.hernias-da-parede-abdominal,Cirurgia,Hérnias e Parede Abdominal,Hérnias da parede abdominal
+cirurgia.hernias-e-parede-abdominal.hernia-incisional,Cirurgia,Hérnias e Parede Abdominal,Hérnia incisional
+cirurgia.hernias-e-parede-abdominal.hernias-umbilical-e-epigastrica,Cirurgia,Hérnias e Parede Abdominal,Hérnias umbilical e epigástrica
+cirurgia.hernias-e-parede-abdominal.hernias-encarceradas-e-estranguladas,Cirurgia,Hérnias e Parede Abdominal,Hérnias encarceradas e estranguladas
+cirurgia.hernias-e-parede-abdominal.diastase-dos-retos-abdominais,Cirurgia,Hérnias e Parede Abdominal,Diástase dos retos abdominais
 cirurgia.cirurgia-vascular.doenca-arterial-periferica,Cirurgia,Cirurgia Vascular,Doença arterial periférica
 cirurgia.cirurgia-vascular.aneurismas,Cirurgia,Cirurgia Vascular,Aneurismas
 cirurgia.cirurgia-vascular.doenca-venosa-e-trombose-venosa-profunda,Cirurgia,Cirurgia Vascular,Doença venosa e trombose venosa profunda
 cirurgia.cirurgia-vascular.isquemia-mesenterica,Cirurgia,Cirurgia Vascular,Isquemia mesentérica
 cirurgia.cirurgia-vascular.oclusao-arterial-aguda,Cirurgia,Cirurgia Vascular,Oclusão arterial aguda
 cirurgia.cirurgia-vascular.doenca-carotidea,Cirurgia,Cirurgia Vascular,Doença carotídea
+cirurgia.cirurgia-vascular.pe-diabetico,Cirurgia,Cirurgia Vascular,Pé diabético
 cirurgia.urologia.litiase-urinaria,Cirurgia,Urologia,Litíase urinária
 cirurgia.urologia.hiperplasia-e-cancer-de-prostata,Cirurgia,Urologia,Hiperplasia e câncer de próstata
 cirurgia.urologia.tumores-renais-e-de-bexiga,Cirurgia,Urologia,Tumores renais e de bexiga
@@ -230,15 +292,26 @@ cirurgia.cirurgia-pediatrica.estenose-hipertrofica-do-piloro,Cirurgia,Cirurgia P
 cirurgia.cirurgia-pediatrica.invaginacao-intestinal,Cirurgia,Cirurgia Pediátrica,Invaginação intestinal
 cirurgia.cirurgia-pediatrica.tumores-solidos-da-infancia,Cirurgia,Cirurgia Pediátrica,Tumores sólidos da infância
 cirurgia.cirurgia-pediatrica.afeccoes-geniturinarias-da-crianca,Cirurgia,Cirurgia Pediátrica,Afecções geniturinárias da criança
+cirurgia.cirurgia-pediatrica.enterocolite-necrosante,Cirurgia,Cirurgia Pediátrica,Enterocolite necrosante
+cirurgia.cirurgia-pediatrica.atresia-de-vias-biliares,Cirurgia,Cirurgia Pediátrica,Atresia de vias biliares
+cirurgia.cirurgia-pediatrica.malformacoes-pulmonares-congenitas,Cirurgia,Cirurgia Pediátrica,Malformações pulmonares congênitas
+cirurgia.cirurgia-pediatrica.trauma-pediatrico,Cirurgia,Cirurgia Pediátrica,Trauma pediátrico
 cirurgia.cirurgia-plastica.enxertos-e-retalhos,Cirurgia,Cirurgia Plástica,Enxertos e retalhos
 cirurgia.cirurgia-plastica.feridas-complexas,Cirurgia,Cirurgia Plástica,Feridas complexas
 cirurgia.cirurgia-plastica.lesao-por-pressao,Cirurgia,Cirurgia Plástica,Lesão por pressão
 cirurgia.cirurgia-plastica.infeccoes-necrotizantes-de-partes-moles,Cirurgia,Cirurgia Plástica,Infecções necrotizantes de partes moles
 cirurgia.cirurgia-plastica.sarcomas-de-partes-moles,Cirurgia,Cirurgia Plástica,Sarcomas de partes moles
+cirurgia.cirurgia-plastica.fissuras-labiopalatinas,Cirurgia,Cirurgia Plástica,Fissuras labiopalatinas
+cirurgia.cirurgia-plastica.lesoes-da-mao,Cirurgia,Cirurgia Plástica,Lesões da mão
+cirurgia.cirurgia-plastica.queloides-e-cicatrizes-patologicas,Cirurgia,Cirurgia Plástica,Queloides e cicatrizes patológicas
+cirurgia.cirurgia-plastica.reconstrucao-mamaria,Cirurgia,Cirurgia Plástica,Reconstrução mamária
+cirurgia.cirurgia-plastica.tratamento-cirurgico-do-queimado,Cirurgia,Cirurgia Plástica,Tratamento cirúrgico do queimado
 cirurgia.ortopedia-e-traumatologia.fraturas-e-luxacoes,Cirurgia,Ortopedia e Traumatologia,Fraturas e luxações
 cirurgia.ortopedia-e-traumatologia.ortopedia-pediatrica,Cirurgia,Ortopedia e Traumatologia,Ortopedia pediátrica
 cirurgia.ortopedia-e-traumatologia.lombalgia-e-coluna,Cirurgia,Ortopedia e Traumatologia,Lombalgia e coluna
 cirurgia.ortopedia-e-traumatologia.infeccoes-osteoarticulares,Cirurgia,Ortopedia e Traumatologia,Infecções osteoarticulares
+cirurgia.ortopedia-e-traumatologia.fraturas-expostas,Cirurgia,Ortopedia e Traumatologia,Fraturas expostas
+cirurgia.ortopedia-e-traumatologia.tumores-osseos,Cirurgia,Ortopedia e Traumatologia,Tumores ósseos
 cirurgia.otorrinolaringologia.rinossinusites,Cirurgia,Otorrinolaringologia,Rinossinusites
 cirurgia.otorrinolaringologia.otites,Cirurgia,Otorrinolaringologia,Otites
 cirurgia.otorrinolaringologia.faringotonsilites,Cirurgia,Otorrinolaringologia,Faringotonsilites
@@ -258,6 +331,92 @@ cirurgia.oftalmologia.erros-de-refracao,Cirurgia,Oftalmologia,Erros de refraçã
 cirurgia.oftalmologia.catarata,Cirurgia,Oftalmologia,Catarata
 cirurgia.oftalmologia.doencas-da-cornea,Cirurgia,Oftalmologia,Doenças da córnea
 cirurgia.oftalmologia.tumores-oculares,Cirurgia,Oftalmologia,Tumores oculares
+cirurgia.oftalmologia.estrabismo-e-ambliopia,Cirurgia,Oftalmologia,Estrabismo e ambliopia
+ginecologia.ginecologia-geral.ciclo-menstrual-e-sangramento-uterino-anormal,Ginecologia e Obstetrícia,Ginecologia Geral,Ciclo menstrual e sangramento uterino anormal
+ginecologia.ginecologia-geral.amenorreias,Ginecologia e Obstetrícia,Ginecologia Geral,Amenorreias
+ginecologia.ginecologia-geral.sindrome-dos-ovarios-policisticos,Ginecologia e Obstetrícia,Ginecologia Geral,Síndrome dos ovários policísticos
+ginecologia.ginecologia-geral.endometriose-e-dor-pelvica,Ginecologia e Obstetrícia,Ginecologia Geral,Endometriose e dor pélvica
+ginecologia.ginecologia-geral.climaterio,Ginecologia e Obstetrícia,Ginecologia Geral,Climatério
+ginecologia.ginecologia-geral.planejamento-familiar-e-contracepcao,Ginecologia e Obstetrícia,Ginecologia Geral,Planejamento familiar e contracepção
+ginecologia.ginecologia-geral.infertilidade,Ginecologia e Obstetrícia,Ginecologia Geral,Infertilidade
+ginecologia.ginecologia-geral.anatomia-e-malformacoes-mullerianas,Ginecologia e Obstetrícia,Ginecologia Geral,Anatomia e malformações müllerianas
+ginecologia.ginecologia-geral.miomatose-uterina,Ginecologia e Obstetrícia,Ginecologia Geral,Miomatose uterina
+ginecologia.ginecologia-geral.adenomiose,Ginecologia e Obstetrícia,Ginecologia Geral,Adenomiose
+ginecologia.ginecologia-geral.polipos-uterinos,Ginecologia e Obstetrícia,Ginecologia Geral,Pólipos uterinos
+ginecologia.ginecologia-geral.dismenorreia-e-sindrome-pre-menstrual,Ginecologia e Obstetrícia,Ginecologia Geral,Dismenorreia e síndrome pré-menstrual
+ginecologia.ginecologia-geral.abdome-agudo-ginecologico,Ginecologia e Obstetrícia,Ginecologia Geral,Abdome agudo ginecológico
+ginecologia.ginecologia-geral.sexualidade-feminina-e-disfuncoes-sexuais,Ginecologia e Obstetrícia,Ginecologia Geral,Sexualidade feminina e disfunções sexuais
+ginecologia.ginecologia-geral.propedeutica-ginecologica,Ginecologia e Obstetrícia,Ginecologia Geral,Propedêutica ginecológica
+ginecologia.ginecologia-geral.hiperprolactinemia,Ginecologia e Obstetrícia,Ginecologia Geral,Hiperprolactinemia
+ginecologia.ginecologia-geral.hiperandrogenismo-e-hirsutismo,Ginecologia e Obstetrícia,Ginecologia Geral,Hiperandrogenismo e hirsutismo
+ginecologia.ginecologia-geral.ginecologia-da-infancia-e-adolescencia,Ginecologia e Obstetrícia,Ginecologia Geral,Ginecologia da infância e adolescência
+ginecologia.infeccoes-ginecologicas.vulvovaginites,Ginecologia e Obstetrícia,Infecções Ginecológicas,Vulvovaginites
+ginecologia.infeccoes-ginecologicas.doenca-inflamatoria-pelvica,Ginecologia e Obstetrícia,Infecções Ginecológicas,Doença inflamatória pélvica
+ginecologia.infeccoes-ginecologicas.infeccoes-sexualmente-transmissiveis,Ginecologia e Obstetrícia,Infecções Ginecológicas,Infecções sexualmente transmissíveis
+ginecologia.infeccoes-ginecologicas.cervicites,Ginecologia e Obstetrícia,Infecções Ginecológicas,Cervicites
+ginecologia.infeccoes-ginecologicas.ulceras-genitais,Ginecologia e Obstetrícia,Infecções Ginecológicas,Úlceras genitais
+ginecologia.oncologia-ginecologica.rastreamento-e-cancer-do-colo-uterino,Ginecologia e Obstetrícia,Oncologia Ginecológica,Rastreamento e câncer do colo uterino
+ginecologia.oncologia-ginecologica.cancer-de-endometrio,Ginecologia e Obstetrícia,Oncologia Ginecológica,Câncer de endométrio
+ginecologia.oncologia-ginecologica.tumores-de-ovario,Ginecologia e Obstetrícia,Oncologia Ginecológica,Tumores de ovário
+ginecologia.oncologia-ginecologica.lesoes-de-vulva,Ginecologia e Obstetrícia,Oncologia Ginecológica,Lesões de vulva
+ginecologia.oncologia-ginecologica.hiperplasia-endometrial,Ginecologia e Obstetrícia,Oncologia Ginecológica,Hiperplasia endometrial
+ginecologia.mastologia.rastreamento-e-cancer-de-mama,Ginecologia e Obstetrícia,Mastologia,Rastreamento e câncer de mama
+ginecologia.mastologia.doencas-benignas-da-mama,Ginecologia e Obstetrícia,Mastologia,Doenças benignas da mama
+ginecologia.mastologia.exames-de-imagem-da-mama,Ginecologia e Obstetrícia,Mastologia,Exames de imagem da mama
+ginecologia.uroginecologia.incontinencia-urinaria,Ginecologia e Obstetrícia,Uroginecologia,Incontinência urinária
+ginecologia.uroginecologia.prolapso-genital,Ginecologia e Obstetrícia,Uroginecologia,Prolapso genital
+ginecologia.uroginecologia.bexiga-dolorosa,Ginecologia e Obstetrícia,Uroginecologia,Bexiga dolorosa
+ginecologia.uroginecologia.fistulas-geniturinarias,Ginecologia e Obstetrícia,Uroginecologia,Fístulas geniturinárias
+ginecologia.violencia-e-etica-em-ginecologia.violencia-sexual,Ginecologia e Obstetrícia,Violência e Ética em Ginecologia,Violência sexual
+ginecologia.violencia-e-etica-em-ginecologia.aborto-legal,Ginecologia e Obstetrícia,Violência e Ética em Ginecologia,Aborto legal
+obstetricia.obstetricia-fisiologica.diagnostico-de-gravidez-e-modificacoes-gravidicas,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Diagnóstico de gravidez e modificações gravídicas
+obstetricia.obstetricia-fisiologica.pre-natal,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Pré-natal
+obstetricia.obstetricia-fisiologica.assistencia-ao-parto,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Assistência ao parto
+obstetricia.obstetricia-fisiologica.puerperio,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Puerpério
+obstetricia.obstetricia-fisiologica.mecanismo-do-parto-e-bacia,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Mecanismo do parto e bacia
+obstetricia.obstetricia-fisiologica.vitalidade-fetal,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Vitalidade fetal
+obstetricia.obstetricia-fisiologica.fisiologia-fetal-e-imunologia-da-gestacao,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Fisiologia fetal e imunologia da gestação
+obstetricia.obstetricia-fisiologica.estatica-fetal,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Estática fetal
+obstetricia.obstetricia-fisiologica.partograma,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Partograma
+obstetricia.obstetricia-fisiologica.inducao-do-parto,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Indução do parto
+obstetricia.obstetricia-fisiologica.ultrassonografia-obstetrica,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Ultrassonografia obstétrica
+obstetricia.obstetricia-fisiologica.analgesia-de-parto,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Analgesia de parto
+obstetricia.obstetricia-fisiologica.episiotomia-e-laceracoes-perineais,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Episiotomia e lacerações perineais
+obstetricia.obstetricia-fisiologica.lactacao,Ginecologia e Obstetrícia,Obstetrícia Fisiológica,Lactação
+obstetricia.obstetricia-patologica.sindromes-hipertensivas-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Síndromes hipertensivas na gestação
+obstetricia.obstetricia-patologica.diabetes-gestacional,Ginecologia e Obstetrícia,Obstetrícia Patológica,Diabetes gestacional
+obstetricia.obstetricia-patologica.sangramentos-da-primeira-metade,Ginecologia e Obstetrícia,Obstetrícia Patológica,Sangramentos da primeira metade
+obstetricia.obstetricia-patologica.sangramentos-da-segunda-metade,Ginecologia e Obstetrícia,Obstetrícia Patológica,Sangramentos da segunda metade
+obstetricia.obstetricia-patologica.trabalho-de-parto-prematuro-e-rotura-de-membranas,Ginecologia e Obstetrícia,Obstetrícia Patológica,Trabalho de parto prematuro e rotura de membranas
+obstetricia.obstetricia-patologica.gestacao-multipla,Ginecologia e Obstetrícia,Obstetrícia Patológica,Gestação múltipla
+obstetricia.obstetricia-patologica.restricao-de-crescimento-fetal,Ginecologia e Obstetrícia,Obstetrícia Patológica,Restrição de crescimento fetal
+obstetricia.obstetricia-patologica.aloimunizacao-materno-fetal,Ginecologia e Obstetrícia,Obstetrícia Patológica,Aloimunização materno-fetal
+obstetricia.obstetricia-patologica.infeccoes-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Infecções na gestação
+obstetricia.obstetricia-patologica.hemorragia-pos-parto,Ginecologia e Obstetrícia,Obstetrícia Patológica,Hemorragia pós-parto
+obstetricia.obstetricia-patologica.distocias-e-parto-operatorio,Ginecologia e Obstetrícia,Obstetrícia Patológica,Distocias e parto operatório
+obstetricia.obstetricia-patologica.parto-pelvico,Ginecologia e Obstetrícia,Obstetrícia Patológica,Parto pélvico
+obstetricia.obstetricia-patologica.cesarea,Ginecologia e Obstetrícia,Obstetrícia Patológica,Cesárea
+obstetricia.obstetricia-patologica.infeccao-puerperal,Ginecologia e Obstetrícia,Obstetrícia Patológica,Infecção puerperal
+obstetricia.obstetricia-patologica.abortamento-de-repeticao-e-insuficiencia-istmocervical,Ginecologia e Obstetrícia,Obstetrícia Patológica,Abortamento de repetição e insuficiência istmocervical
+obstetricia.obstetricia-patologica.gestacao-pos-termo,Ginecologia e Obstetrícia,Obstetrícia Patológica,Gestação pós-termo
+obstetricia.obstetricia-patologica.alteracoes-do-liquido-amniotico,Ginecologia e Obstetrícia,Obstetrícia Patológica,Alterações do líquido amniótico
+obstetricia.obstetricia-patologica.obito-fetal,Ginecologia e Obstetrícia,Obstetrícia Patológica,Óbito fetal
+obstetricia.obstetricia-patologica.procedimentos-invasivos-fetais,Ginecologia e Obstetrícia,Obstetrícia Patológica,Procedimentos invasivos fetais
+obstetricia.obstetricia-patologica.lupus-e-trombofilias-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Lúpus e trombofilias na gestação
+obstetricia.obstetricia-patologica.cardiopatias-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Cardiopatias na gestação
+obstetricia.obstetricia-patologica.anemias-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Anemias na gestação
+obstetricia.obstetricia-patologica.infeccao-urinaria-e-bacteriuria-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Infecção urinária e bacteriúria na gestação
+obstetricia.obstetricia-patologica.doencas-da-tireoide-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Doenças da tireoide na gestação
+obstetricia.obstetricia-patologica.htlv-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,HTLV na gestação
+obstetricia.obstetricia-patologica.gravidez-ectopica,Ginecologia e Obstetrícia,Obstetrícia Patológica,Gravidez ectópica
+obstetricia.obstetricia-patologica.doenca-trofoblastica-gestacional,Ginecologia e Obstetrícia,Obstetrícia Patológica,Doença trofoblástica gestacional
+obstetricia.obstetricia-patologica.hiperemese-gravidica,Ginecologia e Obstetrícia,Obstetrícia Patológica,Hiperêmese gravídica
+obstetricia.obstetricia-patologica.colestase-e-doencas-hepaticas-da-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Colestase e doenças hepáticas da gestação
+obstetricia.obstetricia-patologica.doencas-neurologicas-e-psiquiatricas-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Doenças neurológicas e psiquiátricas na gestação
+obstetricia.obstetricia-patologica.medicamentos-e-exposicoes-na-gestacao,Ginecologia e Obstetrícia,Obstetrícia Patológica,Medicamentos e exposições na gestação
+obstetricia.obstetricia-patologica.rastreamento-de-aneuploidias-e-malformacoes-fetais,Ginecologia e Obstetrícia,Obstetrícia Patológica,Rastreamento de aneuploidias e malformações fetais
+obstetricia.obstetricia-patologica.mastite-puerperal,Ginecologia e Obstetrícia,Obstetrícia Patológica,Mastite puerperal
+obstetricia.obstetricia-patologica.transtornos-mentais-do-puerperio,Ginecologia e Obstetrícia,Obstetrícia Patológica,Transtornos mentais do puerpério
 pediatria.neonatologia.reanimacao-neonatal,Pediatria,Neonatologia,Reanimação neonatal
 pediatria.neonatologia.ictericia-neonatal,Pediatria,Neonatologia,Icterícia neonatal
 pediatria.neonatologia.disturbios-respiratorios-do-recem-nascido,Pediatria,Neonatologia,Distúrbios respiratórios do recém-nascido
@@ -265,11 +424,21 @@ pediatria.neonatologia.infeccoes-congenitas-e-sepse-neonatal,Pediatria,Neonatolo
 pediatria.neonatologia.triagem-neonatal,Pediatria,Neonatologia,Triagem neonatal
 pediatria.neonatologia.prematuridade,Pediatria,Neonatologia,Prematuridade
 pediatria.neonatologia.disturbios-metabolicos-do-recem-nascido,Pediatria,Neonatologia,Distúrbios metabólicos do recém-nascido
+pediatria.neonatologia.exame-fisico-do-recem-nascido,Pediatria,Neonatologia,Exame físico do recém-nascido
+pediatria.neonatologia.asfixia-perinatal,Pediatria,Neonatologia,Asfixia perinatal
+pediatria.neonatologia.tocotraumatismos,Pediatria,Neonatologia,Tocotraumatismos
 pediatria.puericultura.crescimento,Pediatria,Puericultura,Crescimento
 pediatria.puericultura.desenvolvimento,Pediatria,Puericultura,Desenvolvimento
-pediatria.puericultura.aleitamento-materno-e-alimentacao,Pediatria,Puericultura,Aleitamento materno e alimentação
+pediatria.puericultura.aleitamento-materno,Pediatria,Puericultura,Aleitamento materno
+pediatria.puericultura.alimentacao-complementar,Pediatria,Puericultura,Alimentação complementar
 pediatria.puericultura.imunizacoes,Pediatria,Puericultura,Imunizações
 pediatria.puericultura.suplementacao-e-prevencao,Pediatria,Puericultura,Suplementação e prevenção
+pediatria.puericultura.consulta-de-puericultura,Pediatria,Puericultura,Consulta de puericultura
+pediatria.puericultura.obesidade-na-infancia,Pediatria,Puericultura,Obesidade na infância
+pediatria.puericultura.triagens-visual-e-auditiva,Pediatria,Puericultura,Triagens visual e auditiva
+pediatria.puericultura.saude-bucal-na-infancia,Pediatria,Puericultura,Saúde bucal na infância
+pediatria.puericultura.sono-e-comportamento-na-infancia,Pediatria,Puericultura,Sono e comportamento na infância
+pediatria.puericultura.atividade-fisica-e-uso-de-telas,Pediatria,Puericultura,Atividade física e uso de telas
 pediatria.infectologia-pediatrica.doencas-exantematicas,Pediatria,Infectologia Pediátrica,Doenças exantemáticas
 pediatria.infectologia-pediatrica.infeccoes-de-vias-aereas,Pediatria,Infectologia Pediátrica,Infecções de vias aéreas
 pediatria.infectologia-pediatrica.diarreia-e-desidratacao,Pediatria,Infectologia Pediátrica,Diarreia e desidratação
@@ -290,13 +459,17 @@ pediatria.emergencias-pediatricas.morte-subita-do-lactente-e-brue,Pediatria,Emer
 pediatria.pneumologia-pediatrica.asma-na-infancia,Pediatria,Pneumologia Pediátrica,Asma na infância
 pediatria.pneumologia-pediatrica.bronquiolite,Pediatria,Pneumologia Pediátrica,Bronquiolite
 pediatria.pneumologia-pediatrica.fibrose-cistica,Pediatria,Pneumologia Pediátrica,Fibrose cística
+pediatria.pneumologia-pediatrica.pneumonia-na-infancia,Pediatria,Pneumologia Pediátrica,Pneumonia na infância
+pediatria.pneumologia-pediatrica.sibilancia-recorrente-do-lactente,Pediatria,Pneumologia Pediátrica,Sibilância recorrente do lactente
 pediatria.gastroenterologia-e-nutricao-pediatrica.desnutricao,Pediatria,Gastroenterologia e Nutrição Pediátrica,Desnutrição
 pediatria.gastroenterologia-e-nutricao-pediatrica.constipacao-e-dor-abdominal,Pediatria,Gastroenterologia e Nutrição Pediátrica,Constipação e dor abdominal
 pediatria.gastroenterologia-e-nutricao-pediatrica.doenca-celiaca-e-alergia-alimentar,Pediatria,Gastroenterologia e Nutrição Pediátrica,Doença celíaca e alergia alimentar
 pediatria.gastroenterologia-e-nutricao-pediatrica.refluxo-gastroesofagico-do-lactente,Pediatria,Gastroenterologia e Nutrição Pediátrica,Refluxo gastroesofágico do lactente
+pediatria.gastroenterologia-e-nutricao-pediatrica.parasitoses-intestinais-na-infancia,Pediatria,Gastroenterologia e Nutrição Pediátrica,Parasitoses intestinais na infância
 pediatria.cardiologia-pediatrica.cardiopatias-congenitas,Pediatria,Cardiologia Pediátrica,Cardiopatias congênitas
 pediatria.cardiologia-pediatrica.febre-reumatica,Pediatria,Cardiologia Pediátrica,Febre reumática
 pediatria.cardiologia-pediatrica.doenca-de-kawasaki,Pediatria,Cardiologia Pediátrica,Doença de Kawasaki
+pediatria.cardiologia-pediatrica.sopros-e-avaliacao-cardiologica-na-crianca,Pediatria,Cardiologia Pediátrica,Sopros e avaliação cardiológica na criança
 pediatria.nefrologia-pediatrica.sindrome-nefrotica-e-nefritica,Pediatria,Nefrologia Pediátrica,Síndrome nefrótica e nefrítica
 pediatria.nefrologia-pediatrica.hipertensao-na-infancia,Pediatria,Nefrologia Pediátrica,Hipertensão na infância
 pediatria.nefrologia-pediatrica.enurese,Pediatria,Nefrologia Pediátrica,Enurese
@@ -307,83 +480,23 @@ pediatria.endocrinologia-pediatrica.hipotireoidismo-congenito,Pediatria,Endocrin
 pediatria.endocrinologia-pediatrica.disturbios-do-desenvolvimento-sexual,Pediatria,Endocrinologia Pediátrica,Distúrbios do desenvolvimento sexual
 pediatria.hematologia-e-oncologia-pediatrica.anemias-na-infancia,Pediatria,Hematologia e Oncologia Pediátrica,Anemias na infância
 pediatria.hematologia-e-oncologia-pediatrica.leucemias-e-tumores-solidos,Pediatria,Hematologia e Oncologia Pediátrica,Leucemias e tumores sólidos
+pediatria.hematologia-e-oncologia-pediatrica.plaquetopenias-na-infancia,Pediatria,Hematologia e Oncologia Pediátrica,Plaquetopenias na infância
 pediatria.adolescencia.saude-do-adolescente,Pediatria,Adolescência,Saúde do adolescente
+pediatria.adolescencia.sexualidade-e-contracepcao-na-adolescencia,Pediatria,Adolescência,Sexualidade e contracepção na adolescência
 pediatria.genetica-e-sindromes.sindromes-geneticas,Pediatria,Genética e Síndromes,Síndromes genéticas
 pediatria.genetica-e-sindromes.erros-inatos-do-metabolismo,Pediatria,Genética e Síndromes,Erros inatos do metabolismo
 pediatria.reumatologia-pediatrica.purpura-de-henoch-schonlein,Pediatria,Reumatologia Pediátrica,Púrpura de Henoch-Schönlein
 pediatria.reumatologia-pediatrica.artrite-idiopatica-juvenil,Pediatria,Reumatologia Pediátrica,Artrite idiopática juvenil
+pediatria.reumatologia-pediatrica.lupus-eritematoso-sistemico-juvenil,Pediatria,Reumatologia Pediátrica,Lúpus eritematoso sistêmico juvenil
+pediatria.reumatologia-pediatrica.dor-musculoesqueletica-na-infancia,Pediatria,Reumatologia Pediátrica,Dor musculoesquelética na infância
 pediatria.neurologia-pediatrica.epilepsias-da-infancia,Pediatria,Neurologia Pediátrica,Epilepsias da infância
 pediatria.neurologia-pediatrica.paralisia-cerebral,Pediatria,Neurologia Pediátrica,Paralisia cerebral
 pediatria.neurologia-pediatrica.hidrocefalia-e-hipertensao-intracraniana,Pediatria,Neurologia Pediátrica,Hidrocefalia e hipertensão intracraniana
 pediatria.protecao-a-crianca-e-ao-adolescente.maus-tratos-na-infancia-e-adolescencia,Pediatria,Proteção à Criança e ao Adolescente,Maus-tratos na infância e adolescência
 pediatria.protecao-a-crianca-e-ao-adolescente.prevencao-de-acidentes-e-seguranca-infantil,Pediatria,Proteção à Criança e ao Adolescente,Prevenção de acidentes e segurança infantil
-ginecologia.ginecologia-geral.ciclo-menstrual-e-sangramento-uterino-anormal,Ginecologia,Ginecologia Geral,Ciclo menstrual e sangramento uterino anormal
-ginecologia.ginecologia-geral.amenorreias,Ginecologia,Ginecologia Geral,Amenorreias
-ginecologia.ginecologia-geral.sindrome-dos-ovarios-policisticos,Ginecologia,Ginecologia Geral,Síndrome dos ovários policísticos
-ginecologia.ginecologia-geral.endometriose-e-dor-pelvica,Ginecologia,Ginecologia Geral,Endometriose e dor pélvica
-ginecologia.ginecologia-geral.climaterio,Ginecologia,Ginecologia Geral,Climatério
-ginecologia.ginecologia-geral.planejamento-familiar-e-contracepcao,Ginecologia,Ginecologia Geral,Planejamento familiar e contracepção
-ginecologia.ginecologia-geral.infertilidade,Ginecologia,Ginecologia Geral,Infertilidade
-ginecologia.ginecologia-geral.anatomia-e-malformacoes-mullerianas,Ginecologia,Ginecologia Geral,Anatomia e malformações müllerianas
-ginecologia.ginecologia-geral.miomatose-uterina,Ginecologia,Ginecologia Geral,Miomatose uterina
-ginecologia.ginecologia-geral.adenomiose,Ginecologia,Ginecologia Geral,Adenomiose
-ginecologia.ginecologia-geral.polipos-uterinos,Ginecologia,Ginecologia Geral,Pólipos uterinos
-ginecologia.ginecologia-geral.dismenorreia-e-sindrome-pre-menstrual,Ginecologia,Ginecologia Geral,Dismenorreia e síndrome pré-menstrual
-ginecologia.ginecologia-geral.abdome-agudo-ginecologico,Ginecologia,Ginecologia Geral,Abdome agudo ginecológico
-ginecologia.ginecologia-geral.sexualidade-feminina-e-disfuncoes-sexuais,Ginecologia,Ginecologia Geral,Sexualidade feminina e disfunções sexuais
-ginecologia.infeccoes-ginecologicas.vulvovaginites,Ginecologia,Infecções Ginecológicas,Vulvovaginites
-ginecologia.infeccoes-ginecologicas.doenca-inflamatoria-pelvica,Ginecologia,Infecções Ginecológicas,Doença inflamatória pélvica
-ginecologia.infeccoes-ginecologicas.infeccoes-sexualmente-transmissiveis,Ginecologia,Infecções Ginecológicas,Infecções sexualmente transmissíveis
-ginecologia.infeccoes-ginecologicas.cervicites,Ginecologia,Infecções Ginecológicas,Cervicites
-ginecologia.infeccoes-ginecologicas.ulceras-genitais,Ginecologia,Infecções Ginecológicas,Úlceras genitais
-ginecologia.oncologia-ginecologica.rastreamento-e-cancer-do-colo-uterino,Ginecologia,Oncologia Ginecológica,Rastreamento e câncer do colo uterino
-ginecologia.oncologia-ginecologica.cancer-de-endometrio,Ginecologia,Oncologia Ginecológica,Câncer de endométrio
-ginecologia.oncologia-ginecologica.tumores-de-ovario,Ginecologia,Oncologia Ginecológica,Tumores de ovário
-ginecologia.oncologia-ginecologica.lesoes-de-vulva,Ginecologia,Oncologia Ginecológica,Lesões de vulva
-ginecologia.oncologia-ginecologica.hiperplasia-endometrial,Ginecologia,Oncologia Ginecológica,Hiperplasia endometrial
-ginecologia.mastologia.rastreamento-e-cancer-de-mama,Ginecologia,Mastologia,Rastreamento e câncer de mama
-ginecologia.mastologia.doencas-benignas-da-mama,Ginecologia,Mastologia,Doenças benignas da mama
-ginecologia.uroginecologia.incontinencia-urinaria,Ginecologia,Uroginecologia,Incontinência urinária
-ginecologia.uroginecologia.prolapso-genital,Ginecologia,Uroginecologia,Prolapso genital
-ginecologia.uroginecologia.bexiga-dolorosa,Ginecologia,Uroginecologia,Bexiga dolorosa
-ginecologia.uroginecologia.fistulas-geniturinarias,Ginecologia,Uroginecologia,Fístulas geniturinárias
-ginecologia.violencia-e-etica-em-ginecologia.violencia-sexual,Ginecologia,Violência e Ética em Ginecologia,Violência sexual
-ginecologia.violencia-e-etica-em-ginecologia.aborto-legal,Ginecologia,Violência e Ética em Ginecologia,Aborto legal
-obstetricia.obstetricia-fisiologica.diagnostico-de-gravidez-e-modificacoes-gravidicas,Obstetrícia,Obstetrícia Fisiológica,Diagnóstico de gravidez e modificações gravídicas
-obstetricia.obstetricia-fisiologica.pre-natal,Obstetrícia,Obstetrícia Fisiológica,Pré-natal
-obstetricia.obstetricia-fisiologica.assistencia-ao-parto,Obstetrícia,Obstetrícia Fisiológica,Assistência ao parto
-obstetricia.obstetricia-fisiologica.puerperio,Obstetrícia,Obstetrícia Fisiológica,Puerpério
-obstetricia.obstetricia-fisiologica.mecanismo-do-parto-e-bacia,Obstetrícia,Obstetrícia Fisiológica,Mecanismo do parto e bacia
-obstetricia.obstetricia-fisiologica.vitalidade-fetal,Obstetrícia,Obstetrícia Fisiológica,Vitalidade fetal
-obstetricia.obstetricia-fisiologica.fisiologia-fetal-e-imunologia-da-gestacao,Obstetrícia,Obstetrícia Fisiológica,Fisiologia fetal e imunologia da gestação
-obstetricia.obstetricia-fisiologica.estatica-fetal,Obstetrícia,Obstetrícia Fisiológica,Estática fetal
-obstetricia.obstetricia-fisiologica.partograma,Obstetrícia,Obstetrícia Fisiológica,Partograma
-obstetricia.obstetricia-fisiologica.inducao-do-parto,Obstetrícia,Obstetrícia Fisiológica,Indução do parto
-obstetricia.obstetricia-fisiologica.ultrassonografia-obstetrica,Obstetrícia,Obstetrícia Fisiológica,Ultrassonografia obstétrica
-obstetricia.obstetricia-patologica.sindromes-hipertensivas-na-gestacao,Obstetrícia,Obstetrícia Patológica,Síndromes hipertensivas na gestação
-obstetricia.obstetricia-patologica.diabetes-gestacional,Obstetrícia,Obstetrícia Patológica,Diabetes gestacional
-obstetricia.obstetricia-patologica.sangramentos-da-primeira-metade,Obstetrícia,Obstetrícia Patológica,Sangramentos da primeira metade
-obstetricia.obstetricia-patologica.sangramentos-da-segunda-metade,Obstetrícia,Obstetrícia Patológica,Sangramentos da segunda metade
-obstetricia.obstetricia-patologica.trabalho-de-parto-prematuro-e-rotura-de-membranas,Obstetrícia,Obstetrícia Patológica,Trabalho de parto prematuro e rotura de membranas
-obstetricia.obstetricia-patologica.gestacao-multipla,Obstetrícia,Obstetrícia Patológica,Gestação múltipla
-obstetricia.obstetricia-patologica.crescimento-fetal-e-aloimunizacao,Obstetrícia,Obstetrícia Patológica,Crescimento fetal e aloimunização
-obstetricia.obstetricia-patologica.infeccoes-na-gestacao,Obstetrícia,Obstetrícia Patológica,Infecções na gestação
-obstetricia.obstetricia-patologica.hemorragia-pos-parto,Obstetrícia,Obstetrícia Patológica,Hemorragia pós-parto
-obstetricia.obstetricia-patologica.distocias-e-parto-operatorio,Obstetrícia,Obstetrícia Patológica,Distocias e parto operatório
-obstetricia.obstetricia-patologica.parto-pelvico,Obstetrícia,Obstetrícia Patológica,Parto pélvico
-obstetricia.obstetricia-patologica.cesarea,Obstetrícia,Obstetrícia Patológica,Cesárea
-obstetricia.obstetricia-patologica.infeccao-puerperal,Obstetrícia,Obstetrícia Patológica,Infecção puerperal
-obstetricia.obstetricia-patologica.abortamento-de-repeticao-e-insuficiencia-istmocervical,Obstetrícia,Obstetrícia Patológica,Abortamento de repetição e insuficiência istmocervical
-obstetricia.obstetricia-patologica.gestacao-pos-termo,Obstetrícia,Obstetrícia Patológica,Gestação pós-termo
-obstetricia.obstetricia-patologica.alteracoes-do-liquido-amniotico,Obstetrícia,Obstetrícia Patológica,Alterações do líquido amniótico
-obstetricia.obstetricia-patologica.obito-fetal,Obstetrícia,Obstetrícia Patológica,Óbito fetal
-obstetricia.obstetricia-patologica.procedimentos-invasivos-fetais,Obstetrícia,Obstetrícia Patológica,Procedimentos invasivos fetais
-obstetricia.obstetricia-patologica.lupus-e-trombofilias-na-gestacao,Obstetrícia,Obstetrícia Patológica,Lúpus e trombofilias na gestação
-obstetricia.obstetricia-patologica.cardiopatias-na-gestacao,Obstetrícia,Obstetrícia Patológica,Cardiopatias na gestação
-obstetricia.obstetricia-patologica.anemias-na-gestacao,Obstetrícia,Obstetrícia Patológica,Anemias na gestação
-obstetricia.obstetricia-patologica.infeccao-urinaria-e-bacteriuria-na-gestacao,Obstetrícia,Obstetrícia Patológica,Infecção urinária e bacteriúria na gestação
-obstetricia.obstetricia-patologica.doencas-da-tireoide-na-gestacao,Obstetrícia,Obstetrícia Patológica,Doenças da tireoide na gestação
-obstetricia.obstetricia-patologica.htlv-na-gestacao,Obstetrícia,Obstetrícia Patológica,HTLV na gestação
+pediatria.protecao-a-crianca-e-ao-adolescente.abuso-sexual-na-infancia,Pediatria,Proteção à Criança e ao Adolescente,Abuso sexual na infância
+pediatria.protecao-a-crianca-e-ao-adolescente.estatuto-da-crianca-e-do-adolescente-e-notificacao,Pediatria,Proteção à Criança e ao Adolescente,Estatuto da Criança e do Adolescente e notificação
+pediatria.protecao-a-crianca-e-ao-adolescente.violencia-escolar-e-bullying,Pediatria,Proteção à Criança e ao Adolescente,Violência escolar e bullying
 medicina-preventiva.epidemiologia.medidas-de-frequencia-e-indicadores-de-saude,Medicina Preventiva,Epidemiologia,Medidas de frequência e indicadores de saúde
 medicina-preventiva.epidemiologia.estudos-epidemiologicos,Medicina Preventiva,Epidemiologia,Estudos epidemiológicos
 medicina-preventiva.epidemiologia.testes-diagnosticos,Medicina Preventiva,Epidemiologia,Testes diagnósticos
@@ -392,7 +505,14 @@ medicina-preventiva.epidemiologia.medicina-baseada-em-evidencias,Medicina Preven
 medicina-preventiva.epidemiologia.processo-saude-doenca-e-causalidade,Medicina Preventiva,Epidemiologia,Processo saúde-doença e causalidade
 medicina-preventiva.epidemiologia.transicao-demografica-e-epidemiologica,Medicina Preventiva,Epidemiologia,Transição demográfica e epidemiológica
 medicina-preventiva.epidemiologia.endemias-epidemias-e-pandemias,Medicina Preventiva,Epidemiologia,"Endemias, epidemias e pandemias"
+medicina-preventiva.epidemiologia.ensaios-clinicos,Medicina Preventiva,Epidemiologia,Ensaios clínicos
+medicina-preventiva.epidemiologia.revisao-sistematica-e-metanalise,Medicina Preventiva,Epidemiologia,Revisão sistemática e metanálise
+medicina-preventiva.epidemiologia.medidas-de-impacto-e-nnt,Medicina Preventiva,Epidemiologia,Medidas de impacto e NNT
+medicina-preventiva.epidemiologia.epidemiologia-descritiva,Medicina Preventiva,Epidemiologia,Epidemiologia descritiva
+medicina-preventiva.epidemiologia.indicadores-de-mortalidade,Medicina Preventiva,Epidemiologia,Indicadores de mortalidade
 medicina-preventiva.bioestatistica.estatistica-descritiva-e-inferencial,Medicina Preventiva,Bioestatística,Estatística descritiva e inferencial
+medicina-preventiva.bioestatistica.testes-de-hipotese-e-significancia,Medicina Preventiva,Bioestatística,Testes de hipótese e significância
+medicina-preventiva.bioestatistica.intervalo-de-confianca-e-tamanho-amostral,Medicina Preventiva,Bioestatística,Intervalo de confiança e tamanho amostral
 medicina-preventiva.sistema-unico-de-saude.principios-e-legislacao-do-sus,Medicina Preventiva,Sistema Único de Saúde,Princípios e legislação do SUS
 medicina-preventiva.sistema-unico-de-saude.financiamento-e-gestao,Medicina Preventiva,Sistema Único de Saúde,Financiamento e gestão
 medicina-preventiva.sistema-unico-de-saude.redes-de-atencao,Medicina Preventiva,Sistema Único de Saúde,Redes de atenção
@@ -416,6 +536,8 @@ medicina-preventiva.vigilancia-em-saude.doencas-emergentes-e-surtos,Medicina Pre
 medicina-preventiva.saude-do-trabalhador.doencas-relacionadas-ao-trabalho,Medicina Preventiva,Saúde do Trabalhador,Doenças relacionadas ao trabalho
 medicina-preventiva.saude-do-trabalhador.legislacao-trabalhista-e-acidentes,Medicina Preventiva,Saúde do Trabalhador,Legislação trabalhista e acidentes
 medicina-preventiva.saude-do-trabalhador.politica-nacional-de-saude-do-trabalhador,Medicina Preventiva,Saúde do Trabalhador,Política nacional de saúde do trabalhador
+medicina-preventiva.saude-do-trabalhador.acidente-com-material-biologico,Medicina Preventiva,Saúde do Trabalhador,Acidente com material biológico
+medicina-preventiva.saude-do-trabalhador.pneumoconioses,Medicina Preventiva,Saúde do Trabalhador,Pneumoconioses
 medicina-preventiva.etica-e-medicina-legal.codigo-de-etica-medica,Medicina Preventiva,Ética e Medicina Legal,Código de ética médica
 medicina-preventiva.etica-e-medicina-legal.documentos-medicos-e-atestados,Medicina Preventiva,Ética e Medicina Legal,Documentos médicos e atestados
 medicina-preventiva.etica-e-medicina-legal.morte-e-declaracao-de-obito,Medicina Preventiva,Ética e Medicina Legal,Morte e declaração de óbito
@@ -426,6 +548,13 @@ medicina-preventiva.etica-e-medicina-legal.sexologia-forense,Medicina Preventiva
 medicina-preventiva.etica-e-medicina-legal.toxicologia-forense,Medicina Preventiva,Ética e Medicina Legal,Toxicologia forense
 medicina-preventiva.etica-e-medicina-legal.responsabilidade-medica,Medicina Preventiva,Ética e Medicina Legal,Responsabilidade médica
 medicina-preventiva.etica-e-medicina-legal.pericia-medica-previdenciaria,Medicina Preventiva,Ética e Medicina Legal,Perícia médica previdenciária
+medicina-preventiva.etica-e-medicina-legal.sigilo-medico-e-prontuario,Medicina Preventiva,Ética e Medicina Legal,Sigilo médico e prontuário
+medicina-preventiva.etica-e-medicina-legal.consentimento-e-autonomia-do-paciente,Medicina Preventiva,Ética e Medicina Legal,Consentimento e autonomia do paciente
+medicina-preventiva.etica-e-medicina-legal.identificacao-medico-legal,Medicina Preventiva,Ética e Medicina Legal,Identificação médico-legal
+medicina-preventiva.etica-e-medicina-legal.asfixiologia-forense,Medicina Preventiva,Ética e Medicina Legal,Asfixiologia forense
+medicina-preventiva.etica-e-medicina-legal.psiquiatria-forense,Medicina Preventiva,Ética e Medicina Legal,Psiquiatria forense
+medicina-preventiva.etica-e-medicina-legal.obstetricia-forense,Medicina Preventiva,Ética e Medicina Legal,Obstetrícia forense
+medicina-preventiva.etica-e-medicina-legal.lesoes-corporais-e-pericia-criminal,Medicina Preventiva,Ética e Medicina Legal,Lesões corporais e perícia criminal
 outros.radiologia.principios-dos-metodos-de-imagem,Outros,Radiologia,Princípios dos métodos de imagem
 outros.radiologia.imagem-do-torax,Outros,Radiologia,Imagem do tórax
 outros.radiologia.imagem-do-abdome,Outros,Radiologia,Imagem do abdome

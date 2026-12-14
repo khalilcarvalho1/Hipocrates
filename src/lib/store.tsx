@@ -66,11 +66,16 @@ export interface UserData {
   riscadas: Record<string, string[]>
   prefs: Prefs
   filtro: Filtro
+  /** versão da árvore de assuntos em que o filtro foi salvo (os assuntos são guardados por posição) */
+  arvoreFiltro?: string
 }
+
+// troque quando a árvore de assuntos mudar, para não reaproveitar posições antigas no filtro salvo
+export const ARVORE_ASSUNTOS = 'taxonomia-561'
 
 const VAZIO: UserData = {
   versao: 1, tentativas: [], pastas: [], listas: [], simulados: {}, caderno: {}, flashcards: [], srs: {}, revisoesFc: [],
-  riscadas: {}, prefs: { porPagina: 5, fonte: 1, metaDiaria: 30, ordem: 'padrao' }, filtro: FILTRO_VAZIO,
+  riscadas: {}, prefs: { porPagina: 5, fonte: 1, metaDiaria: 30, ordem: 'padrao' }, filtro: FILTRO_VAZIO, arvoreFiltro: ARVORE_ASSUNTOS,
 }
 
 // Revisão do caderno de erros: volta em 1, 3, 7 e 15 dias; sai depois de 2 acertos seguidos.
@@ -91,7 +96,9 @@ function carregar(userId: string | null): UserData {
     const raw = localStorage.getItem(chave(userId))
     if (!raw) return structuredClone(VAZIO)
     const d = JSON.parse(raw)
-    return { ...structuredClone(VAZIO), ...d, prefs: { ...VAZIO.prefs, ...(d.prefs || {}) }, filtro: { ...FILTRO_VAZIO, ...(d.filtro || {}) } }
+    const filtro = { ...FILTRO_VAZIO, ...(d.filtro || {}) }
+    if (d.arvoreFiltro !== ARVORE_ASSUNTOS) filtro.assuntos = []
+    return { ...structuredClone(VAZIO), ...d, prefs: { ...VAZIO.prefs, ...(d.prefs || {}) }, filtro, arvoreFiltro: ARVORE_ASSUNTOS }
   } catch { return structuredClone(VAZIO) }
 }
 

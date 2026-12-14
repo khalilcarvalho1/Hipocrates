@@ -12,7 +12,7 @@ npm run build:index   # gera public/data/index.json a partir das questões
 npm run dev
 ```
 
-A árvore de assuntos do filtro (grande área > especialidade > tema) vem de `scripts/taxonomia.csv`, a taxonomia própria do Hipócrates. As questões herdadas da LAMMI chegam aos temas novos pela tabela `scripts/mapa-temas-lammi.csv`. Depois de mudar qualquer um dos dois, rode `npm run build:index`.
+A árvore de assuntos do filtro (grande área > especialidade > tema) vem de `scripts/taxonomia.csv`, a taxonomia própria do Hipócrates. As questões herdadas da LAMMI chegam aos temas novos primeiro pela tabela por arquivo `scripts/mapa-arquivos-lammi.csv` e, se o arquivo não estiver lá, pela tabela por tema `scripts/mapa-temas-lammi.csv`. Depois de mudar qualquer um deles, rode `npm run build:index` e troque `ARVORE_ASSUNTOS` em `src/lib/store.tsx`, para que filtros salvos com a árvore antiga sejam zerados.
 
 Sem `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` o app funciona em modo convidado: o progresso fica no navegador.
 
