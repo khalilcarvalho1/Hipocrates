@@ -1,9 +1,12 @@
 // Gera public/data/index.json: um índice compacto de TODAS as questões para o
 // filtro do banco (contagens ao vivo no navegador, sem baixar os enunciados).
 //
-// Árvore de assuntos (4 níveis no máximo):
-//   grande área (taxonomia própria do Hipócrates) > especialidade > tema > subtema
-// As duas últimas camadas vêm da hierarquia já existente (src/services/content-hierarchy.ts).
+// Árvore de assuntos (3 níveis): grande área > especialidade > tema, lida da
+// taxonomia própria do Hipócrates (scripts/taxonomia.csv). Todos os temas aparecem
+// no filtro, mesmo os que ainda não têm questões.
+// As questões herdadas da LAMMI são classificadas pelo tema/subtema antigo
+// (src/services/content-hierarchy.ts) e levadas ao tema novo pela tabela
+// scripts/mapa-temas-lammi.csv. Sem correspondência, ficam só na especialidade.
 //
 // Campos de prova (instituição, ano, finalidade, UF) são lidos do campo "source"
 // das questões (ex.: "USP R1 2025"). Questões sem "source" ficam como
@@ -70,7 +73,7 @@ const AREA_MAP = {
   'obstetricia':          ['Obstetrícia', null],
   'pediatria':            ['Pediatria', null],
   'medicina-preventiva':  ['Medicina Preventiva', null],
-  'medicina-militar':     ['Outros', 'Medicina Militar'],
+  'medicina-militar':     ['Cirurgia', 'Cirurgia Geral e Trauma'],
 }
 const GA_ORDER = ['Clínica Médica', 'Cirurgia', 'Ginecologia', 'Obstetrícia', 'Pediatria', 'Medicina Preventiva', 'Outros']
 
@@ -123,8 +126,35 @@ function ufFor(inst) {
   return UF_EXTRA[key] || instUF.get(key) || UF_EXTRA[inst.toUpperCase()] || instUF.get(inst.toUpperCase()) || null
 }
 
-// ── 4. Varre as questões ──────────────────────────────────────────────────────
-const subjects = [] // { id, label, parent }
+// ── 4. Árvore da taxonomia e tabela de correspondência ───────────────────────
+function lerCsv(arquivo) {
+  const linhas = fs.readFileSync(arquivo, 'utf8').replace(/^\uFEFF/, '').split('\n').filter(l => l.trim())
+  const celulas = l => {
+    const out = []; let cur = ''; let q = false
+    for (let i = 0; i < l.length; i++) {
+      const c = l[i]
+      if (q) { if (c === '"' && l[i + 1] === '"') { cur += '"'; i++ } else if (c === '"') q = false; else cur += c }
+      else if (c === '"') q = true
+      else if (c === ',') { out.push(cur); cur = '' }
+      else cur += c
+    }
+    out.push(cur)
+    return out.map(x => x.trim())
+  }
+  const [cab, ...resto] = linhas.map(celulas)
+  return resto.map(r => Object.fromEntries(cab.map((k, i) => [k, r[i] ?? ''])))
+}
+const taxonomia = lerCsv(path.join(__dirname, 'taxonomia.csv'))
+const espDaGa = new Map() // especialidade -> grande área
+for (const t of taxonomia) espDaGa.set(t.especialidade, t.grande_area)
+const mapa = new Map() // "pasta|tema|subtema" -> [especialidade, tema]
+for (const m of lerCsv(path.join(__dirname, 'mapa-temas-lammi.csv'))) {
+  if (!espDaGa.has(m.especialidade)) throw new Error(`mapa-temas-lammi.csv: especialidade fora da taxonomia: ${m.especialidade}`)
+  if (m.tema && !taxonomia.some(t => t.especialidade === m.especialidade && t.tema === m.tema)) throw new Error(`mapa-temas-lammi.csv: tema fora da taxonomia: ${m.especialidade} > ${m.tema}`)
+  mapa.set(`${m.pasta}|${m.tema_lammi}|${m.subtema_lammi}`, [m.especialidade, m.tema])
+}
+
+const subjects = [] // { l, p }
 const subjectKey = new Map() // "a|b|c" -> idx
 function subjectIdx(pathParts) {
   let parent = -1
@@ -139,8 +169,26 @@ function subjectIdx(pathParts) {
   }
   return parent
 }
-// garante a ordem das grandes áreas
-for (const ga of GA_ORDER) subjectIdx([ga])
+// a árvore inteira vem da taxonomia, na ordem das grandes áreas
+for (const ga of GA_ORDER) {
+  subjectIdx([ga])
+  for (const t of taxonomia) if (t.grande_area === ga) subjectIdx([ga, t.especialidade, t.tema])
+}
+for (const t of taxonomia) subjectIdx([t.grande_area, t.especialidade, t.tema])
+
+function assuntoDaQuestao(area, info) {
+  if (info) {
+    const m = mapa.get(`${area}|${info.tema}|${info.subtema ?? ''}`) || mapa.get(`${area}|${info.tema}|*`)
+    if (m) {
+      const [esp, tema] = m
+      return subjectIdx(tema ? [espDaGa.get(esp), esp, tema] : [espDaGa.get(esp), esp])
+    }
+    semMapa.add(`${area}|${info.tema}|${info.subtema ?? ''}`)
+  }
+  const [ga, esp] = AREA_MAP[area] || ['Outros', null]
+  return subjectIdx(esp && espDaGa.has(esp) ? [ga, esp] : [ga])
+}
+const semMapa = new Set()
 
 const dict = { inst: [], fin: [], uf: [], banca: [], file: [] }
 const dIdx = { inst: new Map(), fin: new Map(), uf: new Map(), banca: new Map(), file: new Map() }
@@ -157,7 +205,6 @@ let unknownThemes = new Set()
 for (const area of fs.readdirSync(qDir).sort()) {
   const areaDir = path.join(qDir, area)
   if (!fs.statSync(areaDir).isDirectory()) continue
-  const [ga, esp] = AREA_MAP[area] || ['Outros', area]
   for (const file of fs.readdirSync(areaDir).sort()) {
     if (!file.endsWith('.json')) continue
     const json = JSON.parse(fs.readFileSync(path.join(areaDir, file), 'utf8'))
@@ -167,13 +214,7 @@ for (const area of fs.readdirSync(qDir).sort()) {
     for (const q of qs) {
       const info = themeInfo.get(q.theme)
       if (!info) unknownThemes.add(q.theme)
-      const parts = [ga]
-      if (esp) parts.push(esp)
-      if (info) {
-        if (info.tema && info.tema !== esp) parts.push(info.tema)
-        if (info.subtema) parts.push(info.subtema)
-      } else parts.push('Outros temas')
-      const sIdx = subjectIdx(parts)
+      const sIdx = assuntoDaQuestao(area, info)
       const src = parseSource(q.source)
       rows.push([
         q.id,
@@ -222,4 +263,5 @@ const out = {
 }
 fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify(out))
 console.log(`index.json: ${rows.length} questões, ${subjects.length} assuntos, ${dict.inst.length} instituições, ${fcFiles.length} arquivos de flashcards`)
+if (semMapa.size) console.log('Temas da LAMMI sem linha em mapa-temas-lammi.csv (ficaram só na especialidade):', [...semMapa].join('; '))
 if (unknownThemes.size) console.log('Temas sem correspondência na hierarquia:', [...unknownThemes].slice(0, 30).join(', '), unknownThemes.size > 30 ? '…' : '')
