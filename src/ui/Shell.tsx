@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from './Icon'
 import { Dropdown, SELO, useIndex } from './kit'
+import { LinhaNav, Sheet } from './Tela'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { errosParaRevisar, hoje, useStore } from '@/lib/store'
 import { FILTRO_VAZIO } from '@/lib/qindex'
@@ -93,8 +94,55 @@ export function Shell() {
           </header>
           <main><Outlet /></main>
         </div>
+        <TabBar badges={badges} tema={tema} alternarTema={alternar} nome={nome} logado={!!user} sair={signOut} />
       </div>
     </TitleCtx.Provider>
+  )
+}
+
+// ── Barra de abas do celular: cinco destinos com nome, como nos apps ─────────
+const ABAS = [
+  { to: '/', icon: 'home', label: 'Início', end: true },
+  { to: '/questoes', icon: 'questoes', label: 'Questões' },
+  { to: '/listas', icon: 'listas', label: 'Listas' },
+  { to: '/desempenho', icon: 'desempenho', label: 'Evolução' },
+] as const
+
+function TabBar({ badges, tema, alternarTema, nome, logado, sair }: {
+  badges: { erros: number; fc: number }; tema: string; alternarTema: () => void; nome: string; logado: boolean; sair: () => void
+}) {
+  const [mais, setMais] = useState(false)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const ir = (to: string) => { setMais(false); navigate(to) }
+  const maisAtivo = ['/caderno-de-erros', '/flashcards'].some(p => pathname.startsWith(p))
+  const pendentes = badges.erros + badges.fc
+  return (
+    <>
+      <nav className="tabbar" aria-label="Navegação">
+        {ABAS.map(a => (
+          <NavLink key={a.to} to={a.to} end={'end' in a} className={({ isActive }) => `tab-item${isActive ? ' active' : ''}`}>
+            <span className="tab-ico"><Icon name={a.icon} size={21} /></span>{a.label}
+          </NavLink>
+        ))}
+        <button className={`tab-item${maisAtivo || mais ? ' active' : ''}`} onClick={() => setMais(true)}>
+          <span className="tab-ico"><Icon name="dots" size={21} /></span>Mais
+          {pendentes > 0 && <span className="side-badge">{pendentes > 99 ? '99+' : pendentes}</span>}
+        </button>
+      </nav>
+      {mais && (
+        <Sheet title="Mais" onClose={() => setMais(false)}>
+          <div className="navlist">
+            <LinhaNav icon="caderno" title="Caderno de erros" sub={badges.erros ? `${badges.erros} para revisar hoje` : 'Questões que você errou, com revisão espaçada'} onClick={() => ir('/caderno-de-erros')} />
+            <LinhaNav icon="flashcards" title="Flashcards" sub={badges.fc ? `${badges.fc} cartões para hoje` : 'Cartões com repetição espaçada'} onClick={() => ir('/flashcards')} />
+            <LinhaNav icon={tema === 'escuro' ? 'sun' : 'moon'} title={tema === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro'} onClick={() => { alternarTema(); setMais(false) }} />
+            {logado
+              ? <LinhaNav icon="logout" title="Sair" sub={nome} onClick={() => { setMais(false); sair() }} />
+              : <LinhaNav icon="user" title="Entrar" sub="Para salvar seu progresso na conta" onClick={() => ir('/login')} />}
+          </div>
+        </Sheet>
+      )}
+    </>
   )
 }
 
@@ -116,15 +164,18 @@ function BuscaGlobal() {
     return { assuntos, listas, questao }
   }, [q, idx, data.listas])
 
-  const ir = (fn: () => void) => { fn(); setQ(''); setOpen(false) }
+  const [aberta, setAberta] = useState(false)
+  const ir = (fn: () => void) => { fn(); setQ(''); setOpen(false); setAberta(false) }
 
-  return (
-    <div className="search">
+  return (<>
+    <button className="icon-btn search-toggle" onClick={() => setAberta(a => !a)} aria-label="Buscar"><Icon name={aberta ? 'x' : 'search'} size={18} /></button>
+    <div className={`search${aberta ? ' aberta' : ''}`}>
       <span className="ico"><Icon name="search" size={17} /></span>
       <input
         value={q} placeholder="Buscar assunto, lista ou ID da questão"
         onChange={e => { setQ(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
+        autoFocus={aberta}
       />
       {open && res && (
         <div className="search-results">
@@ -148,5 +199,5 @@ function BuscaGlobal() {
         </div>
       )}
     </div>
-  )
+  </>)
 }

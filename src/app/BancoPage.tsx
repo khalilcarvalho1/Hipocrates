@@ -1,22 +1,23 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '@/ui/Icon'
-import { Check, Empty, Loading, Toggle, fmt, useIndex } from '@/ui/kit'
+import { Empty, Toggle, fmt, useIndex } from '@/ui/kit'
 import { usePageTitle } from '@/ui/Shell'
+import { Esqueleto, LinhaNav, Sheet, Tela } from '@/ui/Tela'
 import { CriarDrawer } from './CriarDrawer'
+import { Estado, No, Seletor } from './Seletor'
 import { useStore } from '@/lib/store'
 import { DIFICULDADES, Dim, FILTRO_VAZIO, Filtro, QIndex, Situacao, aplicarFiltro, contarAba, filtroVazio } from '@/lib/qindex'
 
-type Aba = Dim
-const ABAS: { id: Aba; label: string }[] = [
-  { id: 'assuntos', label: 'Especialidade e assunto' },
-  { id: 'instituicoes', label: 'Instituição' },
-  { id: 'anos', label: 'Ano' },
-  { id: 'ufs', label: 'Região' },
-  { id: 'finalidades', label: 'Finalidade' },
-  { id: 'bancas', label: 'Banca' },
-  { id: 'dificuldades', label: 'Dificuldade' },
-  { id: 'avancados', label: 'Filtros avançados' },
+type Lista = Exclude<Dim, 'avancados'>
+const FILTROS: { id: Lista; label: string; icon: string; todos: string }[] = [
+  { id: 'assuntos', label: 'Especialidade e assunto', icon: 'book', todos: 'Todas as especialidades' },
+  { id: 'instituicoes', label: 'Instituição', icon: 'home', todos: 'Todas as instituições' },
+  { id: 'anos', label: 'Ano', icon: 'clock', todos: 'Todos os anos' },
+  { id: 'ufs', label: 'Região', icon: 'target', todos: 'Todo o país' },
+  { id: 'finalidades', label: 'Finalidade', icon: 'flame', todos: 'Todas as finalidades' },
+  { id: 'bancas', label: 'Banca', icon: 'tag', todos: 'Todas as bancas' },
+  { id: 'dificuldades', label: 'Dificuldade', icon: 'bolt', todos: 'Todas as dificuldades' },
 ]
 
 const UF_NOMES: Record<string, string> = {
@@ -26,6 +27,13 @@ const UF_NOMES: Record<string, string> = {
   SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins',
 }
 export const nomeUF = (uf: string) => (UF_NOMES[uf] ? `${UF_NOMES[uf]}${uf !== 'BR' ? ` (${uf})` : ''}` : uf)
+const REGIOES: [string, string[]][] = [
+  ['Norte', ['AC', 'AM', 'AP', 'PA', 'RO', 'RR', 'TO']],
+  ['Nordeste', ['AL', 'BA', 'CE', 'MA', 'PB', 'PE', 'PI', 'RN', 'SE']],
+  ['Centro-Oeste', ['DF', 'GO', 'MS', 'MT']],
+  ['Sudeste', ['ES', 'MG', 'RJ', 'SP']],
+  ['Sul', ['PR', 'RS', 'SC']],
+]
 
 const SITUACOES: { id: Situacao; label: string }[] = [
   { id: 'nao_resolvi', label: 'Não resolvi' },
@@ -33,184 +41,174 @@ const SITUACOES: { id: Situacao; label: string }[] = [
   { id: 'errei', label: 'Errei' },
 ]
 
+export const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
+
 export function BancoPage() {
-  usePageTitle('Banco de questões', 'Filtre questões de acordo com o seu objetivo')
+  usePageTitle('Banco de questões', 'Escolha os filtros e toque em Continuar')
   const { idx, erro } = useIndex()
   if (erro) return <div className="page"><Empty title="Não consegui carregar o banco" text={erro} /></div>
-  if (!idx) return <div className="page"><Loading text="Carregando o banco de questões…" /></div>
+  if (!idx) return <div className="page banco-home"><div className="skel" style={{ height: 96, marginBottom: 14 }} /><Esqueleto linhas={8} altura={62} /></div>
   return <Filtros idx={idx} />
 }
 
 function Filtros({ idx }: { idx: QIndex }) {
   const { data, setFiltro, status } = useStore()
   const f = data.filtro
-  const [aba, setAba] = useState<Aba>('assuntos')
-  const [busca, setBusca] = useState('')
-  const [criar, setCriar] = useState<null | 'lista' | 'simulado'>(null)
   const navigate = useNavigate()
+  const [aberto, setAberto] = useState<Lista | 'avancados' | null>(null)
+  const [continuar, setContinuar] = useState(false)
+  const [aplicados, setAplicados] = useState(false)
+  const [criar, setCriar] = useState<null | 'lista' | 'simulado'>(null)
 
   const total = useMemo(() => aplicarFiltro(idx, f, status), [idx, f, status])
-  const contagens = useMemo(() => (aba === 'avancados' ? new Map<number, number>() : contarAba(idx, f, status, aba)), [idx, f, status, aba])
-
-  const set = (p: Partial<Filtro>) => setFiltro(x => ({ ...x, ...p }))
-  const toggleIn = (k: keyof Filtro, v: number) => {
-    const arr = f[k] as number[]
-    set({ [k]: arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v] } as Partial<Filtro>)
-  }
-
-  const abaMarcada = (a: Aba) => {
-    if (a === 'avancados') return f.situacao.length < 3 || f.somenteComImagem || f.incluirAnuladas
-    return (f[a] as number[]).length > 0
-  }
+  const set = useCallback((p: Partial<Filtro>) => setFiltro(x => ({ ...x, ...p })), [setFiltro])
+  const resumo = useMemo(() => resumos(idx, f), [idx, f])
+  const nAplicados = Object.values(resumo).reduce((a, r) => a + r.n, 0) + (avancadoMudou(f) ? 1 : 0)
 
   return (
-    <div className="page" style={{ paddingBottom: 0 }}>
-      <div className="filter-layout">
-        <section className="card" aria-label="Filtros">
-          <div className="tabs" role="tablist">
-            {ABAS.map(a => (
-              <button key={a.id} role="tab" aria-selected={aba === a.id} className={`tab${aba === a.id ? ' active' : ''}`} onClick={() => { setAba(a.id); setBusca('') }}>
-                {abaMarcada(a.id) && <span className="done"><Icon name="check" size={11} stroke={3.4} /></span>}
-                {a.label}
-              </button>
-            ))}
-          </div>
-
-          {aba !== 'avancados' && (
-            <div className="filter-panel-head">
-              <div style={{ position: 'relative', flex: 1 }}>
-                <span style={{ position: 'absolute', left: 12, top: 10, color: 'var(--muted)' }}><Icon name="search" size={17} /></span>
-                <input className="input" style={{ paddingLeft: 38 }} placeholder="Busque por um item" value={busca} onChange={e => setBusca(e.target.value)} />
-              </div>
-              {abaMarcada(aba) && <button className="btn btn-ghost btn-sm" onClick={() => set({ [aba]: [] } as Partial<Filtro>)}>Limpar aba</button>}
-            </div>
-          )}
-
-          <div className="filter-list">
-            {aba === 'assuntos' && <ArvoreAssuntos idx={idx} f={f} set={set} busca={busca} contagens={contagens} />}
-            {aba === 'instituicoes' && (
-              <ListaOpcoes
-                itens={idx.instituicoes.map((nome, i) => ({ v: i, label: nome }))
-                  .sort((a, b) => (a.label === 'Sem instituição' ? 1 : b.label === 'Sem instituição' ? -1 : a.label.localeCompare(b.label)))}
-                sel={f.instituicoes} toggle={v => toggleIn('instituicoes', v)} busca={busca} contagens={contagens}
-              />
-            )}
-            {aba === 'anos' && (
-              <ListaOpcoes
-                itens={[...new Set(idx.rows.map(r => r.ano))].sort((a, b) => b - a).map(a => ({ v: a, label: a ? String(a) : 'Sem ano' }))}
-                sel={f.anos} toggle={v => toggleIn('anos', v)} busca={busca} contagens={contagens}
-              />
-            )}
-            {aba === 'ufs' && (
-              <ListaOpcoes
-                itens={[{ v: -1, label: 'Não identificada' }, ...idx.ufs.map((u, i) => ({ v: i, label: nomeUF(u) }))]
-                  .sort((a, b) => (a.v === -1 ? 1 : b.v === -1 ? -1 : a.label.localeCompare(b.label)))}
-                sel={f.ufs} toggle={v => toggleIn('ufs', v)} busca={busca} contagens={contagens}
-              />
-            )}
-            {aba === 'finalidades' && (
-              <ListaOpcoes itens={idx.finalidades.map((l, i) => ({ v: i, label: l }))} sel={f.finalidades} toggle={v => toggleIn('finalidades', v)} busca={busca} contagens={contagens} />
-            )}
-            {aba === 'bancas' && (
-              idx.bancas.length ? (
-                <ListaOpcoes itens={idx.bancas.map((l, i) => ({ v: i, label: l }))} sel={f.bancas} toggle={v => toggleIn('bancas', v)} busca={busca} contagens={contagens} />
-              ) : (
-                <Empty title="Ainda sem banca registrada" text="As questões atuais não trazem a organizadora da prova. A banca passa a aparecer aqui quando as provas oficiais forem importadas." />
-              )
-            )}
-            {aba === 'dificuldades' && (
-              <ListaOpcoes itens={[3, 2, 1, 0].map(d => ({ v: d, label: DIFICULDADES[d] }))} sel={f.dificuldades} toggle={v => toggleIn('dificuldades', v)} busca={busca} contagens={contagens} />
-            )}
-            {aba === 'avancados' && <Avancados f={f} set={set} />}
-          </div>
-        </section>
-
-        <aside className="card summary" aria-label="Resumo do filtro">
-          <div className="summary-total">
+    <div className="page banco-home">
+      <div className="banco-grid">
+        <div>
+          <div className="banco-count" aria-live="polite">
             <div className="n">{fmt(total.length)}</div>
-            <div className="muted small" style={{ fontWeight: 700 }}>questões encontradas</div>
+            <div className="t">{total.length === 1 ? 'questão' : 'questões'} com os filtros escolhidos</div>
           </div>
+
+          <div className="card navlist" aria-label="Filtros">
+            {FILTROS.map(x => {
+              const r = resumo[x.id]
+              return (
+                <LinhaNav
+                  key={x.id} icon={x.icon} title={x.label} sub={r.n ? r.texto : x.todos}
+                  right={r.n ? <span className="pill pill-gold">{r.n}</span> : undefined}
+                  onClick={() => setAberto(x.id)}
+                />
+              )
+            })}
+            <LinhaNav
+              icon="filter" title="Filtros avançados" destaque
+              sub={textoAvancado(f)}
+              right={avancadoMudou(f) ? <span className="pill pill-gold">1</span> : undefined}
+              onClick={() => setAberto('avancados')}
+            />
+          </div>
+        </div>
+
+        <aside className="card summary hide-m" aria-label="Filtros aplicados">
           <div className="summary-sec">
-            <h4>Incluir questões</h4>
-            <div className="summary-chips">
-              {SITUACOES.filter(s => f.situacao.includes(s.id)).map(s => <span key={s.id} className="chip chip-ok">{s.label}</span>)}
-              {f.somenteComImagem && <span className="chip chip-ok">Só com imagem</span>}
-              <span className="chip chip-ok">{f.incluirAnuladas ? 'Com anuladas' : 'Sem anuladas'}</span>
-              <button className="chip chip-click" onClick={() => setAba('avancados')} title="Editar"><Icon name="edit" size={13} /></button>
-            </div>
+            <h4>Filtros aplicados</h4>
+            <Aplicados idx={idx} f={f} set={set} />
           </div>
-          <ResumoChips idx={idx} f={f} set={set} total={total.length} />
         </aside>
       </div>
 
-      <div className="actionbar">
-        <button className="link" onClick={() => setFiltro(FILTRO_VAZIO)} disabled={filtroVazio(f)}>Redefinir filtros</button>
+      <div className="actionbar banco-bar">
+        <button className="link" onClick={() => setFiltro(FILTRO_VAZIO)} disabled={filtroVazio(f)}>Limpar filtros</button>
         <div style={{ flex: 1 }} />
-        <button className="btn btn-gold-outline" disabled={!total.length} onClick={() => setCriar('lista')}><Icon name="plus" size={17} /><span className="hide-m">Criar </span>lista</button>
-        <button className="btn btn-gold-outline" disabled={!total.length} onClick={() => setCriar('simulado')}><Icon name="simulado" size={17} /><span className="hide-m">Criar </span>simulado</button>
-        <button className="btn btn-primary" disabled={!total.length} onClick={() => navigate('/questoes/resolver')}>Ver questões <Icon name="arrowR" size={17} /></button>
+        <button className="btn btn-primary btn-lg banco-continuar" disabled={!total.length} onClick={() => setContinuar(true)}>
+          Continuar <Icon name="arrowR" size={18} />
+        </button>
       </div>
+
+      {aberto && aberto !== 'avancados' && <SeletorDim idx={idx} dim={aberto} f={f} set={set} total={total.length} onClose={() => setAberto(null)} />}
+      {aberto === 'avancados' && <Avancados f={f} set={set} total={total.length} onClose={() => setAberto(null)} />}
+
+      {continuar && (
+        <Sheet title={`${fmt(total.length)} questões prontas`} onClose={() => setContinuar(false)}>
+          <div className="navlist">
+            <LinhaNav icon="simulado" title="Criar simulado" sub="Com tempo de prova e resultado no final" onClick={() => { setContinuar(false); setCriar('simulado') }} />
+            <LinhaNav icon="listas" title="Criar lista" sub="Para resolver no seu ritmo e retomar depois" onClick={() => { setContinuar(false); setCriar('lista') }} />
+            <LinhaNav icon="eye" title="Ver questões" sub="Resolver agora, sem salvar uma lista" onClick={() => navigate('/questoes/resolver')} />
+            <LinhaNav icon="filter" title="Filtros aplicados" right={<span className="pill pill-gold">{nAplicados}</span>} onClick={() => { setContinuar(false); setAplicados(true) }} />
+          </div>
+        </Sheet>
+      )}
+
+      {aplicados && (
+        <Tela title="Filtros aplicados" onBack={() => { setAplicados(false); setContinuar(true) }} onClose={() => setAplicados(false)}
+          footer={<button className="btn btn-primary btn-lg btn-block" onClick={() => { setAplicados(false); setContinuar(true) }}>Continuar · {fmt(total.length)} questões</button>}>
+          <div style={{ padding: '6px 18px 18px' }}><Aplicados idx={idx} f={f} set={set} /></div>
+        </Tela>
+      )}
 
       {criar && <CriarDrawer idx={idx} ids={total.map(r => r.id)} tipoInicial={criar} onClose={() => setCriar(null)} />}
     </div>
   )
 }
 
-function ListaOpcoes({ itens, sel, toggle, busca, contagens }: {
-  itens: { v: number; label: string }[]; sel: number[]; toggle: (v: number) => void; busca: string; contagens: Map<number, number>
-}) {
-  const t = norm(busca)
-  const vis = itens.filter(i => !t || norm(i.label).includes(t))
-  if (!vis.length) return <p className="muted small" style={{ padding: 16 }}>Nenhum item com “{busca}”.</p>
+// ── Seletor de cada filtro ──────────────────────────────────────────────────
+function SeletorDim({ idx, dim, f, set, total, onClose }: { idx: QIndex; dim: Lista; f: Filtro; set: (p: Partial<Filtro>) => void; total: number; onClose: () => void }) {
+  const { status } = useStore()
+  const contagens = useMemo(() => contarAba(idx, f, status, dim), [idx, f, status, dim])
+  const info = FILTROS.find(x => x.id === dim)!
+  const sel = f[dim] as number[]
+  const limpar = () => set({ [dim]: [] } as Partial<Filtro>)
+
+  const cfg = useMemo(() => {
+    if (dim === 'assuntos') return arvoreAssuntos(idx, f, set, contagens)
+    if (dim === 'ufs') return arvoreRegioes(idx, f, set, contagens)
+    const itens = itensPlanos(idx, dim)
+    const mapa = new Map(itens.map(i => [String(i.v), i]))
+    return {
+      raiz: itens.map(i => String(i.v)),
+      no: (k: string): No => { const i = mapa.get(k)!; return { k, label: i.label, filhos: [], n: contagens.get(i.v) || 0 } },
+      estado: (k: string): Estado => (sel.includes(Number(k)) ? 'on' : 'off'),
+      alternar: (k: string) => { const v = Number(k); set({ [dim]: sel.includes(v) ? sel.filter(x => x !== v) : [...sel, v] } as Partial<Filtro>) },
+      buscar: itens.length > 12 ? (t: string) => itens.filter(i => norm(i.label).includes(norm(t))).map(i => String(i.v)) : undefined,
+    }
+  }, [dim, idx, f, set, contagens, sel])
+
   return (
-    <>
-      <div className="muted small" style={{ padding: '6px 10px', fontWeight: 700 }}>{fmt(vis.length)} itens</div>
-      {vis.map(i => {
-        const n = contagens.get(i.v) || 0
-        const on = sel.includes(i.v)
-        return (
-          <div key={i.v} className={`opt${!n && !on ? ' zero' : ''}`} onClick={() => toggle(i.v)} role="checkbox" aria-checked={on}>
-            <Check state={on ? 'on' : 'off'} />
-            <span>{i.label}</span>
-            <span className="count">{fmt(n)}</span>
-          </div>
-        )
-      })}
-    </>
+    <Seletor
+      titulo={info.label} total={total} onClose={onClose} onLimpar={limpar} temSelecao={sel.length > 0}
+      placeholder={dim === 'assuntos' ? 'Buscar especialidade ou tema' : `Buscar ${info.label.toLowerCase()}`}
+      vazio={dim === 'bancas' ? <Empty title="Ainda sem banca registrada" text="As questões atuais não trazem a organizadora da prova. A banca passa a aparecer aqui quando as provas oficiais forem importadas." /> : undefined}
+      {...cfg}
+    />
   )
 }
 
-export const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
-
-function ArvoreAssuntos({ idx, f, set, busca, contagens }: { idx: QIndex; f: Filtro; set: (p: Partial<Filtro>) => void; busca: string; contagens: Map<number, number> }) {
-  const [abertos, setAbertos] = useState<Set<number>>(() => new Set())
-  const selSet = useMemo(() => new Set(f.assuntos), [f.assuntos])
-  const t = norm(busca)
-
-  const visiveis = useMemo(() => {
-    if (!t) return null
-    const vis = new Set<number>()
-    for (const s of idx.subjects) {
-      if (norm(s.label).includes(t)) { vis.add(s.i); s.ancestors.forEach(a => vis.add(a)) }
+function itensPlanos(idx: QIndex, dim: Lista): { v: number; label: string }[] {
+  if (dim === 'instituicoes') {
+    // a UF mais comum de cada instituição, para mostrar "UF · nome"
+    const ufDe = new Map<number, Map<number, number>>()
+    for (const r of idx.rows) {
+      if (!ufDe.has(r.inst)) ufDe.set(r.inst, new Map())
+      const m = ufDe.get(r.inst)!
+      m.set(r.uf, (m.get(r.uf) || 0) + 1)
     }
-    return vis
-  }, [t, idx])
+    const uf = (i: number) => {
+      const m = ufDe.get(i)
+      if (!m) return ''
+      const [u] = [...m.entries()].sort((a, b) => b[1] - a[1])[0]
+      return u >= 0 ? idx.ufs[u] : ''
+    }
+    return idx.instituicoes.map((nome, i) => ({ v: i, label: uf(i) && nome !== 'Sem instituição' ? `${uf(i)} · ${nome}` : nome }))
+      .sort((a, b) => (a.label === 'Sem instituição' ? 1 : b.label === 'Sem instituição' ? -1 : a.label.localeCompare(b.label)))
+  }
+  if (dim === 'anos') return [...new Set(idx.rows.map(r => r.ano))].sort((a, b) => b - a).map(a => ({ v: a, label: a ? String(a) : 'Sem ano' }))
+  if (dim === 'finalidades') return idx.finalidades.map((l, i) => ({ v: i, label: l }))
+  if (dim === 'bancas') return idx.bancas.map((l, i) => ({ v: i, label: l }))
+  return [3, 2, 1, 0].map(d => ({ v: d, label: DIFICULDADES[d] }))
+}
 
+function arvoreAssuntos(idx: QIndex, f: Filtro, set: (p: Partial<Filtro>) => void, contagens: Map<number, number>) {
+  const selSet = new Set(f.assuntos)
   const temDesc = (n: number): boolean => idx.subjects[n].children.some(c => selSet.has(c) || temDesc(c))
-  const estado = (i: number): 'on' | 'off' | 'part' => {
+  const estadoN = (i: number): Estado => {
     const s = idx.subjects[i]
     if (selSet.has(i) || s.ancestors.some(a => selSet.has(a))) return 'on'
     return temDesc(i) ? 'part' : 'off'
   }
-
-  const alternar = (i: number) => {
+  const alternarN = (i: number) => {
     const s = idx.subjects[i]
-    const st = estado(i)
+    const st = estadoN(i)
     const sel = new Set(f.assuntos)
     const descendentes = (n: number): number[] => idx.subjects[n].children.flatMap(c => [c, ...descendentes(c)])
     if (st === 'on') {
       if (sel.has(i)) sel.delete(i)
       else {
+        // desmarcar um item cujo pai está marcado: o pai vira a lista dos irmãos
         const anc = s.ancestors.find(a => sel.has(a))!
         sel.delete(anc)
         const caminho = [...s.ancestors.slice(s.ancestors.indexOf(anc)), i]
@@ -229,49 +227,83 @@ function ArvoreAssuntos({ idx, f, set, busca, contagens }: { idx: QIndex; f: Fil
     }
     set({ assuntos: [...sel] })
   }
-
-  const render = (i: number): JSX.Element | null => {
-    const s = idx.subjects[i]
-    if (visiveis && !visiveis.has(i)) return null
-    const n = contagens.get(i) || 0
-    const aberto = visiveis ? true : abertos.has(i)
-    const st = estado(i)
-    return (
-      <div key={i}>
-        <div className={`opt${!n && st === 'off' ? ' zero' : ''}`} style={{ paddingLeft: 10 + s.depth * 22 }} onClick={() => alternar(i)} role="checkbox" aria-checked={st === 'on' ? true : st === 'part' ? 'mixed' : false}>
-          {s.children.length ? (
-            <button className="tree-toggle" onClick={e => { e.stopPropagation(); setAbertos(a => { const x = new Set(a); if (x.has(i)) x.delete(i); else x.add(i); return x }) }} aria-label={aberto ? 'Recolher' : 'Expandir'}>
-              <Icon name={aberto ? 'chevronD' : 'chevronR'} size={15} />
-            </button>
-          ) : <span className="tree-spacer" />}
-          <Check state={st} />
-          <span className={s.depth === 0 ? 'ga-label' : undefined}>{s.label}</span>
-          <span className="count">{fmt(n)}</span>
-        </div>
-        {aberto && s.children.map(render)}
-      </div>
-    )
+  return {
+    raiz: idx.roots.map(String),
+    no: (k: string): No => {
+      const s = idx.subjects[Number(k)]
+      return { k, label: s.label, sub: s.path.slice(0, -1).join(' › ') || undefined, filhos: s.children.map(String), n: contagens.get(s.i) || 0 }
+    },
+    estado: (k: string) => estadoN(Number(k)),
+    alternar: (k: string) => alternarN(Number(k)),
+    buscar: (t: string) => {
+      const x = norm(t)
+      return idx.subjects.filter(s => norm(s.label).includes(x)).sort((a, b) => a.depth - b.depth).map(s => String(s.i))
+    },
   }
-
-  return (
-    <>
-      <div className="muted small" style={{ padding: '6px 10px', fontWeight: 700 }}>{idx.roots.length} grandes áreas · {idx.subjects.length} assuntos</div>
-      {idx.roots.map(render)}
-    </>
-  )
 }
 
-function Avancados({ f, set }: { f: Filtro; set: (p: Partial<Filtro>) => void }) {
+function arvoreRegioes(idx: QIndex, f: Filtro, set: (p: Partial<Filtro>) => void, contagens: Map<number, number>) {
+  const posUF = new Map(idx.ufs.map((u, i) => [u, i]))
+  const regioes = REGIOES.map(([nome, ufs]) => ({ nome, ufs: ufs.map(u => posUF.get(u)).filter((x): x is number => x !== undefined) })).filter(r => r.ufs.length)
+  const soltas = idx.ufs.map((_, i) => i).filter(i => !regioes.some(r => r.ufs.includes(i)))
+  const sel = new Set(f.ufs)
+  const ufsDe = (k: string): number[] => (k.startsWith('r:') ? regioes.find(r => `r:${r.nome}` === k)!.ufs : [Number(k.slice(2))])
+  const nUF = (u: number) => contagens.get(u) || 0
+  return {
+    raiz: [...soltas.map(i => `u:${i}`), ...regioes.map(r => `r:${r.nome}`), 'u:-1'],
+    no: (k: string): No => {
+      if (k.startsWith('r:')) {
+        const r = regioes.find(x => `r:${x.nome}` === k)!
+        return { k, label: r.nome, sub: `${r.ufs.length} ${r.ufs.length === 1 ? 'estado' : 'estados'}`, filhos: r.ufs.map(u => `u:${u}`), n: r.ufs.reduce((a, u) => a + nUF(u), 0) }
+      }
+      const u = Number(k.slice(2))
+      return { k, label: u < 0 ? 'Não identificada' : nomeUF(idx.ufs[u]), filhos: [], n: nUF(u) }
+    },
+    estado: (k: string): Estado => {
+      const us = ufsDe(k)
+      const m = us.filter(u => sel.has(u)).length
+      return m === 0 ? 'off' : m === us.length ? 'on' : 'part'
+    },
+    alternar: (k: string) => {
+      const us = ufsDe(k)
+      const tudo = us.every(u => sel.has(u))
+      us.forEach(u => (tudo ? sel.delete(u) : sel.add(u)))
+      set({ ufs: [...sel] })
+    },
+    buscar: (t: string) => {
+      const x = norm(t)
+      return [...idx.ufs.map((u, i) => ({ k: `u:${i}`, l: nomeUF(u) })), ...regioes.map(r => ({ k: `r:${r.nome}`, l: r.nome }))].filter(o => norm(o.l).includes(x)).map(o => o.k)
+    },
+  }
+}
+
+// ── Filtros avançados ───────────────────────────────────────────────────────
+const avancadoMudou = (f: Filtro) => f.situacao.length < 3 || f.somenteComImagem || f.incluirAnuladas
+function textoAvancado(f: Filtro) {
+  if (!avancadoMudou(f)) return 'Situação, imagem e questões anuladas'
+  const p: string[] = []
+  if (f.situacao.length < 3) p.push(SITUACOES.filter(s => f.situacao.includes(s.id)).map(s => s.label).join(' e '))
+  if (f.somenteComImagem) p.push('só com imagem')
+  if (f.incluirAnuladas) p.push('com anuladas')
+  return p.join(' · ')
+}
+
+function Avancados({ f, set, total, onClose }: { f: Filtro; set: (p: Partial<Filtro>) => void; total: number; onClose: () => void }) {
   const toggleSit = (s: Situacao) => {
     const has = f.situacao.includes(s)
     if (has && f.situacao.length === 1) return
     set({ situacao: has ? f.situacao.filter(x => x !== s) : [...f.situacao, s] })
   }
+  const limpar = () => set({ situacao: FILTRO_VAZIO.situacao, somenteComImagem: false, incluirAnuladas: false })
   return (
-    <div>
+    <Tela
+      title="Filtros avançados" onBack={onClose}
+      actions={avancadoMudou(f) ? <button className="tela-back" onClick={limpar} aria-label="Limpar filtros avançados"><Icon name="trash" size={18} /></button> : undefined}
+      footer={<button className="btn btn-primary btn-lg btn-block" onClick={onClose}>Confirmar · {fmt(total)} questões</button>}
+    >
       <div className="adv-group">
-        <h4>Situação <span className="req">OBRIGATÓRIO</span></h4>
-        <p className="muted small mb-8">Pela sua última tentativa em cada questão. Marque pelo menos uma.</p>
+        <h4>Situação <span className="req">Obrigatório</span></h4>
+        <p className="muted small mb-8">Pela sua última tentativa em cada questão. Deixe pelo menos uma ligada.</p>
         {SITUACOES.map(s => (
           <div key={s.id} className="adv-line"><span>{s.label}</span><Toggle on={f.situacao.includes(s.id)} onChange={() => toggleSit(s.id)} label={s.label} /></div>
         ))}
@@ -284,38 +316,58 @@ function Avancados({ f, set }: { f: Filtro; set: (p: Partial<Filtro>) => void })
         <h4>Vigência</h4>
         <div className="adv-line"><span>Incluir questões anuladas</span><Toggle on={f.incluirAnuladas} onChange={v => set({ incluirAnuladas: v })} /></div>
       </div>
-    </div>
+    </Tela>
   )
 }
 
-function ResumoChips({ idx, f, set, total }: { idx: QIndex; f: Filtro; set: (p: Partial<Filtro>) => void; total: number }) {
-  const grupos: { titulo: string; chips: { key: string; label: string; rm: () => void }[] }[] = [
-    { titulo: 'Assunto', chips: f.assuntos.map(i => ({ key: `a${i}`, label: idx.subjects[i].path.join(' › '), rm: () => set({ assuntos: f.assuntos.filter(x => x !== i) }) })) },
-    { titulo: 'Instituição', chips: f.instituicoes.map(i => ({ key: `i${i}`, label: idx.instituicoes[i], rm: () => set({ instituicoes: f.instituicoes.filter(x => x !== i) }) })) },
-    { titulo: 'Ano', chips: f.anos.map(a => ({ key: `y${a}`, label: a ? String(a) : 'Sem ano', rm: () => set({ anos: f.anos.filter(x => x !== a) }) })) },
-    { titulo: 'Região', chips: f.ufs.map(u => ({ key: `u${u}`, label: u < 0 ? 'Não identificada' : nomeUF(idx.ufs[u]), rm: () => set({ ufs: f.ufs.filter(x => x !== u) }) })) },
-    { titulo: 'Finalidade', chips: f.finalidades.map(i => ({ key: `f${i}`, label: idx.finalidades[i], rm: () => set({ finalidades: f.finalidades.filter(x => x !== i) }) })) },
-    { titulo: 'Banca', chips: f.bancas.map(i => ({ key: `b${i}`, label: idx.bancas[i], rm: () => set({ bancas: f.bancas.filter(x => x !== i) }) })) },
-    { titulo: 'Dificuldade', chips: f.dificuldades.map(d => ({ key: `d${d}`, label: DIFICULDADES[d], rm: () => set({ dificuldades: f.dificuldades.filter(x => x !== d) }) })) },
-  ].filter(g => g.chips.length)
+// ── Resumo do que está marcado ──────────────────────────────────────────────
+function rotulos(idx: QIndex, f: Filtro): Record<Lista, { key: string; label: string; v: number }[]> {
+  return {
+    assuntos: f.assuntos.map(i => ({ key: `a${i}`, v: i, label: idx.subjects[i].label })),
+    instituicoes: f.instituicoes.map(i => ({ key: `i${i}`, v: i, label: idx.instituicoes[i] })),
+    anos: [...f.anos].sort((a, b) => b - a).map(a => ({ key: `y${a}`, v: a, label: a ? String(a) : 'Sem ano' })),
+    ufs: f.ufs.map(u => ({ key: `u${u}`, v: u, label: u < 0 ? 'Não identificada' : (UF_NOMES[idx.ufs[u]] || idx.ufs[u]) })),
+    finalidades: f.finalidades.map(i => ({ key: `f${i}`, v: i, label: idx.finalidades[i] })),
+    bancas: f.bancas.map(i => ({ key: `b${i}`, v: i, label: idx.bancas[i] })),
+    dificuldades: f.dificuldades.map(d => ({ key: `d${d}`, v: d, label: DIFICULDADES[d] })),
+  }
+}
 
+function resumos(idx: QIndex, f: Filtro) {
+  const r = rotulos(idx, f)
+  const out = {} as Record<Lista, { n: number; texto: string }>
+  for (const k of Object.keys(r) as Lista[]) {
+    const l = r[k].map(x => x.label)
+    out[k] = { n: l.length, texto: l.length > 2 ? `${l.slice(0, 2).join(', ')} e mais ${l.length - 2}` : l.join(', ') }
+  }
+  return out
+}
+
+function Aplicados({ idx, f, set }: { idx: QIndex; f: Filtro; set: (p: Partial<Filtro>) => void }) {
+  const r = rotulos(idx, f)
+  const grupos = FILTROS.filter(x => r[x.id].length)
+  if (!grupos.length && !avancadoMudou(f)) return <p className="muted small">Nenhum filtro ainda: o banco inteiro está valendo.</p>
   return (
-    <div className="summary-sec">
-      <h4>{fmt(total)} questões em:</h4>
-      {!grupos.length && <p className="muted small">Todo o banco. Marque itens nas abas para refinar.</p>}
+    <>
       {grupos.map(g => (
-        <div key={g.titulo} className="mb-8">
-          <div className="small" style={{ fontWeight: 800, color: 'var(--text-2)', marginBottom: 6 }}>{g.titulo}</div>
+        <div key={g.id} className="mb-12">
+          <div className="small" style={{ fontWeight: 800, color: 'var(--text-2)', marginBottom: 6 }}>{g.label}</div>
           <div className="summary-chips">
-            {g.chips.map(c => (
-              <span key={c.key} className="chip" title={c.label}>
-                <span style={{ maxWidth: 250, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.label}</span>
-                <button onClick={c.rm} aria-label={`Remover ${c.label}`}><Icon name="x" size={13} /></button>
+            {r[g.id].map(c => (
+              <span key={c.key} className="chip" title={g.id === 'assuntos' ? idx.subjects[c.v].path.join(' › ') : c.label}>
+                <span style={{ maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.label}</span>
+                <button onClick={() => set({ [g.id]: (f[g.id] as number[]).filter(x => x !== c.v) } as Partial<Filtro>)} aria-label={`Remover ${c.label}`}><Icon name="x" size={13} /></button>
               </span>
             ))}
           </div>
         </div>
       ))}
-    </div>
+      {avancadoMudou(f) && (
+        <div className="mb-12">
+          <div className="small" style={{ fontWeight: 800, color: 'var(--text-2)', marginBottom: 6 }}>Filtros avançados</div>
+          <div className="summary-chips"><span className="chip chip-gold">{textoAvancado(f)}</span></div>
+        </div>
+      )}
+    </>
   )
 }
