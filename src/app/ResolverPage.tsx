@@ -1,0 +1,207 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Icon } from '@/ui/Icon'
+import { Empty, Loading, Modal, fmt, useIndex } from '@/ui/kit'
+import { usePageTitle } from '@/ui/Shell'
+import { Origem, errosParaRevisar, useStore } from '@/lib/store'
+import { QIndex, Question, aplicarFiltro, embaralhar, getQuestions } from '@/lib/qindex'
+import { EstadoQ, QuestionCard } from './QuestionCard'
+import { AddListaDrawer } from './modais'
+
+type Modo = 'filtro' | 'ids' | 'lista' | 'caderno'
+
+export function ResolverPage({ modo }: { modo: Modo }) {
+  const { idx, erro } = useIndex()
+  if (erro) return <div className="page"><Empty title="Não consegui carregar o banco" text={erro} /></div>
+  if (!idx) return <div className="page"><Loading /></div>
+  return <Resolver idx={idx} modo={modo} />
+}
+
+function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
+  const { data, status, setPrefs, editarLista, responder } = useStore()
+  const { id: listaId } = useParams()
+  const [sp] = useSearchParams()
+  const navigate = useNavigate()
+  const lista = modo === 'lista' ? data.listas.find(l => l.id === listaId) : undefined
+  const prefs = data.prefs
+
+  const titulo = modo === 'lista' ? (lista?.nome || 'Lista') : modo === 'caderno' ? 'Revisão do caderno de erros' : 'Resolver questões'
+  usePageTitle(titulo, modo === 'filtro' ? 'Questões do seu filtro' : modo === 'lista' ? 'Lista de questões' : modo === 'caderno' ? 'Questões que voltaram para revisão hoje' : undefined)
+
+  // a lista de IDs é congelada ao abrir a página, para não mudar enquanto você responde
+  const [seed] = useState(() => Math.floor(Math.random() * 1e9))
+  const ids = useMemo(() => {
+    if (modo === 'ids') return (sp.get('ids') || '').split(',').map(s => s.trim()).filter(id => idx.byId.has(id))
+    if (modo === 'lista') return lista?.questoes.filter(id => idx.byId.has(id)) || []
+    if (modo === 'caderno') return errosParaRevisar(data).map(i => i.q).filter(id => idx.byId.has(id))
+    let rows = aplicarFiltro(idx, data.filtro, status)
+    if (prefs.ordem === 'recentes') rows = rows.slice().sort((a, b) => b.ano - a.ano)
+    if (prefs.ordem === 'antigas') rows = rows.slice().sort((a, b) => (a.ano || 9999) - (b.ano || 9999))
+    if (prefs.ordem === 'aleatoria') rows = embaralhar(rows, seed)
+    return rows.map(r => r.id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modo, listaId, sp, idx, prefs.ordem, seed, lista?.questoes.length])
+
+  const per = prefs.porPagina
+  const paginas = Math.max(1, Math.ceil(ids.length / per))
+  const [pag, setPag] = useState(() => (lista?.ultimaPos ? Math.floor(lista.ultimaPos / per) : 0))
+  useEffect(() => { if (pag >= paginas) setPag(paginas - 1) }, [paginas, pag])
+  const doPag = useMemo(() => ids.slice(pag * per, pag * per + per), [ids, pag, per])
+
+  const [qs, setQs] = useState<Map<string, Question> | null>(null)
+  const [falha, setFalha] = useState<string | null>(null)
+  useEffect(() => {
+    let vivo = true
+    setQs(null); setFalha(null)
+    getQuestions(idx, doPag).then(m => vivo && setQs(m)).catch(e => vivo && setFalha(String(e.message || e)))
+    return () => { vivo = false }
+  }, [doPag, idx])
+
+  useEffect(() => { if (lista) editarLista(lista.id, { ultimaPos: pag * per }) }, [pag]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [estados, setEstados] = useState<Record<string, EstadoQ>>({})
+  const [foco, setFoco] = useState(0)
+  const [atalhos, setAtalhos] = useState(false)
+  const [addTodas, setAddTodas] = useState(false)
+  const topo = useRef<HTMLDivElement>(null)
+
+  const irPara = (p: number) => { setPag(Math.max(0, Math.min(paginas - 1, p))); setFoco(0); topo.current?.scrollIntoView({ behavior: 'smooth' }) }
+  const origem: Origem = modo === 'lista' ? 'lista' : modo === 'caderno' ? 'caderno' : 'banco'
+
+  // atalhos de teclado
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (t.closest('input, textarea, select, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return
+      if (document.querySelector('.drawer, .modal')) return
+      const qid = doPag[foco]
+      const q = qs?.get(qid)
+      const est = estados[qid] || {}
+      const set = (x: EstadoQ) => setEstados(s => ({ ...s, [qid]: x }))
+      const k = e.key.toLowerCase()
+      if (e.key === 'ArrowRight') { irPara(pag + 1); e.preventDefault() }
+      else if (e.key === 'ArrowLeft') { irPara(pag - 1); e.preventDefault() }
+      else if (e.key === 'ArrowDown' && per > 1) { const n = Math.min(doPag.length - 1, foco + 1); setFoco(n); document.getElementById(`q-${doPag[n]}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); e.preventDefault() }
+      else if (e.key === 'ArrowUp' && per > 1) { const n = Math.max(0, foco - 1); setFoco(n); document.getElementById(`q-${doPag[n]}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); e.preventDefault() }
+      else if (q && !est.resp && (/^[a-e]$/.test(k) || /^[1-5]$/.test(k))) {
+        const key = /^[1-5]$/.test(k) ? 'abcde'[+k - 1] : k
+        if (q.alternatives.some(a => a.key === key) && !(data.riscadas[qid] || []).includes(key)) set({ ...est, sel: key })
+      } else if (q && (e.key === 'Enter' || e.key === ' ') && est.sel && !est.resp) {
+        responder(qid, est.sel, est.sel === q.correct_key, origem, lista?.id); set({ ...est, resp: est.sel }); e.preventDefault()
+      } else if (q && k === 's' && (est.resp || est.sol)) set({ ...est, sol: !est.sol })
+      else if (e.key === '?') setAtalhos(true)
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  })
+
+  const sessao = { r: Object.values(estados).filter(e => e.resp).length }
+  const respondidasLista = lista ? lista.questoes.filter(q => data.tentativas.some(t => t.q === q && t.ref === lista.id)).length : 0
+
+  if (modo === 'lista' && !lista) return <div className="page"><Empty title="Lista não encontrada" text="Ela pode ter sido excluída." action={<Link className="btn btn-primary" to="/listas">Ver minhas listas</Link>} /></div>
+  if (!ids.length) {
+    return (
+      <div className="page">
+        {modo === 'caderno'
+          ? <Empty title="Nada para revisar hoje" text="Quando uma questão errada chegar no dia de revisão, ela aparece aqui." action={<Link className="btn btn-primary" to="/caderno-de-erros">Abrir o caderno de erros</Link>} />
+          : <Empty title="Nenhuma questão aqui" text="Ajuste o filtro para encontrar questões." action={<Link className="btn btn-primary" to="/questoes">Voltar ao filtro</Link>} />}
+      </div>
+    )
+  }
+
+  return (
+    <div className="page" ref={topo}>
+      <div className="row between wrap">
+        <button className="link row" style={{ gap: 6 }} onClick={() => navigate(modo === 'lista' ? '/listas' : modo === 'caderno' ? '/caderno-de-erros' : '/questoes')}>
+          <Icon name="chevronL" size={16} />{modo === 'lista' ? 'Minhas listas' : modo === 'caderno' ? 'Caderno de erros' : 'Voltar ao filtro'}
+        </button>
+        <div className="row wrap small" style={{ gap: 8 }}>
+          <span className="pill">{fmt(ids.length)} questões</span>
+          {lista && <span className="pill">{fmt(respondidasLista)} respondidas na lista</span>}
+          {sessao.r > 0 && <span className="pill">Nesta sessão: {sessao.r} respondidas</span>}
+        </div>
+      </div>
+
+      <div className="toolbar card" style={{ padding: '10px 14px' }}>
+        <Pager pag={pag} paginas={paginas} ir={irPara} />
+        <span className="sep" />
+        <label className="row small" style={{ gap: 6 }}>
+          Exibir
+          <select className="select" style={{ width: 76, height: 34 }} value={per} onChange={e => { const n = +e.target.value; setPrefs({ porPagina: n }); setPag(Math.floor((pag * per) / n)) }}>
+            {[1, 5, 10, 15, 20].map(n => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        {modo === 'filtro' && (
+          <label className="row small" style={{ gap: 6 }}>
+            Ordem
+            <select className="select" style={{ width: 150, height: 34 }} value={prefs.ordem} onChange={e => { setPrefs({ ordem: e.target.value as any }); setPag(0) }}>
+              <option value="padrao">Por assunto</option>
+              <option value="recentes">Mais recentes</option>
+              <option value="antigas">Mais antigas</option>
+              <option value="aleatoria">Aleatória</option>
+            </select>
+          </label>
+        )}
+        <span className="sep hide-m" />
+        <button className="icon-btn" title="Diminuir letra" onClick={() => setPrefs({ fonte: Math.max(0.85, +(prefs.fonte - 0.1).toFixed(2)) })}><span style={{ fontWeight: 800, fontSize: 13 }}>A−</span></button>
+        <button className="icon-btn" title="Aumentar letra" onClick={() => setPrefs({ fonte: Math.min(1.5, +(prefs.fonte + 0.1).toFixed(2)) })}><span style={{ fontWeight: 800, fontSize: 15 }}>A+</span></button>
+        <button className="icon-btn hide-m" title="Atalhos de teclado" onClick={() => setAtalhos(true)}><Icon name="keyboard" size={18} /></button>
+        <div style={{ flex: 1 }} />
+        <button className="btn btn-ghost btn-sm" onClick={() => setAddTodas(true)}><Icon name="plus" size={15} />Página na lista</button>
+      </div>
+
+      {falha && <div className="alert alert-err mb-16">Não consegui carregar estas questões: {falha}</div>}
+      {!qs && !falha && <Loading text="Carregando questões…" />}
+      {qs && doPag.map((qid, i) => {
+        const q = qs.get(qid)
+        if (!q) return null
+        return (
+          <QuestionCard
+            key={qid} idx={idx} q={q} num={pag * per + i + 1} origem={origem} refId={lista?.id}
+            estado={estados[qid] || {}} setEstado={e => setEstados(s => ({ ...s, [qid]: e }))}
+            focus={per > 1 && foco === i} onFocus={() => setFoco(i)}
+          />
+        )
+      })}
+
+      {qs && (
+        <div className="row between mt-16 mb-24">
+          <button className="btn btn-outline" disabled={pag === 0} onClick={() => irPara(pag - 1)}><Icon name="chevronL" size={16} />Anterior</button>
+          <Pager pag={pag} paginas={paginas} ir={irPara} />
+          <button className="btn btn-primary" disabled={pag >= paginas - 1} onClick={() => irPara(pag + 1)}>Próxima<Icon name="chevronR" size={16} /></button>
+        </div>
+      )}
+
+      {atalhos && (
+        <Modal title="Atalhos de teclado" onClose={() => setAtalhos(false)}>
+          <table className="table">
+            <tbody>
+              {[
+                ['← →', 'Página anterior e próxima'],
+                ['↑ ↓', 'Questão anterior e próxima na página'],
+                ['A a E ou 1 a 5', 'Marcar alternativa'],
+                ['Enter ou espaço', 'Responder'],
+                ['S', 'Mostrar ou ocultar o comentário'],
+                ['Esc', 'Fechar janelas'],
+              ].map(([k, v]) => <tr key={k}><td><span className="kbd">{k}</span></td><td>{v}</td></tr>)}
+            </tbody>
+          </table>
+        </Modal>
+      )}
+      {addTodas && <AddListaDrawer ids={doPag} onClose={() => setAddTodas(false)} />}
+    </div>
+  )
+}
+
+function Pager({ pag, paginas, ir }: { pag: number; paginas: number; ir: (p: number) => void }) {
+  const [v, setV] = useState(String(pag + 1))
+  useEffect(() => setV(String(pag + 1)), [pag])
+  return (
+    <span className="pager">
+      <button className="icon-btn" disabled={pag === 0} onClick={() => ir(pag - 1)} aria-label="Anterior"><Icon name="chevronL" size={16} /></button>
+      <input value={v} onChange={e => setV(e.target.value.replace(/\D/g, ''))} onBlur={() => ir((+v || 1) - 1)} onKeyDown={e => e.key === 'Enter' && ir((+v || 1) - 1)} aria-label="Página" />
+      <span className="muted">de {fmt(paginas)}</span>
+      <button className="icon-btn" disabled={pag >= paginas - 1} onClick={() => ir(pag + 1)} aria-label="Próxima"><Icon name="chevronR" size={16} /></button>
+    </span>
+  )
+}

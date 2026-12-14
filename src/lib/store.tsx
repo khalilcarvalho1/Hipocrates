@@ -1,0 +1,274 @@
+// Dados do aluno (tentativas, listas, pastas, simulados, caderno de erros,
+// flashcards e preferências).
+//
+// Nesta primeira versão tudo fica no localStorage, separado por usuário
+// (ou "convidado" sem login). A migração em supabase/migrations/ descreve as
+// tabelas equivalentes para sincronizar com o Supabase numa próxima etapa.
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from 'react'
+import { FILTRO_VAZIO, Filtro, Situacao } from './qindex'
+import { SRSCard, SRSQuality, calculateSM2, initSRSCard } from '@/hooks/useSRS'
+
+export type Origem = 'banco' | 'lista' | 'simulado' | 'caderno'
+export interface Tentativa { q: string; alt: string; ok: boolean; em: string; origem: Origem; ref?: string }
+export interface Pasta { id: string; nome: string; pai: string | null; criadaEm: string }
+export interface Lista {
+  id: string
+  nome: string
+  pasta: string | null
+  questoes: string[]
+  criadaEm: string
+  tipo: 'lista' | 'simulado'
+  tempoMin?: number
+  ultimaPos?: number
+}
+export interface ExecSimulado {
+  iniciadoEm: string
+  finalizadoEm?: string
+  respostas: Record<string, string>
+  atual: number
+  segundosRestantes: number
+}
+export type Motivo = 'nao_sabia' | 'confundi' | 'atencao' | 'chute'
+export const MOTIVOS: Record<Motivo, string> = {
+  nao_sabia: 'Não sabia', confundi: 'Confundi conceitos', atencao: 'Falta de atenção', chute: 'Chutei',
+}
+export interface ItemErro {
+  q: string
+  motivo?: Motivo
+  nota?: string
+  nivel: number
+  proxima: string // AAAA-MM-DD
+  acertosSeguidos: number
+  vezesErrada: number
+  entrouEm: string
+  dominadaEm?: string
+}
+export interface Flashcard {
+  id: string
+  frente: string
+  verso: string
+  deck: string
+  origemQ?: string
+  criadoEm: string
+}
+export interface Prefs { porPagina: number; fonte: number; metaDiaria: number; ordem: 'padrao' | 'recentes' | 'antigas' | 'aleatoria' }
+
+export interface UserData {
+  versao: 1
+  tentativas: Tentativa[]
+  pastas: Pasta[]
+  listas: Lista[]
+  simulados: Record<string, ExecSimulado>
+  caderno: Record<string, ItemErro>
+  flashcards: Flashcard[]
+  srs: Record<string, SRSCard> // por id de flashcard (próprios e da base)
+  revisoesFc: string[] // datas ISO de cada revisão de flashcard
+  riscadas: Record<string, string[]>
+  prefs: Prefs
+  filtro: Filtro
+}
+
+const VAZIO: UserData = {
+  versao: 1, tentativas: [], pastas: [], listas: [], simulados: {}, caderno: {}, flashcards: [], srs: {}, revisoesFc: [],
+  riscadas: {}, prefs: { porPagina: 5, fonte: 1, metaDiaria: 30, ordem: 'padrao' }, filtro: FILTRO_VAZIO,
+}
+
+// Revisão do caderno de erros: volta em 1, 3, 7 e 15 dias; sai depois de 2 acertos seguidos.
+export const INTERVALOS = [1, 3, 7, 15]
+export const ACERTOS_PARA_SAIR = 2
+
+export const hoje = () => dataLocal(new Date())
+export function dataLocal(d: Date) {
+  const z = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`
+}
+export function somarDias(n: number, base = new Date()) { const d = new Date(base); d.setDate(d.getDate() + n); return dataLocal(d) }
+export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)
+
+function chave(userId: string | null) { return `hipocrates:v1:${userId || 'convidado'}` }
+function carregar(userId: string | null): UserData {
+  try {
+    const raw = localStorage.getItem(chave(userId))
+    if (!raw) return structuredClone(VAZIO)
+    const d = JSON.parse(raw)
+    return { ...structuredClone(VAZIO), ...d, prefs: { ...VAZIO.prefs, ...(d.prefs || {}) }, filtro: { ...FILTRO_VAZIO, ...(d.filtro || {}) } }
+  } catch { return structuredClone(VAZIO) }
+}
+
+interface Ctx {
+  data: UserData
+  /** última tentativa de cada questão */
+  ultima: Map<string, Tentativa>
+  status: (id: string) => Situacao
+  responder: (q: string, alt: string, ok: boolean, origem: Origem, ref?: string) => void
+  setFiltro: (f: Filtro | ((f: Filtro) => Filtro)) => void
+  setPrefs: (p: Partial<Prefs>) => void
+  riscar: (q: string, alt: string) => void
+  criarLista: (l: Omit<Lista, 'id' | 'criadaEm'>) => Lista
+  editarLista: (id: string, p: Partial<Lista>) => void
+  excluirLista: (id: string) => void
+  criarPasta: (nome: string, pai: string | null) => Pasta
+  editarPasta: (id: string, p: Partial<Pasta>) => void
+  excluirPasta: (id: string) => void
+  iniciarSimulado: (id: string) => void
+  salvarSimulado: (id: string, p: Partial<ExecSimulado>) => void
+  finalizarSimulado: (id: string, gabarito: Record<string, string>) => void
+  reiniciarSimulado: (id: string) => void
+  marcarMotivo: (q: string, motivo?: Motivo, nota?: string) => void
+  removerDoCaderno: (q: string) => void
+  criarFlashcard: (f: Omit<Flashcard, 'id' | 'criadoEm'>) => Flashcard
+  editarFlashcard: (id: string, p: Partial<Flashcard>) => void
+  excluirFlashcard: (id: string) => void
+  avaliarFlashcard: (id: string, q: SRSQuality) => void
+  apagarHistorico: () => void
+}
+
+const StoreCtx = createContext<Ctx | null>(null)
+
+export function StoreProvider({ userId, children }: { userId: string | null; children: ReactNode }) {
+  const [data, setData] = useState<UserData>(() => carregar(userId))
+  const userRef = useRef(userId)
+
+  useEffect(() => {
+    if (userRef.current !== userId) { userRef.current = userId; setData(carregar(userId)) }
+  }, [userId])
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try { localStorage.setItem(chave(userRef.current), JSON.stringify(data)) } catch { /* cota cheia */ }
+    }, 250)
+    return () => clearTimeout(t)
+  }, [data])
+
+  const ultima = useMemo(() => {
+    const m = new Map<string, Tentativa>()
+    for (const t of data.tentativas) m.set(t.q, t)
+    return m
+  }, [data.tentativas])
+
+  const status = useCallback((id: string): Situacao => {
+    const t = ultima.get(id)
+    return !t ? 'nao_resolvi' : t.ok ? 'acertei' : 'errei'
+  }, [ultima])
+
+  const up = useCallback((fn: (d: UserData) => UserData) => setData(d => fn(d)), [])
+
+  const responder: Ctx['responder'] = useCallback((q, alt, ok, origem, ref) => up(d => {
+    const agora = new Date().toISOString()
+    const tentativas = [...d.tentativas, { q, alt, ok, em: agora, origem, ref }]
+    const caderno = { ...d.caderno }
+    const it = caderno[q]
+    if (!ok) {
+      caderno[q] = {
+        q, motivo: it?.motivo, nota: it?.nota, nivel: 0, proxima: somarDias(INTERVALOS[0]), acertosSeguidos: 0,
+        vezesErrada: (it?.vezesErrada || 0) + 1, entrouEm: it && !it.dominadaEm ? it.entrouEm : agora, dominadaEm: undefined,
+      }
+    } else if (it && !it.dominadaEm) {
+      const acertosSeguidos = it.acertosSeguidos + 1
+      const nivel = Math.min(it.nivel + 1, INTERVALOS.length - 1)
+      caderno[q] = {
+        ...it, acertosSeguidos, nivel, proxima: somarDias(INTERVALOS[nivel]),
+        dominadaEm: acertosSeguidos >= ACERTOS_PARA_SAIR ? agora : undefined,
+      }
+    }
+    return { ...d, tentativas, caderno }
+  }), [up])
+
+  const value: Ctx = {
+    data, ultima, status, responder,
+    setFiltro: f => up(d => ({ ...d, filtro: typeof f === 'function' ? f(d.filtro) : f })),
+    setPrefs: p => up(d => ({ ...d, prefs: { ...d.prefs, ...p } })),
+    riscar: (q, alt) => up(d => {
+      const cur = d.riscadas[q] || []
+      const nxt = cur.includes(alt) ? cur.filter(a => a !== alt) : [...cur, alt]
+      return { ...d, riscadas: { ...d.riscadas, [q]: nxt } }
+    }),
+    criarLista: l => {
+      const nova: Lista = { ...l, id: uid(), criadaEm: new Date().toISOString() }
+      up(d => ({ ...d, listas: [nova, ...d.listas] }))
+      return nova
+    },
+    editarLista: (id, p) => up(d => ({ ...d, listas: d.listas.map(l => (l.id === id ? { ...l, ...p } : l)) })),
+    excluirLista: id => up(d => {
+      const simulados = { ...d.simulados }; delete simulados[id]
+      return { ...d, listas: d.listas.filter(l => l.id !== id), simulados }
+    }),
+    criarPasta: (nome, pai) => {
+      const p: Pasta = { id: uid(), nome, pai, criadaEm: new Date().toISOString() }
+      up(d => ({ ...d, pastas: [...d.pastas, p] }))
+      return p
+    },
+    editarPasta: (id, p) => up(d => ({ ...d, pastas: d.pastas.map(x => (x.id === id ? { ...x, ...p } : x)) })),
+    excluirPasta: id => up(d => {
+      // o conteúdo sobe para a pasta de cima
+      const pasta = d.pastas.find(p => p.id === id)
+      const pai = pasta?.pai ?? null
+      return {
+        ...d,
+        pastas: d.pastas.filter(p => p.id !== id).map(p => (p.pai === id ? { ...p, pai } : p)),
+        listas: d.listas.map(l => (l.pasta === id ? { ...l, pasta: pai } : l)),
+      }
+    }),
+    iniciarSimulado: id => up(d => {
+      const l = d.listas.find(x => x.id === id)
+      return { ...d, simulados: { ...d.simulados, [id]: { iniciadoEm: new Date().toISOString(), respostas: {}, atual: 0, segundosRestantes: (l?.tempoMin || 60) * 60 } } }
+    }),
+    salvarSimulado: (id, p) => up(d => d.simulados[id] ? { ...d, simulados: { ...d.simulados, [id]: { ...d.simulados[id], ...p } } } : d),
+    finalizarSimulado: (id, gabarito) => {
+      const ex = data.simulados[id]
+      if (!ex || ex.finalizadoEm) return
+      for (const [q, alt] of Object.entries(ex.respostas)) responder(q, alt, gabarito[q] === alt, 'simulado', id)
+      up(d => ({ ...d, simulados: { ...d.simulados, [id]: { ...d.simulados[id], finalizadoEm: new Date().toISOString() } } }))
+    },
+    reiniciarSimulado: id => up(d => { const s = { ...d.simulados }; delete s[id]; return { ...d, simulados: s } }),
+    marcarMotivo: (q, motivo, nota) => up(d => d.caderno[q] ? { ...d, caderno: { ...d.caderno, [q]: { ...d.caderno[q], motivo, nota: nota ?? d.caderno[q].nota } } } : d),
+    removerDoCaderno: q => up(d => { const c = { ...d.caderno }; delete c[q]; return { ...d, caderno: c } }),
+    criarFlashcard: f => {
+      const novo: Flashcard = { ...f, id: 'meu_' + uid(), criadoEm: new Date().toISOString() }
+      up(d => ({ ...d, flashcards: [novo, ...d.flashcards], srs: { ...d.srs, [novo.id]: { ...initSRSCard(), due_date: hoje() } } }))
+      return novo
+    },
+    editarFlashcard: (id, p) => up(d => ({ ...d, flashcards: d.flashcards.map(f => (f.id === id ? { ...f, ...p } : f)) })),
+    excluirFlashcard: id => up(d => { const s = { ...d.srs }; delete s[id]; return { ...d, flashcards: d.flashcards.filter(f => f.id !== id), srs: s } }),
+    avaliarFlashcard: (id, q) => up(d => {
+      const atual = d.srs[id] || { ...initSRSCard(), due_date: hoje() }
+      return { ...d, srs: { ...d.srs, [id]: calculateSM2(atual, q) }, revisoesFc: [...d.revisoesFc, new Date().toISOString()] }
+    }),
+    apagarHistorico: () => up(d => ({ ...d, tentativas: [], caderno: {}, simulados: {}, riscadas: {} })),
+  }
+
+  return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
+}
+
+export function useStore() {
+  const c = useContext(StoreCtx)
+  if (!c) throw new Error('useStore fora do StoreProvider')
+  return c
+}
+
+// ── Utilidades derivadas ─────────────────────────────────────────────────────
+export function diasDeEstudo(d: UserData): Map<string, number> {
+  const m = new Map<string, number>()
+  for (const t of d.tentativas) { const k = dataLocal(new Date(t.em)); m.set(k, (m.get(k) || 0) + 1) }
+  for (const r of d.revisoesFc) { const k = dataLocal(new Date(r)); m.set(k, (m.get(k) || 0) + 1) }
+  return m
+}
+
+export function sequencia(d: UserData): number {
+  const dias = diasDeEstudo(d)
+  let n = 0
+  const cur = new Date()
+  if (!dias.has(dataLocal(cur))) cur.setDate(cur.getDate() - 1) // hoje ainda pode entrar
+  while (dias.has(dataLocal(cur))) { n++; cur.setDate(cur.getDate() - 1) }
+  return n
+}
+
+export function questoesHoje(d: UserData) {
+  const h = hoje()
+  return d.tentativas.filter(t => dataLocal(new Date(t.em)) === h).length
+}
+
+export function errosParaRevisar(d: UserData) {
+  const h = hoje()
+  return Object.values(d.caderno).filter(i => !i.dominadaEm && i.proxima <= h)
+}
