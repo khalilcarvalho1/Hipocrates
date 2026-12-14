@@ -44,7 +44,7 @@ export function Sheet({ title, onClose, children, footer }: { title?: ReactNode;
   useEsc(onClose)
   return (
     <>
-      <div className="overlay" onClick={onClose} />
+      <div className="overlay sheet-overlay" onClick={onClose} />
       <div className="sheet" role="dialog" aria-modal="true">
         <div className="sheet-grip" aria-hidden="true" />
         {title && (

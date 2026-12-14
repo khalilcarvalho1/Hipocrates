@@ -1,24 +1,31 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '@/ui/Icon'
-import { Drawer, Stepper, fmt, useToast } from '@/ui/kit'
+import { fmt, useToast } from '@/ui/kit'
+import { Sheet, Tela } from '@/ui/Tela'
 import { useStore } from '@/lib/store'
 import { QIndex, embaralhar } from '@/lib/qindex'
 
 export const MAX_QUESTOES = 1000
 
-/** Criar lista ou simulado a partir de um conjunto de questões, com a divisão por especialidade. */
+/**
+ * Criar lista ou simulado em duas etapas:
+ * 1) nome, tempo, total e quantas questões de cada especialidade;
+ * 2) escolher a pasta onde salvar. Ao criar, volta para "Listas" com o item em destaque.
+ */
 export function CriarDrawer({ idx, ids, tipoInicial, nomeInicial, onClose }: {
   idx: QIndex; ids: string[]; tipoInicial: 'lista' | 'simulado'; nomeInicial?: string; onClose: () => void
 }) {
-  const { data, criarLista } = useStore()
+  const { data, criarLista, criarPasta } = useStore()
   const navigate = useNavigate()
   const toast = useToast()
   const [tipo, setTipo] = useState(tipoInicial)
   const [nome, setNome] = useState(nomeInicial || '')
-  const [pasta, setPasta] = useState<string>('')
+  const [etapa, setEtapa] = useState<'config' | 'local'>('config')
+  const [pasta, setPasta] = useState<string | null>(null)
+  const [editando, setEditando] = useState<null | { k: string; label: string; max: number }>(null)
+  const [novaPasta, setNovaPasta] = useState<string | null>(null)
 
-  // grupos por especialidade
   const grupos = useMemo(() => {
     const m = new Map<string, { esp: string; ga: string; ids: string[] }>()
     for (const id of ids) {
@@ -33,100 +40,165 @@ export function CriarDrawer({ idx, ids, tipoInicial, nomeInicial, onClose }: {
   }, [ids, idx])
 
   const disponivel = Math.min(ids.length, MAX_QUESTOES)
-  const inicial = Math.min(ids.length, tipoInicial === 'simulado' && ids.length > 200 ? 100 : MAX_QUESTOES)
-  const [total, setTotal] = useState(inicial)
+  const inicial = Math.min(ids.length, ids.length > 200 ? 100 : disponivel)
   const [qtd, setQtd] = useState<Record<string, number>>(() => distribuir(grupos, inicial))
+  const [removidos, setRemovidos] = useState<Set<string>>(() => new Set())
+  const soma = Object.entries(qtd).reduce((a, [k, n]) => a + (removidos.has(k) ? 0 : n), 0)
   const [tempo, setTempo] = useState(() => Math.max(5, Math.round(inicial * 3)))
+  const visiveis = grupos.filter(g => !removidos.has(g.k))
 
-  const soma = Object.values(qtd).reduce((a, b) => a + b, 0)
-  const mudarTotal = (n: number) => { setTotal(n); setQtd(distribuir(grupos, n)); if (tipo === 'simulado') setTempo(Math.max(5, Math.round(n * 3))) }
-  const mudarGrupo = (k: string, n: number) => setQtd(q => ({ ...q, [k]: n }))
+  const mudarTotal = (n: number) => {
+    const alvo = Math.max(1, Math.min(n, visiveis.reduce((a, g) => a + g.ids.length, 0), MAX_QUESTOES))
+    const nq = distribuir(visiveis, alvo)
+    setQtd(q => ({ ...q, ...nq }))
+    if (tipo === 'simulado') setTempo(Math.max(5, Math.round(alvo * 3)))
+  }
+  const mudarGrupo = (k: string, n: number, max: number) => setQtd(q => ({ ...q, [k]: Math.max(0, Math.min(max, n)) }))
 
-  const erro = !nome.trim() ? 'Dê um nome.' : nome.length > 100 ? 'O nome aceita até 100 caracteres.' : !soma ? 'Escolha pelo menos uma questão.' : soma > MAX_QUESTOES ? `O limite é de ${MAX_QUESTOES} questões.` : null
+  const erro = !nome.trim() ? 'Dê um nome para continuar.' : !soma ? 'Escolha pelo menos uma questão.' : soma > MAX_QUESTOES ? `O limite é de ${fmt(MAX_QUESTOES)} questões.` : null
+  const segPorQ = soma ? Math.round((tempo * 60) / soma) : 0
 
   const criar = () => {
     if (erro) return
     const escolhidas: string[] = []
-    for (const g of grupos) escolhidas.push(...embaralhar(g.ids).slice(0, qtd[g.k] || 0))
+    for (const g of visiveis) escolhidas.push(...embaralhar(g.ids).slice(0, qtd[g.k] || 0))
     const l = criarLista({
-      nome: nome.trim(), pasta: pasta || null, questoes: embaralhar(escolhidas), tipo,
+      nome: nome.trim(), pasta, questoes: embaralhar(escolhidas), tipo,
       tempoMin: tipo === 'simulado' ? tempo : undefined,
     })
-    toast(tipo === 'simulado' ? 'Simulado criado' : 'Lista criada')
+    toast(tipo === 'simulado' ? 'Simulado criado com sucesso' : 'Lista criada com sucesso')
     onClose()
-    navigate(tipo === 'simulado' ? `/simulados/${l.id}` : `/listas/${l.id}`)
+    navigate(pasta ? `/listas?pasta=${pasta}&nova=${l.id}` : `/listas?nova=${l.id}`)
+  }
+
+  if (etapa === 'local') {
+    const raiz = data.pastas.filter(p => p.pai === null)
+    const filhas = (id: string) => data.pastas.filter(p => p.pai === id)
+    const linha = (id: string | null, label: string, nivel: number): JSX.Element => (
+      <div key={id || 'raiz'}>
+        <button className={`local-row${pasta === id ? ' on' : ''}`} style={{ paddingLeft: 16 + nivel * 22 }} onClick={() => setPasta(id)}>
+          <Icon name="folder" size={20} />
+          <span>{label}</span>
+          <span className={`radio${pasta === id ? ' on' : ''}`} />
+        </button>
+        {id && filhas(id).map(p => linha(p.id, p.nome, nivel + 1))}
+      </div>
+    )
+    return (
+      <Tela
+        title="Onde salvar?" onBack={() => setEtapa('config')} onClose={onClose}
+        actions={<button className="tela-back" onClick={() => setNovaPasta('')} aria-label="Nova pasta"><Icon name="plus" size={20} /></button>}
+        footer={<button className="btn btn-primary btn-lg btn-block" onClick={criar} disabled={!!erro}>{tipo === 'simulado' ? 'Criar simulado' : 'Criar lista'} · {fmt(soma)} questões</button>}
+      >
+        <p className="muted small" style={{ padding: '14px 16px 6px' }}>Escolha a pasta. Dá para mover depois.</p>
+        {linha(null, 'Minhas listas (sem pasta)', 0)}
+        {raiz.map(p => linha(p.id, p.nome, 0))}
+        {novaPasta !== null && (
+          <Sheet title="Nova pasta" onClose={() => setNovaPasta(null)} footer={<>
+            <button className="btn btn-ghost" onClick={() => setNovaPasta(null)}>Cancelar</button>
+            <button className="btn btn-primary" style={{ flex: 1 }} disabled={!novaPasta.trim()} onClick={() => { const p = criarPasta(novaPasta.trim(), null); setPasta(p.id); setNovaPasta(null) }}>Criar pasta</button>
+          </>}>
+            <div style={{ padding: '4px 8px' }}><input className="input" autoFocus maxLength={60} value={novaPasta} onChange={e => setNovaPasta(e.target.value)} placeholder="Ex.: Revisão de clínica" /></div>
+          </Sheet>
+        )}
+      </Tela>
+    )
   }
 
   return (
-    <Drawer
-      title={tipo === 'simulado' ? 'Criar simulado' : 'Criar lista de questões'}
-      onClose={onClose}
-      width={520}
+    <Tela
+      title={tipo === 'simulado' ? 'Criar simulado' : 'Criar lista'} onBack={onClose}
+      actions={
+        <div className="seg seg-sm">
+          <button className={tipo === 'lista' ? 'on' : ''} onClick={() => setTipo('lista')}>Lista</button>
+          <button className={tipo === 'simulado' ? 'on' : ''} onClick={() => { setTipo('simulado'); setTempo(Math.max(5, Math.round(soma * 3))) }}>Simulado</button>
+        </div>
+      }
       footer={<>
-        <button className="btn btn-ghost" onClick={onClose}>Cancelar</button>
-        <button className="btn btn-primary" onClick={criar} disabled={!!erro}>{tipo === 'simulado' ? 'Criar simulado' : 'Criar lista'}</button>
+        {erro && nome && <span className="small" style={{ color: 'var(--err)', textAlign: 'center' }}>{erro}</span>}
+        <button className="btn btn-primary btn-lg btn-block" disabled={!!erro} onClick={() => setEtapa('local')}>Escolher onde salvar <Icon name="arrowR" size={18} /></button>
       </>}
     >
-      <div className="seg mb-16">
-        <button className={tipo === 'lista' ? 'on' : ''} onClick={() => setTipo('lista')}>Lista</button>
-        <button className={tipo === 'simulado' ? 'on' : ''} onClick={() => { setTipo('simulado'); setTempo(Math.max(5, Math.round(soma * 3))) }}>Simulado</button>
-      </div>
+      <div className="criar">
+        <label className="field">
+          <span>Nome</span>
+          <input className="input input-lg" maxLength={100} value={nome} onChange={e => setNome(e.target.value)} placeholder={tipo === 'simulado' ? 'Ex.: Simulado de cardiologia' : 'Ex.: Revisão de arritmias'} autoFocus />
+        </label>
 
-      <label className="field">
-        <span>Nome</span>
-        <input className="input" maxLength={100} value={nome} onChange={e => setNome(e.target.value)} placeholder={tipo === 'simulado' ? 'Ex.: Simulado de cardiologia' : 'Ex.: Revisão de arritmias'} autoFocus />
-        <small className="muted">{nome.length}/100</small>
-      </label>
-
-      <label className="field">
-        <span>Pasta</span>
-        <select className="select" value={pasta} onChange={e => setPasta(e.target.value)}>
-          <option value="">Sem pasta (início)</option>
-          {data.pastas.map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}
-        </select>
-      </label>
-
-      <div className="field">
-        <span>Quantidade de questões</span>
-        <div className="row between">
-          <Stepper value={total} onChange={mudarTotal} min={1} max={disponivel} step={tipo === 'simulado' ? 10 : 1} />
-          <span className="muted small">{fmt(ids.length)} disponíveis{ids.length > MAX_QUESTOES ? ` · limite ${fmt(MAX_QUESTOES)}` : ''}</span>
-        </div>
-      </div>
-
-      {tipo === 'simulado' && (
-        <div className="field">
-          <span>Tempo total (minutos)</span>
-          <div className="row between">
-            <Stepper value={tempo} onChange={setTempo} min={5} max={600} step={5} />
-            <span className="muted small">{soma ? `${(tempo / soma).toFixed(1).replace('.', ',')} min por questão` : ''}</span>
+        <div className="criar-box">
+          <div className="criar-linha">
+            <div>
+              <div className="criar-rot">Total de questões</div>
+              <div className="muted small">{fmt(ids.length)} no filtro{ids.length > MAX_QUESTOES ? ` · limite ${fmt(MAX_QUESTOES)}` : ''}</div>
+            </div>
+            <Contador valor={soma} passo={10} onMenos={() => mudarTotal(soma - 10)} onMais={() => mudarTotal(soma + 10)} onTocar={() => setEditando({ k: '__total', label: 'Total', max: disponivel })} />
           </div>
+          {tipo === 'simulado' && (
+            <div className="criar-linha">
+              <div>
+                <div className="criar-rot">Tempo de prova</div>
+                <div className="muted small">{soma ? `média de ${segPorQ} s por questão` : ''}</div>
+              </div>
+              <Contador valor={tempo} sufixo="min" passo={5} onMenos={() => setTempo(t => Math.max(5, t - 5))} onMais={() => setTempo(t => Math.min(600, t + 5))} onTocar={() => setEditando({ k: '__tempo', label: 'Tempo', max: 600 })} />
+            </div>
+          )}
         </div>
-      )}
 
-      <div className="field">
-        <span>Questões por especialidade</span>
-        <p className="muted small mb-8">A divisão segue o peso de cada especialidade no seu filtro. Ajuste à vontade.</p>
-        <div className="card" style={{ padding: '4px 12px' }}>
-          {grupos.map(g => (
-            <div key={g.k} className="row between" style={{ padding: '9px 0', borderBottom: '1px solid var(--border)' }}>
+        <h4 className="criar-h">Questões por especialidade</h4>
+        <p className="muted small mb-8">A divisão segue o peso de cada especialidade no filtro. Toque no número para digitar.</p>
+        {visiveis.map(g => (
+          <div key={g.k} className="esp-card">
+            <div className="esp-top">
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 700, fontSize: 14 }}>{g.esp}</div>
+                <div className="esp-nome">{g.esp}</div>
                 <div className="muted small">{g.esp !== g.ga ? `${g.ga} · ` : ''}{fmt(g.ids.length)} no filtro</div>
               </div>
-              <div className="row" style={{ gap: 6 }}>
-                <Stepper value={qtd[g.k] || 0} onChange={n => mudarGrupo(g.k, n)} min={0} max={g.ids.length} />
-                <button className="icon-btn" onClick={() => mudarGrupo(g.k, 0)} aria-label="Zerar"><Icon name="trash" size={16} /></button>
-              </div>
+              <button className="tela-back" onClick={() => setRemovidos(r => new Set(r).add(g.k))} aria-label={`Tirar ${g.esp}`}><Icon name="x" size={18} /></button>
             </div>
-          ))}
-        </div>
-        <div className="row between mt-8">
-          <b>Total: {fmt(soma)} questões</b>
-          {erro && nome && <span className="small" style={{ color: 'var(--err)' }}>{erro}</span>}
-        </div>
+            <Contador valor={qtd[g.k] || 0} passo={10} largo onMenos={() => mudarGrupo(g.k, (qtd[g.k] || 0) - 10, g.ids.length)} onMais={() => mudarGrupo(g.k, (qtd[g.k] || 0) + 10, g.ids.length)} onTocar={() => setEditando({ k: g.k, label: g.esp, max: g.ids.length })} />
+          </div>
+        ))}
+        {removidos.size > 0 && <button className="link small" onClick={() => setRemovidos(new Set())}>Trazer de volta as especialidades tiradas ({removidos.size})</button>}
       </div>
-    </Drawer>
+
+      {editando && (
+        <EditarNumero
+          titulo={editando.k === '__total' ? 'Quantas questões no total?' : editando.k === '__tempo' ? 'Quantos minutos de prova?' : `Quantas questões de ${editando.label}?`}
+          inicial={editando.k === '__total' ? soma : editando.k === '__tempo' ? tempo : qtd[editando.k] || 0}
+          max={editando.max}
+          onClose={() => setEditando(null)}
+          onOk={n => {
+            if (editando.k === '__total') mudarTotal(n)
+            else if (editando.k === '__tempo') setTempo(Math.max(5, n))
+            else mudarGrupo(editando.k, n, editando.max)
+            setEditando(null)
+          }}
+        />
+      )}
+    </Tela>
+  )
+}
+
+function Contador({ valor, onMenos, onMais, onTocar, passo, sufixo, largo }: { valor: number; onMenos: () => void; onMais: () => void; onTocar: () => void; passo: number; sufixo?: string; largo?: boolean }) {
+  return (
+    <div className={`contador${largo ? ' largo' : ''}`}>
+      <button onClick={onMenos} aria-label={`Menos ${passo}`}>−{passo}</button>
+      <button className="contador-n" onClick={onTocar} aria-label="Digitar o número">{fmt(valor)}{sufixo && <small> {sufixo}</small>}</button>
+      <button onClick={onMais} aria-label={`Mais ${passo}`}>+{passo}</button>
+    </div>
+  )
+}
+
+function EditarNumero({ titulo, inicial, max, onOk, onClose }: { titulo: string; inicial: number; max: number; onOk: (n: number) => void; onClose: () => void }) {
+  const [v, setV] = useState(String(inicial))
+  const n = Math.min(max, parseInt(v || '0', 10) || 0)
+  return (
+    <Sheet title={titulo} onClose={onClose} footer={<button className="btn btn-primary btn-lg btn-block" onClick={() => onOk(n)}>Aplicar</button>}>
+      <div style={{ padding: '4px 8px 8px' }}>
+        <input className="input input-xl" inputMode="numeric" autoFocus value={v} onChange={e => setV(e.target.value.replace(/\D/g, '').slice(0, 4))} onKeyDown={e => e.key === 'Enter' && onOk(n)} />
+        <p className="muted small mt-8">Até {fmt(max)}.</p>
+      </div>
+    </Sheet>
   )
 }
 

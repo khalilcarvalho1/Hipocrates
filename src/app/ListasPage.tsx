@@ -41,6 +41,7 @@ function Minhas({ idx }: { idx: QIndex }) {
   const { data, criarPasta, editarPasta, excluirPasta, excluirLista, editarLista, criarLista } = useStore()
   const [sp, setSp] = useSearchParams()
   const pastaAtual = sp.get('pasta')
+  const nova = sp.get('nova')
   const navigate = useNavigate()
   const toast = useToast()
   const [busca, setBusca] = useState('')
@@ -55,7 +56,7 @@ function Minhas({ idx }: { idx: QIndex }) {
 
   const t = norm(busca)
   const pastas = data.pastas.filter(p => (t ? norm(p.nome).includes(t) : p.pai === (pastaAtual || null)))
-  const listas = data.listas.filter(l => (t ? norm(l.nome).includes(t) : l.pasta === (pastaAtual || null)))
+  const listas = data.listas.filter(l => (t ? norm(l.nome).includes(t) : l.pasta === (pastaAtual || null))).sort((a, b) => b.criadaEm.localeCompare(a.criadaEm))
 
   const abrir = (l: Lista) => navigate(l.tipo === 'simulado' ? `/simulados/${l.id}` : `/listas/${l.id}`)
   const duplicar = (l: Lista, modo: 'toda' | 'erradas' | 'certas' | 'nao' | 'respondidas') => {
@@ -71,8 +72,8 @@ function Minhas({ idx }: { idx: QIndex }) {
     <>
       <div className="row between wrap mb-16">
         <div className="crumbs">
-          <button className="link" onClick={() => setSp({})}>Início</button>
-          {caminho.map(p => <span key={p.id} className="row" style={{ gap: 6 }}><span className="sep">›</span><button className="link" onClick={() => setSp({ pasta: p.id })}>{p.nome}</button></span>)}
+          <button className={!caminho.length ? 'on' : ''} onClick={() => setSp({})}>Minhas listas</button>
+          {caminho.map((p, i) => <span key={p.id} className="crumb-wrap"><Icon name="chevronR" size={13} /><button className={i === caminho.length - 1 ? 'on' : ''} onClick={() => setSp({ pasta: p.id })}>{p.nome}</button></span>)}
         </div>
         <div className="row wrap">
           <div style={{ position: 'relative' }}>
@@ -80,7 +81,7 @@ function Minhas({ idx }: { idx: QIndex }) {
             <input className="input" style={{ paddingLeft: 34, width: 240 }} placeholder="Buscar lista ou pasta" value={busca} onChange={e => setBusca(e.target.value)} />
           </div>
           <button className="btn btn-outline" onClick={() => setModal({ t: 'pasta' })}><Icon name="folder" size={16} />Nova pasta</button>
-          <Link className="btn btn-primary" to="/questoes"><Icon name="plus" size={16} />Nova lista</Link>
+          <Link className="btn btn-primary" to="/questoes"><Icon name="plus" size={16} />Criar</Link>
         </div>
       </div>
 
@@ -91,69 +92,64 @@ function Minhas({ idx }: { idx: QIndex }) {
           action={!t && <Link className="btn btn-primary" to="/questoes">Ir para o banco de questões</Link>}
         />
       ) : (
-        <div className="card" style={{ overflowX: 'auto' }}>
-          <table className="table">
-            <thead>
-              <tr><th>Nome</th><th className="hide-m">Status</th><th className="hide-m">Criação</th><th className="num">Questões</th><th className="num hide-m">Respondidas</th><th className="num">Certas</th><th className="num">Erradas</th><th /></tr>
-            </thead>
-            <tbody>
-              {pastas.map(p => {
-                const n = data.listas.filter(l => l.pasta === p.id).length + data.pastas.filter(x => x.pai === p.id).length
-                return (
-                  <tr key={p.id} className="folder-row clickable" onClick={() => { setBusca(''); setSp({ pasta: p.id }) }}>
-                    <td><span className="row" style={{ gap: 8, fontWeight: 700 }}><Icon name="folder" size={18} />{p.nome}</span></td>
-                    <td className="hide-m muted">Pasta</td><td className="hide-m muted">{dataCurta(p.criadaEm)}</td>
-                    <td className="num muted" colSpan={1}>{n} {n === 1 ? 'item' : 'itens'}</td><td className="hide-m" /><td /><td />
-                    <td onClick={e => e.stopPropagation()}>
-                      <Dropdown trigger={o => <button className="icon-btn" onClick={o} aria-label="Ações"><Icon name="dots" size={18} /></button>}>
-                        {c => (<>
-                          <button onClick={() => { c(); setModal({ t: 'pasta', id: p.id }) }}><Icon name="edit" size={15} />Renomear</button>
-                          <button className="danger" onClick={() => { c(); setModal({ t: 'excluirPasta', id: p.id }) }}><Icon name="trash" size={15} />Excluir pasta</button>
-                        </>)}
-                      </Dropdown>
-                    </td>
-                  </tr>
-                )
-              })}
-              {listas.map(l => {
-                const s = statsLista(data, l)
-                return (
-                  <tr key={l.id} className="clickable" onClick={() => abrir(l)}>
-                    <td>
-                      <div className="row" style={{ gap: 8 }}>
-                        <Icon name={l.tipo === 'simulado' ? 'simulado' : 'listas'} size={18} />
-                        <div><div style={{ fontWeight: 700 }}>{l.nome}</div>{l.tipo === 'simulado' && <div className="muted small">Simulado · {l.tempoMin} min</div>}</div>
-                      </div>
-                    </td>
-                    <td className="hide-m"><span className={`chip ${s.status.startsWith('Conclu') || s.status === 'Finalizado' ? 'chip-ok' : s.status.startsWith('Em') ? 'chip-gold' : ''}`}>{s.status}</span></td>
-                    <td className="hide-m muted">{dataCurta(l.criadaEm)}</td>
-                    <td className="num">{fmt(l.questoes.length)}</td>
-                    <td className="num hide-m">{fmt(s.respondidas)}</td>
-                    <td className="num" style={{ color: 'var(--ok)' }}>{fmt(s.certas)}</td>
-                    <td className="num" style={{ color: 'var(--err)' }}>{fmt(s.erradas)}</td>
-                    <td onClick={e => e.stopPropagation()}>
-                      <Dropdown trigger={o => <button className="icon-btn" onClick={o} aria-label="Ações"><Icon name="dots" size={18} /></button>}>
-                        {c => (<>
-                          <button onClick={() => { c(); abrir(l) }}><Icon name="play" size={15} />{l.tipo === 'simulado' ? 'Abrir simulado' : 'Resolver'}</button>
-                          {l.tipo === 'lista' && <button onClick={() => { c(); setModal({ t: 'simDe', l }) }}><Icon name="simulado" size={15} />Criar simulado desta lista</button>}
-                          <div className="sep" />
-                          <div className="label">Duplicar</div>
-                          <button onClick={() => { c(); duplicar(l, 'toda') }}><Icon name="copy" size={15} />Lista toda</button>
-                          <button onClick={() => { c(); duplicar(l, 'erradas') }}><Icon name="copy" size={15} />Só as erradas</button>
-                          <button onClick={() => { c(); duplicar(l, 'certas') }}><Icon name="copy" size={15} />Só as certas</button>
-                          <button onClick={() => { c(); duplicar(l, 'nao') }}><Icon name="copy" size={15} />Só as não respondidas</button>
-                          <button onClick={() => { c(); duplicar(l, 'respondidas') }}><Icon name="copy" size={15} />Só as respondidas</button>
-                          <div className="sep" />
-                          <button onClick={() => { c(); setModal({ t: 'editar', l }) }}><Icon name="edit" size={15} />Renomear ou mover</button>
-                          <button className="danger" onClick={() => { c(); setModal({ t: 'excluir', l }) }}><Icon name="trash" size={15} />Excluir</button>
-                        </>)}
-                      </Dropdown>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+        <div className="cards-listas">
+          {pastas.map(p => {
+            const n = data.listas.filter(l => l.pasta === p.id).length + data.pastas.filter(x => x.pai === p.id).length
+            return (
+              <div key={p.id} className="lcard lcard-pasta" role="button" tabIndex={0} onClick={() => { setBusca(''); setSp({ pasta: p.id }) }} onKeyDown={e => e.key === 'Enter' && setSp({ pasta: p.id })}>
+                <span className="lcard-ico"><Icon name="folder" size={22} /></span>
+                <div className="lcard-txt">
+                  <div className="lcard-nome">{p.nome}</div>
+                  <div className="muted small">Pasta · {n} {n === 1 ? 'item' : 'itens'}</div>
+                </div>
+                <div onClick={e => e.stopPropagation()}>
+                  <Dropdown trigger={o => <button className="tela-back" onClick={o} aria-label="Ações"><Icon name="dots" size={18} /></button>}>
+                    {c => (<>
+                      <button onClick={() => { c(); setModal({ t: 'pasta', id: p.id }) }}><Icon name="edit" size={15} />Renomear</button>
+                      <button className="danger" onClick={() => { c(); setModal({ t: 'excluirPasta', id: p.id }) }}><Icon name="trash" size={15} />Excluir pasta</button>
+                    </>)}
+                  </Dropdown>
+                </div>
+              </div>
+            )
+          })}
+          {listas.map(l => {
+            const s = statsLista(data, l)
+            const prog = l.questoes.length ? Math.round((s.respondidas / l.questoes.length) * 100) : 0
+            return (
+              <div key={l.id} className={`lcard${nova === l.id ? ' nova' : ''}`} role="button" tabIndex={0} onClick={() => abrir(l)} onKeyDown={e => e.key === 'Enter' && abrir(l)}>
+                <span className={`lcard-ico${l.tipo === 'simulado' ? ' sim' : ''}`}><Icon name={l.tipo === 'simulado' ? 'clock' : 'listas'} size={22} /></span>
+                <div className="lcard-txt">
+                  <div className="lcard-nome">{l.nome}</div>
+                  <div className="muted small">{l.tipo === 'simulado' ? `Simulado · ${l.tempoMin} min` : 'Lista'} · criada em {dataCurta(l.criadaEm)}</div>
+                  <div className="lcard-meta">
+                    <span className="pill lcard-placar"><b style={{ color: 'var(--ok)' }}>{fmt(s.certas)}</b> acertos <span className="muted">/</span> <b style={{ color: 'var(--err)' }}>{fmt(s.erradas)}</b> erros</span>
+                    <span className={`chip ${s.status.startsWith('Conclu') || s.status === 'Finalizado' ? 'chip-ok' : s.status.startsWith('Em') ? 'chip-gold' : ''}`}>{s.status}</span>
+                  </div>
+                  <div className="lcard-prog"><span style={{ width: `${prog}%` }} /></div>
+                  <div className="muted small">{fmt(l.questoes.length)} questões · {fmt(s.respondidas)} resolvidas</div>
+                </div>
+                <div onClick={e => e.stopPropagation()}>
+                  <Dropdown trigger={o => <button className="tela-back" onClick={o} aria-label="Ações"><Icon name="dots" size={18} /></button>}>
+                    {c => (<>
+                      <button onClick={() => { c(); abrir(l) }}><Icon name="play" size={15} />{l.tipo === 'simulado' ? 'Abrir simulado' : 'Resolver'}</button>
+                      {l.tipo === 'lista' && <button onClick={() => { c(); setModal({ t: 'simDe', l }) }}><Icon name="simulado" size={15} />Criar simulado desta lista</button>}
+                      <div className="sep" />
+                      <div className="label">Duplicar</div>
+                      <button onClick={() => { c(); duplicar(l, 'toda') }}><Icon name="copy" size={15} />Lista toda</button>
+                      <button onClick={() => { c(); duplicar(l, 'erradas') }}><Icon name="copy" size={15} />Só as erradas</button>
+                      <button onClick={() => { c(); duplicar(l, 'certas') }}><Icon name="copy" size={15} />Só as certas</button>
+                      <button onClick={() => { c(); duplicar(l, 'nao') }}><Icon name="copy" size={15} />Só as não respondidas</button>
+                      <button onClick={() => { c(); duplicar(l, 'respondidas') }}><Icon name="copy" size={15} />Só as respondidas</button>
+                      <div className="sep" />
+                      <button onClick={() => { c(); setModal({ t: 'editar', l }) }}><Icon name="edit" size={15} />Renomear ou mover</button>
+                      <button className="danger" onClick={() => { c(); setModal({ t: 'excluir', l }) }}><Icon name="trash" size={15} />Excluir</button>
+                    </>)}
+                  </Dropdown>
+                </div>
+              </div>
+            )
+          })}
         </div>
       )}
 
