@@ -714,3 +714,24 @@ a.card:hover { border-color: rgba(201,162,75,.55); }
 .lcard-prog { height: 5px; border-radius: 3px; background: var(--surface-3); overflow: hidden; margin-top: 4px; }
 .lcard-prog span { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
 @media (max-width: 760px) { .cards-listas { grid-template-columns: 1fr; } }
+
+/* ── Uma questão por tela: barra fixa embaixo e mapa das questões ───────── */
+.qnav {
+  position: sticky; bottom: 0; z-index: 25; display: flex; align-items: center; gap: 10px; margin: 16px -4px 0; padding: 12px 4px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border);
+}
+.qnav-seta { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.qnav-seta:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-2); }
+.qnav-seta:disabled { opacity: .35; cursor: default; }
+.qnav-pos { border: 0; background: none; color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; padding: 0 4px; font-variant-numeric: tabular-nums; }
+.qnav-main { flex: 1; height: 48px; font-size: 15.5px; border-radius: 24px; }
+.qmapa-leg { display: flex; align-items: center; gap: 6px; padding: 0 10px 10px; }
+.qmapa-leg .qm { width: 14px; height: 14px; min-width: 0; border-radius: 4px; padding: 0; cursor: default; }
+.qmapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; padding: 0 8px 8px; }
+.qm { height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer; font-variant-numeric: tabular-nums; }
+.qm.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.qm.err { background: var(--err-soft); color: var(--err); border-color: transparent; }
+.qm.atual { outline: 2px solid var(--gold); outline-offset: 1px; }
+@media (max-width: 760px) {
+  .qnav { bottom: 76px; margin: 12px -14px 0; padding: 10px 14px; }
+}

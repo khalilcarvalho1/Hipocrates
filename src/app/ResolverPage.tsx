@@ -7,6 +7,20 @@ import { Origem, errosParaRevisar, useStore } from '@/lib/store'
 import { QIndex, Question, aplicarFiltro, embaralhar, getQuestions } from '@/lib/qindex'
 import { EstadoQ, QuestionCard } from './QuestionCard'
 import { AddListaDrawer } from './modais'
+import { Sheet } from '@/ui/Tela'
+import { statsLista } from './ListasPage'
+
+function useCelular() {
+  const q = '(max-width: 760px)'
+  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(q)
+    const h = () => setM(mq.matches)
+    mq.addEventListener('change', h)
+    return () => mq.removeEventListener('change', h)
+  }, [])
+  return m
+}
 
 type Modo = 'filtro' | 'ids' | 'lista' | 'caderno'
 
@@ -18,7 +32,7 @@ export function ResolverPage({ modo }: { modo: Modo }) {
 }
 
 function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
-  const { data, status, setPrefs, editarLista, responder } = useStore()
+  const { data, status, setPrefs, editarLista, responder, ultima } = useStore()
   const { id: listaId } = useParams()
   const [sp] = useSearchParams()
   const navigate = useNavigate()
@@ -42,7 +56,10 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modo, listaId, sp, idx, prefs.ordem, seed, lista?.questoes.length])
 
-  const per = prefs.porPagina
+  const celular = useCelular()
+  // no celular é sempre uma questão por tela, com a navegação fixa embaixo
+  const per = celular ? 1 : prefs.porPagina
+  const umaPorVez = per === 1
   const paginas = Math.max(1, Math.ceil(ids.length / per))
   const [pag, setPag] = useState(() => (lista?.ultimaPos ? Math.floor(lista.ultimaPos / per) : 0))
   useEffect(() => { if (pag >= paginas) setPag(paginas - 1) }, [paginas, pag])
@@ -63,6 +80,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
   const [foco, setFoco] = useState(0)
   const [atalhos, setAtalhos] = useState(false)
   const [addTodas, setAddTodas] = useState(false)
+  const [mapa, setMapa] = useState(false)
   const topo = useRef<HTMLDivElement>(null)
 
   const irPara = (p: number) => { setPag(Math.max(0, Math.min(paginas - 1, p))); setFoco(0); topo.current?.scrollIntoView({ behavior: 'smooth' }) }
@@ -123,9 +141,11 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
       </div>
 
       <div className="toolbar card" style={{ padding: '10px 14px' }}>
-        <Pager pag={pag} paginas={paginas} ir={irPara} />
-        <span className="sep" />
-        <label className="row small" style={{ gap: 6 }}>
+        {umaPorVez ? (
+          <button className="btn btn-outline btn-sm" onClick={() => setMapa(true)} title="Ver todas as questões"><Icon name="listas" size={15} />Questão {fmt(pag + 1)} de {fmt(ids.length)}</button>
+        ) : <Pager pag={pag} paginas={paginas} ir={irPara} />}
+        <span className="sep hide-m" />
+        <label className="row small hide-m" style={{ gap: 6 }}>
           Exibir
           <select className="select" style={{ width: 76, height: 34 }} value={per} onChange={e => { const n = +e.target.value; setPrefs({ porPagina: n }); setPag(Math.floor((pag * per) / n)) }}>
             {[1, 5, 10, 15, 20].map(n => <option key={n} value={n}>{n}</option>)}
@@ -160,11 +180,50 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
             key={qid} idx={idx} q={q} num={pag * per + i + 1} origem={origem} refId={lista?.id}
             estado={estados[qid] || {}} setEstado={e => setEstados(s => ({ ...s, [qid]: e }))}
             focus={per > 1 && foco === i} onFocus={() => setFoco(i)}
+            respostaNoRodape={umaPorVez}
           />
         )
       })}
 
-      {qs && (
+      {qs && umaPorVez && (() => {
+        const qid = doPag[0]
+        const q = qs.get(qid)
+        const est = estados[qid] || {}
+        const responderAgora = () => {
+          if (!q || !est.sel || est.resp) return
+          responder(qid, est.sel, est.sel === q.correct_key, origem, lista?.id)
+          setEstados(s => ({ ...s, [qid]: { ...est, resp: est.sel } }))
+        }
+        return (
+          <div className="qnav">
+            <button className="qnav-seta" disabled={pag === 0} onClick={() => irPara(pag - 1)} aria-label="Questão anterior"><Icon name="chevronL" size={22} /></button>
+            <button className="qnav-pos" onClick={() => setMapa(true)}>{fmt(pag + 1)} de {fmt(ids.length)}</button>
+            {est.resp
+              ? <button className="btn btn-primary qnav-main" disabled={pag >= paginas - 1} onClick={() => irPara(pag + 1)}>Próxima questão</button>
+              : <button className="btn btn-primary qnav-main" disabled={!est.sel} onClick={responderAgora}>Responder</button>}
+            <button className="qnav-seta" disabled={pag >= paginas - 1} onClick={() => irPara(pag + 1)} aria-label="Próxima questão"><Icon name="chevronR" size={22} /></button>
+          </div>
+        )
+      })()}
+
+      {mapa && (() => {
+        const ult = lista ? statsLista(data, lista).ult : null
+        return (
+          <Sheet title={`${fmt(ids.length)} questões`} onClose={() => setMapa(false)}>
+            <div className="qmapa-leg small muted"><span className="qm ok" /> certa <span className="qm err" /> errada <span className="qm" /> sem resposta</div>
+            <div className="qmapa">
+              {ids.map((qid, i) => {
+                const e = estados[qid]
+                const ok = e?.resp ? ultima.get(qid)?.ok : ult?.get(qid)
+                const cls = ok === true ? ' ok' : ok === false ? ' err' : ''
+                return <button key={qid} className={`qm${cls}${i === pag * per ? ' atual' : ''}`} onClick={() => { setMapa(false); irPara(Math.floor(i / per)) }}>{i + 1}</button>
+              })}
+            </div>
+          </Sheet>
+        )
+      })()}
+
+      {qs && !umaPorVez && (
         <div className="row between mt-16 mb-24">
           <button className="btn btn-outline" disabled={pag === 0} onClick={() => irPara(pag - 1)}><Icon name="chevronL" size={16} />Anterior</button>
           <Pager pag={pag} paginas={paginas} ir={irPara} />

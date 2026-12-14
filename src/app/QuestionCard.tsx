@@ -7,11 +7,13 @@ import { AddListaDrawer, FlashcardDrawer, HistoricoModal } from './modais'
 
 export interface EstadoQ { sel?: string; resp?: string; sol?: boolean }
 
-export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, focus, onFocus, modoProva }: {
+export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, focus, onFocus, modoProva, respostaNoRodape }: {
   idx: QIndex; q: Question; num: number; origem: Origem; refId?: string
   estado: EstadoQ; setEstado: (e: EstadoQ) => void; focus?: boolean; onFocus?: () => void
   /** no simulado: só marca, sem corrigir */
   modoProva?: boolean
+  /** uma questão por vez: o botão Responder fica na barra fixa de baixo */
+  respostaNoRodape?: boolean
 }) {
   const { data, riscar, responder, marcarMotivo, ultima } = useStore()
   const toast = useToast()
@@ -92,7 +94,7 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
       {!modoProva && (
         <div className="qactions">
           {!respondida ? (
-            <button className="btn btn-primary" disabled={!estado.sel} onClick={enviar}>Responder</button>
+            !respostaNoRodape && <button className="btn btn-primary" disabled={!estado.sel} onClick={enviar}>Responder</button>
           ) : (
             <span className={`chip ${certa ? 'chip-ok' : 'chip-err'}`} style={{ fontSize: 14, padding: '8px 14px' }}>
               <Icon name={certa ? 'check' : 'x'} size={15} stroke={3} />{certa ? 'Resposta certa' : `Resposta errada · gabarito ${q.correct_key.toUpperCase()}`}
