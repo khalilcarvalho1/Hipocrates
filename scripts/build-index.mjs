@@ -157,6 +157,12 @@ for (const m of lerCsv(path.join(__dirname, 'mapa-arquivos-lammi.csv'))) {
   validarMapa('mapa-arquivos-lammi.csv', m)
   mapaArq.set(`${m.arquivo}|${m.theme}`, [m.especialidade, m.tema])
 }
+// mapa por questão (vale antes de tudo): id -> [especialidade, tema], para questões fora do assunto do arquivo
+const mapaQ = new Map()
+for (const m of lerCsv(path.join(__dirname, 'mapa-questoes-lammi.csv'))) {
+  validarMapa('mapa-questoes-lammi.csv', m)
+  mapaQ.set(m.id, [m.especialidade, m.tema])
+}
 const mapa = new Map() // "pasta|tema|subtema" -> [especialidade, tema]
 for (const m of lerCsv(path.join(__dirname, 'mapa-temas-lammi.csv'))) {
   if (!espDaGa.has(m.especialidade)) throw new Error(`mapa-temas-lammi.csv: especialidade fora da taxonomia: ${m.especialidade}`)
@@ -186,8 +192,8 @@ for (const ga of GA_ORDER) {
 }
 for (const t of taxonomia) subjectIdx([t.grande_area, t.especialidade, t.tema])
 
-function assuntoDaQuestao(area, info, arquivo, theme) {
-  const ma = mapaArq.get(`${arquivo}|${theme}`) || mapaArq.get(`${arquivo}|*`)
+function assuntoDaQuestao(area, info, arquivo, theme, id) {
+  const ma = mapaQ.get(id) || mapaArq.get(`${arquivo}|${theme}`) || mapaArq.get(`${arquivo}|*`)
   if (ma) {
     const [esp, tema] = ma
     return subjectIdx(tema ? [espDaGa.get(esp), esp, tema] : [espDaGa.get(esp), esp])
@@ -229,7 +235,7 @@ for (const area of fs.readdirSync(qDir).sort()) {
     for (const q of qs) {
       const info = themeInfo.get(q.theme)
       if (!info) unknownThemes.add(q.theme)
-      const sIdx = assuntoDaQuestao(area, info, `${area}/${file.replace(/\.json$/, '')}`, q.theme)
+      const sIdx = assuntoDaQuestao(area, info, `${area}/${file.replace(/\.json$/, '')}`, q.theme, q.id)
       const src = parseSource(q.source)
       rows.push([
         q.id,
