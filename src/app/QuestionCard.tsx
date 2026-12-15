@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Icon } from '@/ui/Icon'
-import { useToast } from '@/ui/kit'
 import { Origem, useStore } from '@/lib/store'
 import { QIndex, Question, rotuloProva } from '@/lib/qindex'
 import { AddListaDrawer, FlashcardDrawer, HistoricoModal } from './modais'
@@ -20,7 +19,6 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
   ferramentasNaBarra?: boolean
 }) {
   const { data, riscar, responder, ultima } = useStore()
-  const toast = useToast()
   const row = idx.byId.get(q.id)
   const [topicos, setTopicos] = useState(false)
   const [modal, setModal] = useState<null | 'lista' | 'fc' | 'hist'>(null)
@@ -54,10 +52,9 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
           {ult && !modoProva && <span className={`chip ${ult.ok ? 'chip-ok' : 'chip-err'}`} title="Sua última tentativa">{ult.ok ? 'Você acertou' : 'Você errou'}</span>}
         </div>
         <div className="row" style={{ gap: 4 }}>
-          <button className="qid" onClick={() => { navigator.clipboard?.writeText(q.id); toast('ID copiado') }} title="Copiar ID">ID {q.id}</button>
           <NaBarraDeFerramentas ativo={ferramentasNaBarra}>
             {!modoProva && <button className="icon-btn" title="Adicionar à lista" aria-label="Adicionar à lista" onClick={() => setModal('lista')}><Icon name="plus" size={18} /></button>}
-            <button className={`icon-btn${topicos ? ' on' : ''}`} title="Exibir assunto" aria-label="Exibir assunto" onClick={() => setTopicos(t => !t)}><Icon name="tag" size={17} /></button>
+            {!modoProva && <button className={`icon-btn${topicos ? ' on' : ''}`} title="Exibir assunto" aria-label="Exibir assunto" onClick={() => setTopicos(t => !t)}><Icon name="tag" size={17} /></button>}
             {!modoProva && <button className="icon-btn" title="Histórico" aria-label="Histórico" onClick={() => setModal('hist')}><Icon name="history" size={17} /></button>}
             {respondida && q.explanation && ferramentasNaBarra && (
               <button className={`icon-btn${estado.sol ? ' on' : ''}`} title="Comentário" aria-label={estado.sol ? 'Ocultar comentário' : 'Ver comentário'} onClick={() => setEstado({ ...estado, sol: !estado.sol })}><Icon name="text" size={17} /></button>
@@ -66,7 +63,7 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
         </div>
       </div>
 
-      {topicos && row && (
+      {topicos && row && !modoProva && (
         <div className="crumbs mb-16">
           {idx.subjects[row.subj].path.map((p, i, a) => (
             <span key={i} className="row" style={{ gap: 6 }}><span className="chip chip-gold">{p}</span>{i < a.length - 1 && <span className="sep">›</span>}</span>
