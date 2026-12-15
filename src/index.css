@@ -83,6 +83,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { margin: 0; min-height: 100%; }
+/* nada pode deixar a página mais larga que a tela: no iPhone isso faz o layout encolher */
+html, body { overflow-x: clip; max-width: 100%; }
+img, video, svg, canvas, iframe, table { max-width: 100%; }
 body {
   font-family: var(--font);
   font-size: 15px;
@@ -180,7 +183,7 @@ p { margin: 0; }
 .menu .danger { color: var(--err); }
 .menu .label { font-size: 11px; color: var(--muted); font-weight: 700; padding: 6px 12px 2px; text-transform: uppercase; letter-spacing: .06em; }
 
-.page { padding: 26px 28px 60px; max-width: 1280px; width: 100%; margin: 0 auto; animation: fadeUp .35s ease both; }
+.page { padding: 26px 28px 60px; max-width: 1280px; width: 100%; min-width: 0; margin: 0 auto; animation: fadeUp .35s ease backwards; }
 .page-narrow { max-width: 980px; }
 
 /* ── Botões ─────────────────────────────────────────────────────────── */
@@ -287,7 +290,7 @@ p { margin: 0; }
 /* ── Gaveta lateral e janela ────────────────────────────────────────── */
 .overlay { position: fixed; inset: 0; background: rgba(3, 5, 10, 0.62); z-index: 90; animation: fadeUp .15s ease; }
 .drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100vw); z-index: 91; background: var(--surface);
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100%); z-index: 91; background: var(--surface);
   border-left: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; animation: slideIn .22s cubic-bezier(.2,.8,.2,1);
 }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--border); }
@@ -378,6 +381,7 @@ p { margin: 0; }
 .qhead { display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
 .qnum { font-size: 17px; font-weight: 800; margin-right: 6px; }
 .qid { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.qtext, .solution, .alts .txt { overflow-wrap: anywhere; }
 .qtext { font-size: calc(15.5px * var(--fs, 1)); line-height: 1.7; white-space: pre-line; margin-bottom: 16px; }
 .qimg { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); margin: 4px 0 16px; background: #fff; }
 .alts { display: flex; flex-direction: column; gap: 9px; }
@@ -536,7 +540,7 @@ a.card:hover { border-color: rgba(201,162,75,.55); }
 @keyframes shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
 
 .tela {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); z-index: 91; background: var(--bg);
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); z-index: 91; background: var(--bg);
   border-left: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column;
   animation: slideIn .24s cubic-bezier(.2,.8,.2,1);
 }
@@ -724,7 +728,7 @@ a.card:hover { border-color: rgba(201,162,75,.55); }
 .qnav-seta:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-2); }
 .qnav-seta:disabled { opacity: .35; cursor: default; }
 .qnav-pos { border: 0; background: none; color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; padding: 0 4px; font-variant-numeric: tabular-nums; }
-.qnav-main { flex: 1; height: 48px; font-size: 15.5px; border-radius: 24px; }
+.qnav-main { flex: 1 1 0; min-width: 0; height: 48px; padding: 0 12px; font-size: 15.5px; border-radius: 24px; overflow: hidden; text-overflow: ellipsis; }
 .qmapa-leg { display: flex; align-items: center; gap: 6px; padding: 0 10px 10px; }
 .qmapa-leg .qm { width: 14px; height: 14px; min-width: 0; border-radius: 4px; padding: 0; cursor: default; }
 .qmapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; padding: 0 8px 8px; }
@@ -733,7 +737,8 @@ a.card:hover { border-color: rgba(201,162,75,.55); }
 .qm.err { background: var(--err-soft); color: var(--err); border-color: transparent; }
 .qm.atual { outline: 2px solid var(--gold); outline-offset: 1px; }
 @media (max-width: 760px) {
-  .qnav { bottom: 76px; margin: 12px -14px 0; padding: 10px 14px; }
+  .qnav { bottom: 76px; margin: 12px -14px 0; padding: 10px 14px; gap: 8px; }
+  .qnav-seta { width: 44px; height: 44px; }
 }
 
 /* ── Evolução: central de atividades ─────────────────────────────────────── */

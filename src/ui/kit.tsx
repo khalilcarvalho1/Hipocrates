@@ -1,15 +1,24 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Icon } from './Icon'
 import { loadIndex, QIndex } from '@/lib/qindex'
 
 export const SELO = '/brand/hipocrates-selo-redondo.png'
 
+/**
+ * Painéis, janelas e folhas vão direto para o body. Assim nenhum elemento da
+ * página (animação, desfoque, transform) muda o tamanho ou a posição deles.
+ */
+export function NaFrente({ children }: { children: ReactNode }) {
+  return typeof document === 'undefined' ? <>{children}</> : createPortal(children, document.body)
+}
+
 export function Drawer({ title, onClose, children, footer, width }: { title: ReactNode; onClose: () => void; children: ReactNode; footer?: ReactNode; width?: number }) {
   useEsc(onClose)
   return (
-    <>
+    <NaFrente>
       <div className="overlay" onClick={onClose} />
-      <aside className="drawer" style={width ? { width: `min(${width}px, 100vw)` } : undefined} role="dialog" aria-modal="true">
+      <aside className="drawer" style={width ? { width: `min(${width}px, 100%)` } : undefined} role="dialog" aria-modal="true">
         <div className="drawer-head">
           <h3>{title}</h3>
           <button className="icon-btn" onClick={onClose} aria-label="Fechar"><Icon name="x" /></button>
@@ -17,14 +26,14 @@ export function Drawer({ title, onClose, children, footer, width }: { title: Rea
         <div className="drawer-body">{children}</div>
         {footer && <div className="drawer-foot">{footer}</div>}
       </aside>
-    </>
+    </NaFrente>
   )
 }
 
 export function Modal({ title, onClose, children, footer }: { title: ReactNode; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
   useEsc(onClose)
   return (
-    <>
+    <NaFrente>
       <div className="overlay" onClick={onClose} />
       <div className="modal" role="dialog" aria-modal="true">
         <div className="drawer-head">
@@ -34,7 +43,7 @@ export function Modal({ title, onClose, children, footer }: { title: ReactNode; 
         <div className="drawer-body" style={{ overflow: 'auto' }}>{children}</div>
         {footer && <div className="drawer-foot">{footer}</div>}
       </div>
-    </>
+    </NaFrente>
   )
 }
 
