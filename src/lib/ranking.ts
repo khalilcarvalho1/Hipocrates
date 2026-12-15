@@ -16,8 +16,11 @@ export const MIN_ACERTO = 50
 /** Envia, em segundo plano, as respostas que ainda não foram para o Supabase. */
 export function useEnviarRespostas() {
   const { user } = useAuthContext()
-  const { data, marcarEnviado } = useStore()
+  const { data, marcarEnviado, trocarIds } = useStore()
   const { idx } = useIndex()
+
+  // respostas e listas antigas guardadas com o id da prova oficial em arquivo passam para o id do banco
+  useEffect(() => { if (idx?.aliases.size) trocarIds(idx.aliases) }, [idx, data.tentativas, data.listas, data.caderno]) // eslint-disable-line react-hooks/exhaustive-deps
   const parado = useRef(false) // se o banco ainda não tem a tabela, para de tentar nesta sessão
   const enviando = useRef(false)
 
@@ -34,7 +37,7 @@ export function useEnviarRespostas() {
           const linhas = lote.map(x => {
             const r = idx.byId.get(x.q)
             return {
-              user_id: user.id, questao_id: x.q, alternativa: x.alt, correta: x.ok, origem: x.origem,
+              user_id: user.id, questao_id: idx.aliases.get(x.q) ?? x.q, alternativa: x.alt, correta: x.ok, origem: x.origem,
               respondida_em: x.em, grande_area: r ? idx.areaOf(r).ga : null,
             }
           })

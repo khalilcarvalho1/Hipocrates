@@ -211,7 +211,8 @@ function EditarListaModal({ l, onClose, salvar }: { l: Lista; onClose: () => voi
 }
 
 // ── Provas na íntegra: pastas como no Drive (finalidade › instituição › ano) ─
-const ORDEM_FIN = ['Residência · Acesso direto', 'R+ · Clínica Médica', 'R+ · Cirurgia', 'R+ · Ginecologia e Obstetrícia', 'R+ · Pediatria', 'Revalida', 'Outras provas', 'Sem finalidade']
+const ORDEM_FIN = ['R1 · Acesso direto', 'Residência · Acesso direto', 'R+ · Clínica Médica', 'R+ · Cirurgia', 'R+ · Ginecologia e Obstetrícia', 'R+ · Pediatria']
+const FIM_FIN = ['Revalida', 'Radiologia', 'Outras provas', 'R+ · Área não informada', 'Sem finalidade']
 export function nomeFinalidade(nome: string) {
   if (nome === 'Residência · Acesso direto') return 'R1 · Acesso direto'
   if (nome === 'Sem finalidade') return 'Sem finalidade informada'
@@ -258,8 +259,15 @@ function Provas({ idx }: { idx: QIndex }) {
       }).sort((a, b) => idx.instituicoes[a.inst].localeCompare(idx.instituicoes[b.inst]))
       return { fin, insts: lista, provas: lista.reduce((s, x) => s + x.anos.length, 0), total: lista.reduce((s, x) => s + x.total, 0) }
     })
-    const pos = (f: ProvaFin) => { const k = ORDEM_FIN.indexOf(idx.finalidades[f.fin]); return k < 0 ? 50 : k }
-    return fins.sort((a, b) => pos(a) - pos(b))
+    // as grandes primeiro, as R+ das outras áreas em ordem alfabética, e as sem área no fim
+    const pos = (f: ProvaFin) => {
+      const nome = idx.finalidades[f.fin]
+      const k = ORDEM_FIN.indexOf(nome)
+      if (k >= 0) return k
+      const z = FIM_FIN.indexOf(nome)
+      return z >= 0 ? 1000 + z : 50
+    }
+    return fins.sort((a, b) => pos(a) - pos(b) || idx.finalidades[a.fin].localeCompare(idx.finalidades[b.fin]))
   }, [idx])
 
   const feitas = (ids: string[]) => { const s = new Set(data.tentativas.map(t => t.q)); return ids.filter(id => s.has(id)).length }
@@ -306,7 +314,7 @@ function Provas({ idx }: { idx: QIndex }) {
           )
         ) : (
           <>
-            <p className="muted small mb-12">{fmt(somaProvas)} provas em {arvore.length} pastas. As provas oficiais completas entram à medida que forem importadas.</p>
+            <p className="muted small mb-12">{fmt(somaProvas)} provas em {arvore.length} pastas.</p>
             <div className="grid-pastas">
               {arvore.map(f => <Pasta key={f.fin} titulo={nomeFinalidade(idx.finalidades[f.fin])} sub={`${f.insts.length} ${f.insts.length === 1 ? 'instituição' : 'instituições'} · ${fmt(f.provas)} ${f.provas === 1 ? 'prova' : 'provas'}`} onClick={() => ir(f.fin, null)} />)}
             </div>
