@@ -212,7 +212,7 @@ function EditarListaModal({ l, onClose, salvar }: { l: Lista; onClose: () => voi
 
 // ── Provas na íntegra: pastas como no Drive (finalidade › instituição › ano) ─
 const ORDEM_FIN = ['R1 · Acesso direto', 'Residência · Acesso direto', 'R+ · Clínica Médica', 'R+ · Cirurgia', 'R+ · Ginecologia e Obstetrícia', 'R+ · Pediatria']
-const FIM_FIN = ['Revalida', 'Radiologia', 'Outras provas', 'R+ · Área não informada', 'Sem finalidade']
+const FIM_FIN = ['Revalida', 'Radiologia', 'Outras provas', 'R+ · Várias áreas', 'R+ · Área não informada', 'Sem finalidade']
 export function nomeFinalidade(nome: string) {
   if (nome === 'Residência · Acesso direto') return 'R1 · Acesso direto'
   if (nome === 'Sem finalidade') return 'Sem finalidade informada'
@@ -288,7 +288,7 @@ function Provas({ idx }: { idx: QIndex }) {
     <button className="card lcard pasta-prova" onClick={onClick}>
       <span className="lcard-ico"><Icon name="folder" size={22} /></span>
       <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-        <b style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{titulo}</b>
+        <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{titulo}</b>
         <span className="muted small">{sub}</span>
       </span>
       <Icon name="chevronR" size={18} style={{ color: 'var(--muted)', flexShrink: 0 }} />

@@ -804,11 +804,12 @@ a.card:hover { border-color: rgba(201,162,75,.55); }
 }
 
 /* ── Provas na íntegra em pastas ───────────────────────────────────────── */
-.grid-pastas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.grid-pastas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+.grid-pastas > * { min-width: 0; }
 .pasta-prova { width: 100%; border: 1px solid var(--border); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
 .pasta-prova:hover { border-color: var(--gold); }
 .prova-ano { display: flex; align-items: center; gap: 12px; padding: 12px 14px; flex-wrap: wrap; }
-@media (max-width: 760px) { .grid-pastas { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .grid-pastas { grid-template-columns: minmax(0, 1fr); } }
 .pasta-prova { align-items: center; }
 
 /* ── Teclado aberto no celular ─────────────────────────────────────────────
