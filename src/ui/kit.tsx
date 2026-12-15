@@ -152,3 +152,17 @@ export function dataCurta(iso: string) {
 export function dataHora(iso: string) {
   return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 }
+
+/**
+ * Nome para mostrar ao aluno. O nome da conta Google vem primeiro; o perfil
+ * às vezes guarda só o começo do e-mail, que não serve de nome.
+ */
+export function nomeDoAluno(user: any, profile: any): string {
+  const m = (user?.user_metadata || {}) as Record<string, any>
+  const prefixo = String(user?.email || '').split('@')[0].toLowerCase()
+  const cands = [profile?.display_name, m.full_name, m.name, m.display_name]
+    .map(v => (typeof v === 'string' ? v.trim() : ''))
+    .filter(Boolean)
+  const bom = cands.find(v => v.toLowerCase() !== prefixo)
+  return (bom || cands[0] || prefixo || '').split(/\s+/).slice(0, 2).join(' ')
+}

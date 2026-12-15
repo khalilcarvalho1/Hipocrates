@@ -183,7 +183,7 @@ function itensPlanos(idx: QIndex, dim: Lista): { v: number; label: string }[] {
       const [u] = [...m.entries()].sort((a, b) => b[1] - a[1])[0]
       return u >= 0 ? idx.ufs[u] : ''
     }
-    return idx.instituicoes.map((nome, i) => ({ v: i, label: uf(i) && nome !== 'Sem instituição' ? `${uf(i)} · ${nome}` : nome }))
+    return idx.instituicoes.map((nome, i) => ({ v: i, label: uf(i) && nome !== 'Sem instituição' ? `${uf(i)} · ${nome}` : nome })).filter(o => !idx.instRepetida[o.v])
       .sort((a, b) => (a.label === 'Sem instituição' ? 1 : b.label === 'Sem instituição' ? -1 : a.label.localeCompare(b.label)))
   }
   if (dim === 'anos') return [...new Set(idx.rows.map(r => r.ano))].sort((a, b) => b - a).map(a => ({ v: a, label: a ? String(a) : 'Sem ano' }))

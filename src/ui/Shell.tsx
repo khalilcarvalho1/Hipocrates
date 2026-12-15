@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from './Icon'
-import { Dropdown, SELO, useIndex } from './kit'
+import { Dropdown, SELO, nomeDoAluno, useIndex } from './kit'
 import { LinhaNav, Sheet } from './Tela'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { errosParaRevisar, hoje, useStore } from '@/lib/store'
@@ -49,7 +49,10 @@ export function Shell() {
     return { erros: errosParaRevisar(data).length, fc }
   }, [data, base])
 
-  const nome = profile?.display_name || (user?.user_metadata as any)?.display_name || user?.email?.split('@')[0] || ''
+  const nome = nomeDoAluno(user, profile)
+  const loc = useLocation()
+  // cada tela nova começa do topo (no celular quem rola é o miolo, não a página)
+  useEffect(() => { document.querySelector('.main')?.scrollTo(0, 0); window.scrollTo(0, 0) }, [loc.pathname])
 
   return (
     <TitleCtx.Provider value={setT}>

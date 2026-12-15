@@ -210,73 +210,161 @@ function EditarListaModal({ l, onClose, salvar }: { l: Lista; onClose: () => voi
   )
 }
 
-// ── Provas na íntegra: agrupadas por instituição, ano e finalidade ──────────
+// ── Provas na íntegra: pastas como no Drive (finalidade › instituição › ano) ─
+const ORDEM_FIN = ['Residência · Acesso direto', 'R+ · Clínica Médica', 'R+ · Cirurgia', 'R+ · Ginecologia e Obstetrícia', 'R+ · Pediatria', 'Revalida', 'Outras provas', 'Sem finalidade']
+export function nomeFinalidade(nome: string) {
+  if (nome === 'Residência · Acesso direto') return 'R1 · Acesso direto'
+  if (nome === 'Sem finalidade') return 'Sem finalidade informada'
+  return nome
+}
+
+interface ProvaAno { ano: number; ids: string[] }
+interface ProvaInst { inst: number; uf: number; anos: ProvaAno[]; total: number }
+interface ProvaFin { fin: number; insts: ProvaInst[]; provas: number; total: number }
+
 function Provas({ idx }: { idx: QIndex }) {
   const { data } = useStore()
   const navigate = useNavigate()
+  const [sp, setSp] = useSearchParams()
   const [uf, setUf] = useState<number | 'todas'>('todas')
   const [busca, setBusca] = useState('')
   const [sim, setSim] = useState<null | { ids: string[]; nome: string }>(null)
+  const finSel = sp.get('fin') !== null ? +sp.get('fin')! : null
+  const instSel = sp.get('inst') !== null ? +sp.get('inst')! : null
+  const ir = (fin: number | null, inst: number | null) => {
+    const n: Record<string, string> = { aba: 'provas' }
+    if (fin !== null) n.fin = String(fin)
+    if (inst !== null) n.inst = String(inst)
+    setSp(n); setBusca('')
+  }
 
-  const provas = useMemo(() => {
-    const m = new Map<string, { inst: number; ano: number; fin: number; uf: number; ids: string[] }>()
+  const arvore = useMemo(() => {
+    const porFin = new Map<number, Map<number, { uf: Map<number, number>; anos: Map<number, string[]> }>>()
     for (const r of idx.rows) {
       if (idx.instituicoes[r.inst] === 'Sem instituição' || !r.ano) continue
-      const k = `${r.inst}|${r.ano}|${r.fin}`
-      if (!m.has(k)) m.set(k, { inst: r.inst, ano: r.ano, fin: r.fin, uf: r.uf, ids: [] })
-      m.get(k)!.ids.push(r.id)
+      if (!porFin.has(r.fin)) porFin.set(r.fin, new Map())
+      const insts = porFin.get(r.fin)!
+      if (!insts.has(r.inst)) insts.set(r.inst, { uf: new Map(), anos: new Map() })
+      const it = insts.get(r.inst)!
+      it.uf.set(r.uf, (it.uf.get(r.uf) || 0) + 1)
+      if (!it.anos.has(r.ano)) it.anos.set(r.ano, [])
+      it.anos.get(r.ano)!.push(r.id)
     }
-    return [...m.values()].sort((a, b) => idx.instituicoes[a.inst].localeCompare(idx.instituicoes[b.inst]) || b.ano - a.ano)
+    const fins: ProvaFin[] = [...porFin.entries()].map(([fin, insts]) => {
+      const lista: ProvaInst[] = [...insts.entries()].map(([inst, v]) => {
+        const anos = [...v.anos.entries()].map(([ano, ids]) => ({ ano, ids })).sort((a, b) => b.ano - a.ano)
+        const ufMais = [...v.uf.entries()].sort((a, b) => b[1] - a[1])[0][0]
+        return { inst, uf: ufMais, anos, total: anos.reduce((s, a) => s + a.ids.length, 0) }
+      }).sort((a, b) => idx.instituicoes[a.inst].localeCompare(idx.instituicoes[b.inst]))
+      return { fin, insts: lista, provas: lista.reduce((s, x) => s + x.anos.length, 0), total: lista.reduce((s, x) => s + x.total, 0) }
+    })
+    const pos = (f: ProvaFin) => { const k = ORDEM_FIN.indexOf(idx.finalidades[f.fin]); return k < 0 ? 50 : k }
+    return fins.sort((a, b) => pos(a) - pos(b))
   }, [idx])
 
-  const ufsComProva = [...new Set(provas.map(p => p.uf))].filter(u => u >= 0).sort((a, b) => idx.ufs[a].localeCompare(idx.ufs[b]))
+  const feitas = (ids: string[]) => { const s = new Set(data.tentativas.map(t => t.q)); return ids.filter(id => s.has(id)).length }
   const t = norm(busca)
-  const vis = provas.filter(p => (uf === 'todas' || p.uf === uf) && (!t || norm(idx.instituicoes[p.inst]).includes(t)))
-  const feitas = (ids: string[]) => ids.filter(id => data.tentativas.some(x => x.q === id)).length
+  const finAtual = finSel !== null ? arvore.find(f => f.fin === finSel) : undefined
+  const instAtual = finAtual && instSel !== null ? finAtual.insts.find(i => i.inst === instSel) : undefined
+  const nInst = (i: number) => idx.instituicoes[i]
+  const somaProvas = arvore.reduce((s, f) => s + f.provas, 0)
 
+  const Caminho = () => (
+    <div className="crumbs mb-16" aria-label="Caminho">
+      <button className={!finAtual ? 'on' : ''} onClick={() => ir(null, null)}>Provas na íntegra</button>
+      {finAtual && <><span className="sep">›</span><button className={!instAtual ? 'on' : ''} onClick={() => ir(finAtual.fin, null)}>{nomeFinalidade(idx.finalidades[finAtual.fin])}</button></>}
+      {instAtual && <><span className="sep">›</span><button className="on">{nInst(instAtual.inst)}</button></>}
+    </div>
+  )
+  const Pasta = ({ titulo, sub, onClick }: { titulo: string; sub: string; onClick: () => void }) => (
+    <button className="card lcard pasta-prova" onClick={onClick}>
+      <span className="lcard-ico"><Icon name="folder" size={22} /></span>
+      <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
+        <b style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{titulo}</b>
+        <span className="muted small">{sub}</span>
+      </span>
+      <Icon name="chevronR" size={18} style={{ color: 'var(--muted)', flexShrink: 0 }} />
+    </button>
+  )
+
+  // nível 1: finalidades (ou resultado da busca por instituição em todas as pastas)
+  if (!finAtual) {
+    const achadas = t ? arvore.flatMap(f => f.insts.filter(i => norm(nInst(i.inst)).includes(t)).map(i => ({ f, i }))) : []
+    return (
+      <>
+        <Caminho />
+        <div className="tela-search mb-16" style={{ maxWidth: 420 }}>
+          <Icon name="search" size={16} />
+          <input placeholder="Buscar instituição em todas as pastas" value={busca} onChange={e => setBusca(e.target.value)} />
+          {busca && <button onClick={() => setBusca('')} aria-label="Limpar busca"><Icon name="x" size={16} /></button>}
+        </div>
+        {t ? (
+          !achadas.length ? <Empty title="Nenhuma instituição encontrada" /> : (
+            <div className="grid-pastas">
+              {achadas.map(({ f, i }) => <Pasta key={`${f.fin}-${i.inst}`} titulo={nInst(i.inst)} sub={`${nomeFinalidade(idx.finalidades[f.fin])} · ${i.anos.length} ${i.anos.length === 1 ? 'prova' : 'provas'}`} onClick={() => ir(f.fin, i.inst)} />)}
+            </div>
+          )
+        ) : (
+          <>
+            <p className="muted small mb-12">{fmt(somaProvas)} provas em {arvore.length} pastas. As provas oficiais completas entram à medida que forem importadas.</p>
+            <div className="grid-pastas">
+              {arvore.map(f => <Pasta key={f.fin} titulo={nomeFinalidade(idx.finalidades[f.fin])} sub={`${f.insts.length} ${f.insts.length === 1 ? 'instituição' : 'instituições'} · ${fmt(f.provas)} provas`} onClick={() => ir(f.fin, null)} />)}
+            </div>
+          </>
+        )}
+      </>
+    )
+  }
+
+  // nível 2: instituições da finalidade
+  if (!instAtual) {
+    const ufs = [...new Set(finAtual.insts.map(i => i.uf))].filter(u => u >= 0).sort((a, b) => idx.ufs[a].localeCompare(idx.ufs[b]))
+    const vis = finAtual.insts.filter(i => (uf === 'todas' || i.uf === uf) && (!t || norm(nInst(i.inst)).includes(t)))
+    return (
+      <>
+        <Caminho />
+        <div className="row wrap mb-16">
+          <div className="tela-search" style={{ flex: '1 1 220px', maxWidth: 360 }}>
+            <Icon name="search" size={16} />
+            <input placeholder="Buscar instituição" value={busca} onChange={e => setBusca(e.target.value)} />
+          </div>
+          <select className="select" style={{ width: 200 }} value={uf} onChange={e => setUf(e.target.value === 'todas' ? 'todas' : +e.target.value)}>
+            <option value="todas">Todos os estados</option>
+            {ufs.map(u => <option key={u} value={u}>{nomeUF(idx.ufs[u])}</option>)}
+          </select>
+        </div>
+        {!vis.length ? <Empty title="Nenhuma instituição encontrada" /> : (
+          <div className="grid-pastas">
+            {vis.map(i => <Pasta key={i.inst} titulo={nInst(i.inst)} sub={`${i.uf >= 0 ? idx.ufs[i.uf] + ' · ' : ''}${i.anos.length} ${i.anos.length === 1 ? 'prova' : 'provas'} · ${fmt(i.total)} questões`} onClick={() => ir(finAtual.fin, i.inst)} />)}
+          </div>
+        )}
+      </>
+    )
+  }
+
+  // nível 3: anos da instituição
   return (
     <>
-      <div className="alert alert-gold mb-16">Aqui ficam as provas que já temos no banco agrupadas por instituição, ano e finalidade. As provas oficiais completas entram à medida que forem importadas.</div>
-      <div className="row wrap mb-16">
-        <div style={{ position: 'relative' }}>
-          <span style={{ position: 'absolute', left: 11, top: 10, color: 'var(--muted)' }}><Icon name="search" size={16} /></span>
-          <input className="input" style={{ paddingLeft: 34, width: 260 }} placeholder="Buscar instituição" value={busca} onChange={e => setBusca(e.target.value)} />
-        </div>
-        <select className="select" style={{ width: 220 }} value={uf} onChange={e => setUf(e.target.value === 'todas' ? 'todas' : +e.target.value)}>
-          <option value="todas">Todos os estados</option>
-          {ufsComProva.map(u => <option key={u} value={u}>{nomeUF(idx.ufs[u])}</option>)}
-        </select>
-        <span className="muted small">{fmt(vis.length)} provas</span>
+      <Caminho />
+      <div className="grid" style={{ gap: 10 }}>
+        {instAtual.anos.map(a => {
+          const f = feitas(a.ids)
+          const nome = `${nInst(instAtual.inst)} ${a.ano} · ${nomeFinalidade(idx.finalidades[finAtual.fin])}`
+          return (
+            <div key={a.ano} className="card prova-ano">
+              <span className="lcard-ico"><Icon name="book" size={20} /></span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <b>{a.ano}</b>
+                <div className="muted small">{a.ids.length} {a.ids.length === 1 ? 'questão' : 'questões'}{f ? ` · ${pct(f, a.ids.length)}% feitas` : ''}</div>
+              </div>
+              <div className="row" style={{ gap: 6 }}>
+                <button className="btn btn-outline btn-sm" onClick={() => navigate(`/questoes/resolver?ids=${a.ids.join(',')}`)}>Resolver</button>
+                <button className="btn btn-gold-outline btn-sm" onClick={() => setSim({ ids: a.ids, nome })}>Simulado</button>
+              </div>
+            </div>
+          )
+        })}
       </div>
-      {!vis.length ? <Empty title="Nenhuma prova encontrada" /> : (
-        <div className="card" style={{ overflowX: 'auto' }}>
-          <table className="table">
-            <thead><tr><th>Instituição</th><th>Ano</th><th className="hide-m">Finalidade</th><th className="hide-m">UF</th><th className="num">Questões</th><th className="num hide-m">Feitas</th><th /></tr></thead>
-            <tbody>
-              {vis.map(p => {
-                const nome = `${idx.instituicoes[p.inst]} ${p.ano}`
-                const f = feitas(p.ids)
-                return (
-                  <tr key={`${p.inst}-${p.ano}-${p.fin}`}>
-                    <td style={{ fontWeight: 700 }}>{idx.instituicoes[p.inst]}</td>
-                    <td>{p.ano}</td>
-                    <td className="hide-m muted">{idx.finalidades[p.fin]}</td>
-                    <td className="hide-m muted">{p.uf >= 0 ? idx.ufs[p.uf] : ''}</td>
-                    <td className="num">{p.ids.length}</td>
-                    <td className="num hide-m">{f ? `${pct(f, p.ids.length)}%` : ''}</td>
-                    <td>
-                      <div className="row" style={{ gap: 6, justifyContent: 'flex-end' }}>
-                        <button className="btn btn-outline btn-sm" onClick={() => navigate(`/questoes/resolver?ids=${p.ids.join(',')}`)}>Resolver</button>
-                        <button className="btn btn-gold-outline btn-sm hide-m" onClick={() => setSim({ ids: p.ids, nome })}>Como simulado</button>
-                      </div>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
       {sim && <CriarDrawer idx={idx} ids={sim.ids} tipoInicial="simulado" nomeInicial={sim.nome} onClose={() => setSim(null)} />}
     </>
   )
