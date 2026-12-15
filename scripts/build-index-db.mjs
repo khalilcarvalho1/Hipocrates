@@ -56,22 +56,61 @@ async function tudo(tabela, select) {
 }
 
 // Nomes de finalidade: o mesmo vocabulário das provas que já estavam no site.
+// Nomes de R+ vêm às vezes cortados na origem ("Cardiologia R", "Atendimento Ao",
+// "Cardiologia Cardio-"): o resto solto sai e, quando há um nome inteiro que começa
+// igual, ele é usado.
+const FIM_SOLTO = /^(e|de|da|do|das|dos|em|ao|com|ou|para|r|\/|-)$/i
+const MINUSCULAS = /^(e|de|da|do|das|dos|em|ao|com|ou|para)$/i
+const CANON = [
+  [/^Clínica( Médica)?$/i, 'Clínica Médica'],
+  [/^Medicina (De|Da) Família( E)?( Comunidade)?$/i, 'Medicina de Família e Comunidade'],
+  [/^Ortopedia( E| \/)?( Traumatologia)?$/i, 'Ortopedia e Traumatologia'],
+  [/^Psiquiatria Da Infância( E Da Adolescência)?$/i, 'Psiquiatria da Infância e da Adolescência'],
+  [/^(Especialidades|Medicina)$/i, 'Várias áreas'],
+]
+function areaCrua(f) {
+  let s = (f || '').trim().replace(/\s+/g, ' ')
+  if (/^R\+ · /.test(s)) s = 'R Mais ' + s.slice(4)
+  if (!/^R Mais /i.test(s)) return null
+  return s.slice(7).replace(/^Em /i, '').trim()
+}
+function tirarFimSolto(area) {
+  const w = area.split(' ').filter(Boolean)
+  let cortada = false
+  while (w.length) {
+    const u = w[w.length - 1]
+    if (u.length > 1 && u.endsWith('/')) { w[w.length - 1] = u.slice(0, -1); cortada = true }
+    else if (FIM_SOLTO.test(u) || u.endsWith('-')) { w.pop(); cortada = true }
+    else break
+  }
+  return { area: w.join(' '), cortada }
+}
+let completar = new Map()
+function prepararAreas(nomes) {
+  const inteiras = new Set()
+  for (const n of nomes) { const a = areaCrua(n); if (a && !tirarFimSolto(a).cortada) inteiras.add(a) }
+  completar = new Map()
+  for (const n of nomes) {
+    const a = areaCrua(n)
+    if (!a || !tirarFimSolto(a).cortada) continue
+    const alvo = [...inteiras].filter((x) => x.toLowerCase().startsWith(a.toLowerCase() + (a.endsWith('-') ? '' : ' ')) || (a.endsWith('-') && x.toLowerCase().startsWith(a.toLowerCase())))
+    if (alvo.length === 1) completar.set(a, alvo[0])
+  }
+}
 function finalidade(f) {
   if (!f) return 'Sem finalidade'
   let s = f.trim().replace(/\s+-$/, '').replace(/\s+/g, ' ')
   if (/^R1 Acesso Direto$/i.test(s) || /^Residência · Acesso direto$/i.test(s)) return 'R1 · Acesso direto'
-  if (/^R\+ · /.test(s)) s = 'R Mais ' + s.slice(4)
-  if (/^R Mais /i.test(s)) {
-    let area = s.slice(7).replace(/^Em /i, '').trim()
-    if (/caderno|constante/i.test(area) || !area) return 'R+ · Área não informada'
-    if (/^Clínica( Médica)?$/i.test(area)) area = 'Clínica Médica'
-    if (/^Medicina De Família E( Comunidade)?$/i.test(area)) area = 'Medicina de Família e Comunidade'
-    if (/^Ortopedia E( Traumatologia)?( R)?$/i.test(area)) area = 'Ortopedia e Traumatologia'
-    area = area.replace(/\s+(E|De|Da|Do|Em)$/i, '')
-    area = area.split(' ').map((w, i) => i && /^(e|de|da|do|das|dos|em)$/i.test(w) ? w.toLowerCase() : w).join(' ')
-    return `R+ · ${area}`
-  }
-  return s
+  let area = areaCrua(s)
+  if (area === null) return s
+  if (/caderno|constante/i.test(area)) return 'R+ · Área não informada'
+  area = completar.get(area) || area
+  if (/(^| )ou( |$)/i.test(area)) return 'R+ · Várias áreas'
+  area = tirarFimSolto(area).area
+  if (!area) return 'R+ · Área não informada'
+  for (const [re, nome] of CANON) if (re.test(area)) { area = nome; break }
+  area = area.split(' ').map((w, i) => (i && MINUSCULAS.test(w) ? w.toLowerCase() : w)).join(' ')
+  return `R+ · ${area}`
 }
 
 const t0 = Date.now()
@@ -132,6 +171,7 @@ function d(kind, v) {
 
 // ── questões dos arquivos: tira as oficiais que agora vêm do banco
 const noBanco = new Set(questoes.map(q => q.id))
+prepararAreas([...provas.map((p) => p.finalidade), ...idx.finalidades])
 const aliases = []
 const linhasArquivo = []
 for (const q of idx.questoes) {
