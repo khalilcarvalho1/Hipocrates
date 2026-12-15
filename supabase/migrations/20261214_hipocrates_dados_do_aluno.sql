@@ -51,7 +51,7 @@ create table if not exists public.hip_simulados_exec (
 create table if not exists public.hip_caderno_erros (
   user_id          uuid not null references auth.users(id) on delete cascade,
   questao_id       text not null,
-  motivo           text check (motivo in ('nao_sabia','confundi','atencao','chute')),
+  motivo           text check (motivo is null or char_length(motivo) <= 60),  -- tipo pronto ou criado pelo aluno
   nota             text,
   nivel            int not null default 0,          -- 0..3 → revisões em 1, 3, 7, 15 dias
   proxima_revisao  date not null,

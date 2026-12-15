@@ -810,3 +810,85 @@ a.card:hover { border-color: rgba(201,162,75,.55); }
 .prova-ano { display: flex; align-items: center; gap: 12px; padding: 12px 14px; flex-wrap: wrap; }
 @media (max-width: 760px) { .grid-pastas { grid-template-columns: 1fr; } }
 .pasta-prova { align-items: center; }
+
+/* ── Teclado aberto no celular ─────────────────────────────────────────────
+   Telas cheias acompanham a parte visível da tela (o teclado encolhe só ela),
+   então a busca e o botão ficam no lugar e a lista não some. */
+.seletor-busca { margin-bottom: 8px; }
+@media (max-width: 760px) {
+  .tela { top: var(--vv-top, 0px); bottom: auto; height: var(--vv-h, 100%); }
+  html.teclado-aberto .tela-foot { padding-bottom: 10px; }
+}
+
+/* ── Modo questão no celular: tudo parado, só o meio rola ──────────────────
+   Some o cabeçalho do app e as abas. Em cima: voltar, número da questão e
+   ferramentas; embaixo: anterior, responder e próxima. */
+@media (max-width: 760px) {
+  body.modo-questao .topbar, body.modo-questao .tabbar { display: none; }
+  body.modo-questao .main { height: 100%; }
+  .page.qfoco { padding-top: 0; padding-bottom: 0; min-height: 100%; display: flex; flex-direction: column; animation: none; }
+  .qfoco-top { position: sticky; top: 0; z-index: 30; margin: 0 -14px; background: var(--bg); border-bottom: 1px solid var(--border-soft); }
+  .qfoco-head { display: flex; align-items: center; gap: 4px; padding: calc(6px + env(safe-area-inset-top)) 6px 0; min-height: 54px; }
+  .qfoco-titulo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 0 4px; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .qfoco-titulo b { font-size: 18px; font-weight: 800; line-height: 1.2; }
+  .qfoco-titulo small { max-width: 100%; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qfoco-tools { display: flex; align-items: center; justify-content: space-around; gap: 2px; padding: 0 6px 6px; }
+  .qfoco-tools:empty { display: none; }
+  .qfoco-tools .icon-btn { width: 44px; height: 44px; }
+  .qfoco .qcard { margin: 0; padding: 14px 2px 18px; border: 0; background: transparent; box-shadow: none; }
+  .qfoco .qnum { display: none; }
+  .qfoco .qnav { margin-top: auto; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .clock-sm { font-size: 17px; padding: 0 6px; }
+}
+
+/* ── Ranking ─────────────────────────────────────────────────────────────── */
+.rk-eu { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; color: inherit; cursor: pointer; }
+.rk-eu small { display: block; color: var(--muted); font-size: 12.5px; }
+.rk-eu b { font-size: 18px; color: var(--gold); }
+.rk-filtros { display: flex; flex-direction: column; gap: 10px; }
+.rk-filtros .seg { align-self: flex-start; }
+.rk-linha { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.rk-area { flex: 1; min-width: 150px; height: 36px; }
+.rk-nota { font-size: 12.5px; }
+.mt-12 { margin-top: 12px; }
+.rk-lista { overflow: hidden; }
+.rk-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--border); }
+.rk-row:first-child { border-top: 0; }
+.rk-pos { font-weight: 800; color: var(--text-2); }
+.rk-row.top .rk-pos { color: var(--gold); }
+.rk-nome { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-nome small { color: var(--gold); font-weight: 700; }
+.rk-val { text-align: right; display: flex; flex-direction: column; }
+.rk-val b { font-size: 15px; }
+.rk-val small { color: var(--muted); font-size: 11.5px; }
+.rk-row.eu { background: var(--primary-soft); }
+.rk-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rk-toggle small { display: block; color: var(--muted); font-size: 12px; }
+
+/* ── Barra de cima compacta no celular e busca que fecha ─────────────────── */
+.search-voltar, .search-limpar, .search-fundo { display: none; }
+@media (max-width: 760px) {
+  :root { --topbar-h: 50px; }
+  .topbar { height: var(--topbar-h); gap: 6px; padding: 0 10px 0 14px; }
+  .topbar-title { font-size: 16px; line-height: 1.15; }
+  .topbar-title small { font-size: 11px; font-weight: 600; }
+  .topbar .icon-btn { width: 34px; height: 34px; border-color: transparent; background: transparent; }
+  .topbar .avatar { width: 32px; height: 32px; font-size: 13px; }
+  .topbar .btn-sm { height: 32px; padding: 0 12px; }
+  .search.aberta {
+    display: flex; align-items: center; gap: 4px; position: fixed; left: 0; right: 0; top: 0;
+    height: var(--topbar-h); padding: 0 10px 0 4px; width: auto; z-index: 95; background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .search.aberta .search-voltar { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
+  .search.aberta .ico { display: none; }
+  .search.aberta input { flex: 1; min-width: 0; height: 38px; padding-left: 12px; padding-right: 34px; font-size: 16px; }
+  .search.aberta input::-webkit-search-cancel-button { display: none; }
+  .search.aberta .search-limpar { display: inline-flex; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--muted); padding: 6px; cursor: pointer; }
+  .search.aberta .search-results { position: fixed; left: 8px; right: 8px; top: calc(var(--topbar-h) + 4px); max-height: calc(var(--vv-h, 100vh) - var(--topbar-h) - 16px); overflow-y: auto; z-index: 96; }
+  .search-fundo { display: block; position: fixed; inset: 0; z-index: 94; background: rgba(0,0,0,.45); }
+}
+@media (max-width: 760px) {
+  .topbar { backdrop-filter: none; background: var(--bg); }
+  .topbar:has(.search.aberta) { z-index: 99; }
+}

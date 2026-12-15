@@ -9,18 +9,7 @@ import { EstadoQ, QuestionCard } from './QuestionCard'
 import { AddListaDrawer } from './modais'
 import { Sheet } from '@/ui/Tela'
 import { statsLista } from './ListasPage'
-
-function useCelular() {
-  const q = '(max-width: 760px)'
-  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(q)
-    const h = () => setM(mq.matches)
-    mq.addEventListener('change', h)
-    return () => mq.removeEventListener('change', h)
-  }, [])
-  return m
-}
+import { BarraQuestao, useCelular, useModoQuestao } from '@/ui/Foco'
 
 type Modo = 'filtro' | 'ids' | 'lista' | 'caderno'
 
@@ -57,6 +46,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
   }, [modo, listaId, sp, idx, prefs.ordem, seed, lista?.questoes.length])
 
   const celular = useCelular()
+  useModoQuestao(celular)
   // no celular é sempre uma questão por tela, com a navegação fixa embaixo
   const per = celular ? 1 : prefs.porPagina
   const umaPorVez = per === 1
@@ -83,7 +73,15 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
   const [mapa, setMapa] = useState(false)
   const topo = useRef<HTMLDivElement>(null)
 
-  const irPara = (p: number) => { setPag(Math.max(0, Math.min(paginas - 1, p))); setFoco(0); topo.current?.scrollIntoView({ behavior: 'smooth' }) }
+  const irPara = (p: number) => {
+    setPag(Math.max(0, Math.min(paginas - 1, p))); setFoco(0)
+    // no celular a troca é seca, sem animar a rolagem, para a tela não "andar"
+    if (celular) document.querySelector('.main')?.scrollTo(0, 0)
+    else topo.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+  const voltar = () => navigate(modo === 'lista' ? '/listas' : modo === 'caderno' ? '/caderno-de-erros' : '/questoes')
+  const fonteMenos = () => setPrefs({ fonte: Math.max(0.85, +(prefs.fonte - 0.1).toFixed(2)) })
+  const fonteMais = () => setPrefs({ fonte: Math.min(1.5, +(prefs.fonte + 0.1).toFixed(2)) })
   const origem: Origem = modo === 'lista' ? 'lista' : modo === 'caderno' ? 'caderno' : 'banco'
 
   // atalhos de teclado
@@ -128,9 +126,15 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
   }
 
   return (
-    <div className="page" ref={topo}>
+    <div className={`page${celular ? ' qfoco' : ''}`} ref={topo}>
+      {celular ? (
+        <BarraQuestao titulo={`Questão ${fmt(pag + 1)}`} sub={`de ${fmt(ids.length)}${lista ? ` · ${lista.nome}` : ''}`} onVoltar={voltar} onMapa={() => setMapa(true)}>
+          <button className="icon-btn" aria-label="Diminuir letra" onClick={fonteMenos}><span style={{ fontWeight: 800, fontSize: 13 }}>A−</span></button>
+          <button className="icon-btn" aria-label="Aumentar letra" onClick={fonteMais}><span style={{ fontWeight: 800, fontSize: 15 }}>A+</span></button>
+        </BarraQuestao>
+      ) : (<>
       <div className="row between wrap">
-        <button className="link row" style={{ gap: 6 }} onClick={() => navigate(modo === 'lista' ? '/listas' : modo === 'caderno' ? '/caderno-de-erros' : '/questoes')}>
+        <button className="link row" style={{ gap: 6 }} onClick={voltar}>
           <Icon name="chevronL" size={16} />{modo === 'lista' ? 'Minhas listas' : modo === 'caderno' ? 'Caderno de erros' : 'Voltar ao filtro'}
         </button>
         <div className="row wrap small" style={{ gap: 8 }}>
@@ -163,12 +167,13 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
           </label>
         )}
         <span className="sep hide-m" />
-        <button className="icon-btn" title="Diminuir letra" onClick={() => setPrefs({ fonte: Math.max(0.85, +(prefs.fonte - 0.1).toFixed(2)) })}><span style={{ fontWeight: 800, fontSize: 13 }}>A−</span></button>
-        <button className="icon-btn" title="Aumentar letra" onClick={() => setPrefs({ fonte: Math.min(1.5, +(prefs.fonte + 0.1).toFixed(2)) })}><span style={{ fontWeight: 800, fontSize: 15 }}>A+</span></button>
+        <button className="icon-btn" title="Diminuir letra" onClick={fonteMenos}><span style={{ fontWeight: 800, fontSize: 13 }}>A−</span></button>
+        <button className="icon-btn" title="Aumentar letra" onClick={fonteMais}><span style={{ fontWeight: 800, fontSize: 15 }}>A+</span></button>
         <button className="icon-btn hide-m" title="Atalhos de teclado" onClick={() => setAtalhos(true)}><Icon name="keyboard" size={18} /></button>
         <div style={{ flex: 1 }} />
         <button className="btn btn-ghost btn-sm" onClick={() => setAddTodas(true)}><Icon name="plus" size={15} />Página na lista</button>
       </div>
+      </>)}
 
       {falha && <div className="alert alert-err mb-16">Não consegui carregar estas questões: {falha}</div>}
       {!qs && !falha && <Loading text="Carregando questões…" />}
@@ -180,7 +185,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
             key={qid} idx={idx} q={q} num={pag * per + i + 1} origem={origem} refId={lista?.id}
             estado={estados[qid] || {}} setEstado={e => setEstados(s => ({ ...s, [qid]: e }))}
             focus={per > 1 && foco === i} onFocus={() => setFoco(i)}
-            respostaNoRodape={umaPorVez}
+            respostaNoRodape={umaPorVez} ferramentasNaBarra={celular}
           />
         )
       })}
@@ -210,6 +215,17 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
         const ult = lista ? statsLista(data, lista).ult : null
         return (
           <Sheet title={`${fmt(ids.length)} questões`} onClose={() => setMapa(false)}>
+            {celular && modo === 'filtro' && (
+              <label className="row small mb-16" style={{ gap: 8, padding: '0 10px' }}>
+                Ordem
+                <select className="select" style={{ flex: 1, height: 38 }} value={prefs.ordem} onChange={e => { setPrefs({ ordem: e.target.value as any }); setPag(0); setMapa(false) }}>
+                  <option value="padrao">Por assunto</option>
+                  <option value="recentes">Mais recentes</option>
+                  <option value="antigas">Mais antigas</option>
+                  <option value="aleatoria">Aleatória</option>
+                </select>
+              </label>
+            )}
             <div className="qmapa-leg small muted"><span className="qm ok" /> certa <span className="qm err" /> errada <span className="qm" /> sem resposta</div>
             <div className="qmapa">
               {ids.map((qid, i) => {

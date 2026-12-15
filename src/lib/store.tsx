@@ -82,6 +82,8 @@ export interface UserData {
   motivosProprios: MotivoProprio[]
   prefs: Prefs
   filtro: Filtro
+  /** horário da última resposta já enviada ao Supabase (ranking) */
+  enviadoAte?: string
   /** versão da árvore de assuntos em que o filtro foi salvo (os assuntos são guardados por posição) */
   arvoreFiltro?: string
 }
@@ -147,6 +149,7 @@ interface Ctx {
   excluirFlashcard: (id: string) => void
   avaliarFlashcard: (id: string, q: SRSQuality) => void
   apagarHistorico: () => void
+  marcarEnviado: (ate: string) => void
 }
 
 const StoreCtx = createContext<Ctx | null>(null)
@@ -280,6 +283,7 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
       return { ...d, srs: { ...d.srs, [id]: calculateSM2(atual, q) }, revisoesFc: [...d.revisoesFc, new Date().toISOString()] }
     }),
     apagarHistorico: () => up(d => ({ ...d, tentativas: [], caderno: {}, simulados: {}, riscadas: {} })),
+    marcarEnviado: ate => up(d => (d.enviadoAte && d.enviadoAte >= ate ? d : { ...d, enviadoAte: ate })),
   }
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>

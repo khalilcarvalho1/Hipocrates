@@ -5,16 +5,19 @@ import { Origem, useStore } from '@/lib/store'
 import { QIndex, Question, rotuloProva } from '@/lib/qindex'
 import { AddListaDrawer, FlashcardDrawer, HistoricoModal } from './modais'
 import { PainelCaderno } from './TiposErro'
+import { NaBarraDeFerramentas } from '@/ui/Foco'
 
 export interface EstadoQ { sel?: string; resp?: string; sol?: boolean }
 
-export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, focus, onFocus, modoProva, respostaNoRodape }: {
+export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, focus, onFocus, modoProva, respostaNoRodape, ferramentasNaBarra }: {
   idx: QIndex; q: Question; num: number; origem: Origem; refId?: string
   estado: EstadoQ; setEstado: (e: EstadoQ) => void; focus?: boolean; onFocus?: () => void
   /** no simulado: só marca, sem corrigir */
   modoProva?: boolean
   /** uma questão por vez: o botão Responder fica na barra fixa de baixo */
   respostaNoRodape?: boolean
+  /** celular: os botões da questão vão para a barra fixa de cima */
+  ferramentasNaBarra?: boolean
 }) {
   const { data, riscar, responder, ultima } = useStore()
   const toast = useToast()
@@ -52,9 +55,14 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
         </div>
         <div className="row" style={{ gap: 4 }}>
           <button className="qid" onClick={() => { navigator.clipboard?.writeText(q.id); toast('ID copiado') }} title="Copiar ID">ID {q.id}</button>
-          {!modoProva && <button className="icon-btn" title="Adicionar à lista" onClick={() => setModal('lista')}><Icon name="plus" size={18} /></button>}
-          <button className={`icon-btn${topicos ? ' on' : ''}`} title="Exibir assunto" onClick={() => setTopicos(t => !t)}><Icon name="tag" size={17} /></button>
-          {!modoProva && <button className="icon-btn" title="Histórico" onClick={() => setModal('hist')}><Icon name="history" size={17} /></button>}
+          <NaBarraDeFerramentas ativo={ferramentasNaBarra}>
+            {!modoProva && <button className="icon-btn" title="Adicionar à lista" aria-label="Adicionar à lista" onClick={() => setModal('lista')}><Icon name="plus" size={18} /></button>}
+            <button className={`icon-btn${topicos ? ' on' : ''}`} title="Exibir assunto" aria-label="Exibir assunto" onClick={() => setTopicos(t => !t)}><Icon name="tag" size={17} /></button>
+            {!modoProva && <button className="icon-btn" title="Histórico" aria-label="Histórico" onClick={() => setModal('hist')}><Icon name="history" size={17} /></button>}
+            {respondida && q.explanation && ferramentasNaBarra && (
+              <button className={`icon-btn${estado.sol ? ' on' : ''}`} title="Comentário" aria-label={estado.sol ? 'Ocultar comentário' : 'Ver comentário'} onClick={() => setEstado({ ...estado, sol: !estado.sol })}><Icon name="text" size={17} /></button>
+            )}
+          </NaBarraDeFerramentas>
         </div>
       </div>
 

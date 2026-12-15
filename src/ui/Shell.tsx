@@ -7,6 +7,8 @@ import { useAuthContext } from '@/contexts/AuthContext'
 import { errosParaRevisar, hoje, useStore } from '@/lib/store'
 import { FILTRO_VAZIO } from '@/lib/qindex'
 import { useBaseFlashcards } from '@/lib/flashcards'
+import { useViewportVisivel } from './Foco'
+import { useEnviarRespostas } from '@/lib/ranking'
 
 // ── Título da página na barra superior ──────────────────────────────────────
 type T = { title: string; sub?: string }
@@ -32,11 +34,14 @@ const NAV = [
   { to: '/caderno-de-erros', icon: 'caderno', label: 'Caderno de erros', badge: 'erros' },
   { to: '/flashcards', icon: 'flashcards', label: 'Flashcards', badge: 'fc' },
   { to: '/desempenho', icon: 'desempenho', label: 'Meu desempenho' },
+  { to: '/ranking', icon: 'star', label: 'Ranking' },
 ] as const
 
 export function Shell() {
   const [t, setT] = useState<T>({ title: 'Início' })
   const { tema, alternar } = useTema()
+  useViewportVisivel()
+  useEnviarRespostas()
   const { user, profile, signOut } = useAuthContext()
   const { data } = useStore()
   const base = useBaseFlashcards()
@@ -118,7 +123,7 @@ function TabBar({ badges, tema, alternarTema, nome, logado, sair }: {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const ir = (to: string) => { setMais(false); navigate(to) }
-  const maisAtivo = ['/caderno-de-erros', '/flashcards'].some(p => pathname.startsWith(p))
+  const maisAtivo = ['/caderno-de-erros', '/flashcards', '/ranking'].some(p => pathname.startsWith(p))
   const pendentes = badges.erros + badges.fc
   return (
     <>
@@ -138,6 +143,7 @@ function TabBar({ badges, tema, alternarTema, nome, logado, sair }: {
           <div className="navlist">
             <LinhaNav icon="caderno" title="Caderno de erros" sub={badges.erros ? `${badges.erros} para revisar hoje` : 'Questões que você errou, com revisão espaçada'} onClick={() => ir('/caderno-de-erros')} />
             <LinhaNav icon="flashcards" title="Flashcards" sub={badges.fc ? `${badges.fc} cartões para hoje` : 'Cartões com repetição espaçada'} onClick={() => ir('/flashcards')} />
+            <LinhaNav icon="star" title="Ranking" sub="Semana, mês, ano e sempre" onClick={() => ir('/ranking')} />
             <LinhaNav icon={tema === 'escuro' ? 'sun' : 'moon'} title={tema === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro'} onClick={() => { alternarTema(); setMais(false) }} />
             {logado
               ? <LinhaNav icon="logout" title="Sair" sub={nome} onClick={() => { setMais(false); sair() }} />
@@ -168,18 +174,38 @@ function BuscaGlobal() {
   }, [q, idx, data.listas])
 
   const [aberta, setAberta] = useState(false)
-  const ir = (fn: () => void) => { fn(); setQ(''); setOpen(false); setAberta(false) }
+  const fechar = () => { setQ(''); setOpen(false); setAberta(false) }
+  const ir = (fn: () => void) => { fn(); fechar() }
+
+  // no celular a busca cobre a barra: o botão de voltar do aparelho e o Esc também fecham
+  useEffect(() => {
+    if (!aberta) return
+    history.pushState({ buscaAberta: true }, '')
+    const onPop = () => { setAberta(false); setQ(''); setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') fechar() }
+    window.addEventListener('popstate', onPop)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener('keydown', onKey)
+      if (history.state?.buscaAberta) history.back()
+    }
+  }, [aberta])
 
   return (<>
-    <button className="icon-btn search-toggle" onClick={() => setAberta(a => !a)} aria-label="Buscar"><Icon name={aberta ? 'x' : 'search'} size={18} /></button>
+    <button className="icon-btn search-toggle" onClick={() => setAberta(true)} aria-label="Buscar"><Icon name="search" size={18} /></button>
+    {aberta && <div className="search-fundo" onClick={fechar} />}
     <div className={`search${aberta ? ' aberta' : ''}`}>
+      <button type="button" className="search-voltar" onClick={fechar} aria-label="Fechar busca"><Icon name="chevronL" size={20} /></button>
       <span className="ico"><Icon name="search" size={17} /></span>
       <input
+        type="search" enterKeyHint="search"
         value={q} placeholder="Buscar assunto, lista ou ID da questão"
         onChange={e => { setQ(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         autoFocus={aberta}
       />
+      {aberta && q && <button type="button" className="search-limpar" onMouseDown={e => { e.preventDefault(); setQ('') }} aria-label="Limpar"><Icon name="x" size={16} /></button>}
       {open && res && (
         <div className="search-results">
           {res.questao && (<>
