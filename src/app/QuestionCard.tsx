@@ -100,20 +100,19 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
               <Icon name={certa ? 'check' : 'x'} size={15} stroke={3} />{certa ? 'Resposta certa' : `Resposta errada · gabarito ${q.correct_key.toUpperCase()}`}
             </span>
           )}
-          {(respondida || estado.sol) && q.explanation && (
+          {respondida && q.explanation && (
             <button className="btn btn-outline btn-sm" onClick={() => setEstado({ ...estado, sol: !estado.sol })}>
               <Icon name="eye" size={15} />{estado.sol ? 'Ocultar comentário' : 'Ver comentário'}
             </button>
           )}
           {respondida && <button className="btn btn-ghost btn-sm" onClick={() => setModal('fc')}><Icon name="flashcards" size={15} />Virar flashcard</button>}
           <div style={{ flex: 1 }} />
-          {!respondida && q.explanation && <button className="link small" onClick={() => setEstado({ ...estado, sol: !estado.sol })}>{estado.sol ? 'Ocultar' : 'Ver'} comentário sem responder</button>}
         </div>
       )}
 
       {respondida && !certa && item && !item.dominadaEm && <Motivos q={q.id} motivo={item.motivo} nota={item.nota} marcar={marcarMotivo} />}
 
-      {estado.sol && q.explanation && !modoProva && (
+      {respondida && estado.sol && q.explanation && !modoProva && (
         <div className="solution">
           <h5>Comentário · gabarito {q.correct_key.toUpperCase()}</h5>
           {q.explanation}
