@@ -892,3 +892,9 @@ a.card:hover { border-color: rgba(201,162,75,.55); }
   .topbar { backdrop-filter: none; background: var(--bg); }
   .topbar:has(.search.aberta) { z-index: 99; }
 }
+/* no celular, sem barra de rolagem cinza na lateral (a rolagem continua) */
+@media (max-width: 760px) {
+  * { scrollbar-width: none; }
+  *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+}
+.seletor-busca input::-webkit-search-cancel-button { display: none; }
