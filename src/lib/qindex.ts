@@ -1,0 +1,217 @@
+// Índice compacto de todas as questões (public/data/index.json, gerado por
+// scripts/build-index.mjs). Permite filtrar e contar ao vivo no navegador sem
+// baixar os enunciados; o texto completo é buscado por arquivo só na hora de
+// resolver.
+
+export interface QRow {
+  id: string
+  file: number
+  subj: number
+  inst: number
+  ano: number
+  fin: number
+  uf: number
+  banca: number
+  dif: number // 0 sem, 1 fácil, 2 média, 3 difícil
+  img: boolean
+  anulada: boolean
+}
+
+export interface Subject {
+  i: number
+  label: string
+  parent: number
+  depth: number
+  children: number[]
+  ancestors: number[] // do mais alto ao pai
+  path: string[] // rótulos da raiz até ele
+}
+
+export interface QIndex {
+  rows: QRow[]
+  byId: Map<string, QRow>
+  subjects: Subject[]
+  roots: number[]
+  instituicoes: string[]
+  finalidades: string[]
+  ufs: string[]
+  bancas: string[]
+  arquivos: string[]
+  flashcardFiles: { f: string; n: number; esp: string }[]
+  /** rótulo das grandes áreas e especialidades de uma questão */
+  areaOf: (r: QRow) => { ga: string; esp: string; gaI: number; espI: number }
+}
+
+let indexPromise: Promise<QIndex> | null = null
+
+export function loadIndex(): Promise<QIndex> {
+  if (!indexPromise) {
+    indexPromise = fetch('/data/index.json')
+      .then(r => {
+        if (!r.ok) throw new Error(`Não foi possível carregar o índice de questões (HTTP ${r.status}).`)
+        return r.json()
+      })
+      .then(build)
+      .catch(e => { indexPromise = null; throw e })
+  }
+  return indexPromise
+}
+
+function build(raw: any): QIndex {
+  const subjects: Subject[] = raw.assuntos.map((s: any, i: number) => ({
+    i, label: s.l, parent: s.p, depth: 0, children: [], ancestors: [], path: [],
+  }))
+  for (const s of subjects) if (s.parent >= 0) subjects[s.parent].children.push(s.i)
+  for (const s of subjects) {
+    const anc: number[] = []
+    let p = s.parent
+    while (p >= 0) { anc.unshift(p); p = subjects[p].parent }
+    s.ancestors = anc
+    s.depth = anc.length
+    s.path = [...anc.map(a => subjects[a].label), s.label]
+  }
+  const rows: QRow[] = raw.questoes.map((q: any[]) => ({
+    id: q[0], file: q[1], subj: q[2], inst: q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10],
+  }))
+  const byId = new Map(rows.map(r => [r.id, r]))
+  const roots = subjects.filter(s => s.parent < 0).map(s => s.i)
+  const areaOf = (r: QRow) => {
+    const s = subjects[r.subj]
+    const chain = [...s.ancestors, s.i]
+    const gaI = chain[0]
+    const espI = chain[1] ?? chain[0]
+    return { ga: subjects[gaI].label, esp: subjects[espI].label, gaI, espI }
+  }
+  return {
+    rows, byId, subjects, roots,
+    instituicoes: raw.instituicoes, finalidades: raw.finalidades, ufs: raw.ufs, bancas: raw.bancas,
+    arquivos: raw.arquivos, flashcardFiles: raw.flashcards || [], areaOf,
+  }
+}
+
+// ── Questão completa ────────────────────────────────────────────────────────
+export interface Alternative { key: string; text: string }
+export interface Question {
+  id: string
+  statement: string
+  alternatives: Alternative[]
+  correct_key: string
+  explanation?: string
+  theme?: string
+  difficulty?: string
+  source?: string
+  image_url?: string
+}
+
+const fileCache = new Map<string, Promise<Map<string, Question>>>()
+function loadFile(path: string) {
+  let p = fileCache.get(path)
+  if (!p) {
+    p = fetch(`/data/questions/${path}.json`)
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
+      .then(j => new Map<string, Question>((j.questions || []).map((q: Question) => [q.id, q])))
+      .catch(e => { fileCache.delete(path); throw e })
+    fileCache.set(path, p)
+  }
+  return p
+}
+
+export async function getQuestions(idx: QIndex, ids: string[]): Promise<Map<string, Question>> {
+  const files = new Set<string>()
+  for (const id of ids) { const r = idx.byId.get(id); if (r) files.add(idx.arquivos[r.file]) }
+  const maps = await Promise.all([...files].map(loadFile))
+  const out = new Map<string, Question>()
+  for (const m of maps) for (const id of ids) { const q = m.get(id); if (q) out.set(id, q) }
+  return out
+}
+
+// ── Filtro ──────────────────────────────────────────────────────────────────
+export type Situacao = 'nao_resolvi' | 'acertei' | 'errei'
+
+export interface Filtro {
+  assuntos: number[]
+  instituicoes: number[]
+  anos: number[]
+  ufs: number[]
+  finalidades: number[]
+  bancas: number[]
+  dificuldades: number[]
+  situacao: Situacao[]
+  somenteComImagem: boolean
+  incluirAnuladas: boolean
+}
+
+export const FILTRO_VAZIO: Filtro = {
+  assuntos: [], instituicoes: [], anos: [], ufs: [], finalidades: [], bancas: [], dificuldades: [],
+  situacao: ['nao_resolvi', 'acertei', 'errei'], somenteComImagem: false, incluirAnuladas: false,
+}
+
+export type Dim = 'assuntos' | 'instituicoes' | 'anos' | 'ufs' | 'finalidades' | 'bancas' | 'dificuldades' | 'avancados'
+
+export type StatusFn = (id: string) => Situacao
+
+function matches(idx: QIndex, r: QRow, f: Filtro, status: StatusFn, skip: Dim | null, assuntoSet: Set<number> | null) {
+  if (skip !== 'assuntos' && assuntoSet && assuntoSet.size) {
+    const s = idx.subjects[r.subj]
+    if (!assuntoSet.has(s.i) && !s.ancestors.some(a => assuntoSet.has(a))) return false
+  }
+  if (skip !== 'instituicoes' && f.instituicoes.length && !f.instituicoes.includes(r.inst)) return false
+  if (skip !== 'anos' && f.anos.length && !f.anos.includes(r.ano)) return false
+  if (skip !== 'ufs' && f.ufs.length && !f.ufs.includes(r.uf)) return false
+  if (skip !== 'finalidades' && f.finalidades.length && !f.finalidades.includes(r.fin)) return false
+  if (skip !== 'bancas' && f.bancas.length && !f.bancas.includes(r.banca)) return false
+  if (skip !== 'dificuldades' && f.dificuldades.length && !f.dificuldades.includes(r.dif)) return false
+  if (skip !== 'avancados') {
+    if (f.somenteComImagem && !r.img) return false
+    if (!f.incluirAnuladas && r.anulada) return false
+    if (f.situacao.length < 3 && !f.situacao.includes(status(r.id))) return false
+  }
+  return true
+}
+
+export function aplicarFiltro(idx: QIndex, f: Filtro, status: StatusFn, skip: Dim | null = null): QRow[] {
+  const set = f.assuntos.length ? new Set(f.assuntos) : null
+  return idx.rows.filter(r => matches(idx, r, f, status, skip, set))
+}
+
+/** Contagens de cada opção de uma aba, aplicando todas as outras abas. */
+export function contarAba(idx: QIndex, f: Filtro, status: StatusFn, dim: Exclude<Dim, 'avancados'>): Map<number, number> {
+  const rows = aplicarFiltro(idx, f, status, dim)
+  const m = new Map<number, number>()
+  const add = (k: number) => m.set(k, (m.get(k) || 0) + 1)
+  for (const r of rows) {
+    if (dim === 'assuntos') {
+      const s = idx.subjects[r.subj]
+      add(s.i)
+      for (const a of s.ancestors) add(a)
+    } else if (dim === 'instituicoes') add(r.inst)
+    else if (dim === 'anos') add(r.ano)
+    else if (dim === 'ufs') add(r.uf)
+    else if (dim === 'finalidades') add(r.fin)
+    else if (dim === 'bancas') add(r.banca)
+    else if (dim === 'dificuldades') add(r.dif)
+  }
+  return m
+}
+
+export const DIFICULDADES: Record<number, string> = { 0: 'Sem classificação', 1: 'Fácil', 2: 'Média', 3: 'Difícil' }
+
+export function filtroVazio(f: Filtro) {
+  return !f.assuntos.length && !f.instituicoes.length && !f.anos.length && !f.ufs.length && !f.finalidades.length &&
+    !f.bancas.length && !f.dificuldades.length && f.situacao.length === 3 && !f.somenteComImagem && !f.incluirAnuladas
+}
+
+/** Embaralha de forma determinística quando há semente (para listas reprodutíveis). */
+export function embaralhar<T>(arr: T[], seed = Math.random() * 1e9): T[] {
+  const a = arr.slice()
+  let s = Math.floor(seed) || 1
+  const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646 }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
+  return a
+}
+
+export function rotuloProva(idx: QIndex, r: QRow) {
+  const inst = idx.instituicoes[r.inst]
+  const fin = idx.finalidades[r.fin]
+  return { inst: inst === 'Sem instituição' ? null : inst, ano: r.ano || null, fin: fin === 'Sem finalidade' ? null : fin }
+}

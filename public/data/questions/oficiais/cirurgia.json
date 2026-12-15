@@ -1,0 +1,1556 @@
+{
+ "questions": [
+  {
+   "id": "of-25-hospital-oftalmologico-de-sorocaba-hos-bos-r1-acesso-direto-2019-q019",
+   "statement": "Mulher, 50 anos de idade, que apresentava litíase biliar sintomática, foi submetida à colecistectomia videolaparoscópica eletiva, que transcorreu sem problemas, e recebeu alta no 2º dia de pós-operatório. Uma semana depois, o cirurgião chamou a paciente para avisá-la de que, ao exame, a peça cirúrgica revelou a presença de adenocarcinoma de parede da vesícula biliar. O câncer é limitado à camada muscular da vesícula biliar, e, no ducto cístico, a margem cirurgica é negativa.Na conversa subsequente com a paciente, devese recomendar como plano de tratamento:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "ressecção da fossa hepática da vesícula biliar e linfadenectomia portal."
+    },
+    {
+     "key": "b",
+     "text": "ressecção dos portais dos trocartes da laparoscopia e quimioterapia com 5-fluoracil."
+    },
+    {
+     "key": "c",
+     "text": "radioterapia e quimioterapia com 5-fluoracil."
+    },
+    {
+     "key": "d",
+     "text": "hepatectomia dos segmentos IVa e V, linfadenectomia portal e ressecção com reconstrução da via biliar extra-hepática."
+    },
+    {
+     "key": "e",
+     "text": "realização de exame de tomografia computadorizada em 6 meses."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Hospital Oftalmológico de Sorocaba (HOS BOS) R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Cirurgia do Aparelho Digestivo",
+    "tema": "Vesícula e vias biliares"
+   },
+   "prova": {
+    "instituicao": "Hospital Oftalmológico de Sorocaba (HOS BOS)",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-47-sms-rj-r-cirurgia-2023-1784030536234-q032",
+   "statement": "Em relação à inervação dos músculos intrínsecos da mão, aquele que tem a função relacionada ao nervo mediano é o:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Adutor do polegar."
+    },
+    {
+     "key": "b",
+     "text": "Flexor do dedo mínimo."
+    },
+    {
+     "key": "c",
+     "text": "Abdutor do dedo mínimo."
+    },
+    {
+     "key": "d",
+     "text": "Flexor curto do polegar."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "SMS-RJ R Mais Cirurgia 2023",
+   "taxonomia": {
+    "especialidade": "Cirurgia Plástica",
+    "tema": "Lesões da mão"
+   },
+   "prova": {
+    "instituicao": "SMS-RJ",
+    "ano": 2023,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "RJ",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-112-usp-sp-r-cirurgia-2021-1727903657488-q014",
+   "statement": "Criança de 7 meses, portadora de atresia de vias biliares com Kasai prévio sem sucesso, foi submetida a transplante Inter vivos. Apresenta, a partir do terceiro dia de pós-operatório, episódios de vômitos em grande quantidade, além de distensão abdominal e dor importante à palpação difusa. Nota-se hiperemia em região periumbilical. Qual a conduta mais adequada?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Reexploração cirúrgica."
+    },
+    {
+     "key": "b",
+     "text": "Tomografia de abdome."
+    },
+    {
+     "key": "c",
+     "text": "Punção abdominal."
+    },
+    {
+     "key": "d",
+     "text": "Ampliação da antibioticoterapia e observação em unidade de terapia intensiva."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "USP-SP R Mais Cirurgia 2021",
+   "taxonomia": {
+    "especialidade": "Cirurgia Pediátrica",
+    "tema": "Atresia de vias biliares"
+   },
+   "prova": {
+    "instituicao": "USP-SP",
+    "ano": 2021,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-29-iamspe-r-cirurgia-2024-q057",
+   "statement": "Considerando a sobrevida em pacientes com carcinoma epidermoide de cavidade oral, assinale a opção que retrata a situação.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Consumo de álcool."
+    },
+    {
+     "key": "b",
+     "text": "O estadiamento do tumor primário."
+    },
+    {
+     "key": "c",
+     "text": "Consumo atual de tabaco."
+    },
+    {
+     "key": "d",
+     "text": "Presença de metástase linfática cervical."
+    },
+    {
+     "key": "e",
+     "text": "Doença cardiopulmonar agressiva."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "IAMSPE R Mais Cirurgia 2024",
+   "taxonomia": {
+    "especialidade": "Cirurgia de Cabeça e Pescoço",
+    "tema": "Câncer de boca"
+   },
+   "prova": {
+    "instituicao": "IAMSPE",
+    "ano": 2024,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-17-fubog-r1-acesso-direto-2020-q037",
+   "statement": "Assinale a alternativa CORRETA em relação ao Trauma Raquimedular (TRM) na infância:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Se a tomografia estiver normal, mas o paciente continuar sintomático, deve-se solicitar uma nova tomografia."
+    },
+    {
+     "key": "b",
+     "text": "A tomografia tornou-se o principal exame para a avaliação diagnóstica de pacientes com suspeita de lesão medular."
+    },
+    {
+     "key": "c",
+     "text": "Pacientes obnubilados deverão realizar tomografia de todo o eixo axial."
+    },
+    {
+     "key": "d",
+     "text": "Casos de síndrome de lesão medular sem alterações radiológicas são confirmados somente pela tomografia."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "FUBOG R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Cirurgia Geral e Trauma",
+    "tema": "Trauma cranioencefálico e raquimedular"
+   },
+   "prova": {
+    "instituicao": "FUBOG",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-4-unifesp-r-cirurgia-2016-q024",
+   "statement": "Quanto à estratégia terapêutica na estenose traqueal, assinale a alternativa INCORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O uso de corticoides em altas doses diminuiu o processo inflamatório nas estenoses cicatriciais e melhora o resultado cirúrgico."
+    },
+    {
+     "key": "b",
+     "text": "A maioria dos pacientes com estenose traqueal têm infecção brônquica associada."
+    },
+    {
+     "key": "c",
+     "text": "As estenoses cervico-mediastinais são aquelas de correção cirúrgica mais simples."
+    },
+    {
+     "key": "d",
+     "text": "Quanto mais precoce a indicação cirúrgica, menor será a extensão da ressecção."
+    },
+    {
+     "key": "e",
+     "text": "A maioria das estenoses pós-intubação é dilatável."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UNIFESP R Mais Cirurgia 2016",
+   "taxonomia": {
+    "especialidade": "Cirurgia Torácica",
+    "tema": "Doenças da traqueia"
+   },
+   "prova": {
+    "instituicao": "UNIFESP",
+    "ano": 2016,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-112-ufpb-r1-acesso-direto-2023-q046",
+   "statement": "O abdome agudo é quando há uma afecção intra-abdominal aguda que demanda intervenção médica imediata. Sobre o tema, marque a alternativa ERRADA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Cerca de 25% dos casos de dor abdominal aguda apresentam-se com queixas atípicas e inespecíficas."
+    },
+    {
+     "key": "b",
+     "text": "A dor inicialmente é visceral provocada por distensão ou contração de vísceras ocas."
+    },
+    {
+     "key": "c",
+     "text": "A dor parietal é transmitida por fibras nervosas no peritônio parietal e conduzidas ao sistema nervosa central, assim o paciente consegue localizar a dor precisamente."
+    },
+    {
+     "key": "d",
+     "text": "Uma dor abdominal em mesogástrio associada com diarreia, sem peritonismo ou defesa, pode se tratar de uma gastroenterite."
+    },
+    {
+     "key": "e",
+     "text": "Pacientes com abdome agudo perfurativo com menos de 12 horas de início dos sintomas, habitualmente apresentam-se com insuficiência renal devida a combinação de sepse e pelo prejuízo das comorbidades presentes."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "UFPB R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Abdome Agudo",
+    "tema": "Abdome agudo inflamatório"
+   },
+   "prova": {
+    "instituicao": "UFPB",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-38-hospital-municipal-dr-mario-gatti-r1-acesso-direto-2023-q096",
+   "statement": "Os pais de uma criança de 10 meses de idade levam-na ao pediatra por preocupação, já que referem ter percebido lacrimejamento nos olhos do filho, sendo que algumas vezes parece também ter uma secreção, além de ele estar com um olho vermelho. Sobre a oftalmologia infantil, assinalar a alternativa CORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O lacrimejamento, presente no paciente, é uma das primeiras queixas oftalmológicas no primeiro ano de vida, pois, entre 6-12% dos lactentes, o sistema de drenagem da lágrima para o nariz ainda não está totalmente pérvio, provocando lacrimejamento e secreção ocular."
+    },
+    {
+     "key": "b",
+     "text": "O diagnóstico diferencial do olho vermelho, nessa faixa etária, é principalmente a conjuntivite, que é infecciosa (bacteriana ou viral), sendo a conjuntivite bacteriana geralmente unilateral, assimétrica e sem secreção, enquanto a viral, muitas vezes, está associada com infecções de vias aéreas inferiores."
+    },
+    {
+     "key": "c",
+     "text": "É comum que o lacrimejamento possa ser confundido com conjuntivite, mas uma diferença entre a obstrução do canal lacrimal e a conjuntivite é que, no caso da obstrução, a maior parte das vezes é bilateral ou com constante alternância entre os olhos."
+    },
+    {
+     "key": "d",
+     "text": "Um diagnóstico diferencial de olho vermelho e lacrimejamento é o glaucoma, que sempre é adquirido, e, nesses casos, a córnea apresenta geralmente o diâmetro diminuído, com aumento da transparência, resultando em um aspecto de buftalmo."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Hospital Municipal Dr Mário Gatti R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Oftalmologia",
+    "tema": "Olho vermelho"
+   },
+   "prova": {
+    "instituicao": "Hospital Municipal Dr Mário Gatti",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-14-hospital-oftalmologico-de-sorocaba-hos-bos-r1-acesso-direto-2018-q010",
+   "statement": "O risco do aparecimento da trombose venosa profunda (TVP) em pacientes cirúrgicos é classificado em baixo, moderado e alto. Assinale a alternativa que contém situações de alto risco.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Tabagismo, síndrome nefrótica e leucemia."
+    },
+    {
+     "key": "b",
+     "text": "Trombofilia, diabetes e cirurgia abdominal de grande porte."
+    },
+    {
+     "key": "c",
+     "text": "Varizes de membros inferiores, gota e policitemia."
+    },
+    {
+     "key": "d",
+     "text": "Cirurgia de colocação de prótese de quadril, queimaduras extensas e hepatite."
+    },
+    {
+     "key": "e",
+     "text": "Infarto agudo do miocárdio não complicado, obesidade e antecedente de TVP."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Hospital Oftalmológico de Sorocaba (HOS BOS) R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Cirurgia Vascular",
+    "tema": "Doença venosa e trombose venosa profunda"
+   },
+   "prova": {
+    "instituicao": "Hospital Oftalmológico de Sorocaba (HOS BOS)",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-9-einstein-r-clinica-2021-parte-1-q048",
+   "statement": "Mulher 73 anos, 62 kg, IMC 23 kg/m², coronariopata com adequado controle clínico, tabagista 20 anos-maço, será submetida a colecistectomia por colecistopatia calculosa crônica. Durante a avaliação pré-anestésica, nota-se extrema ansiedade. Durante cirurgia, administrou-se rocurônio e o bloqueio neuromuscular foi monitorizado pela sequência de quatro estímulos ou TOF (train of four) no músculo adutor do polegar. Nesse caso,",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A variabilidade interindividual do efeito dos bloqueadores neuromusculares é baixa, se comparada à dos opioides."
+    },
+    {
+     "key": "b",
+     "text": "Ao término da cirurgia, a reversão do bloqueio neuromuscular é feita com neostigmina 0,5 mg/kg se a contagem pós-tetânica for superior a 10."
+    },
+    {
+     "key": "c",
+     "text": "Sugamadex é um esteroide reversor de bloqueadores neuromusculares despolarizantes."
+    },
+    {
+     "key": "d",
+     "text": "A instabilidade cardiovascular observada após administração de rocurônio ocorre pela liberação de histamina."
+    },
+    {
+     "key": "e",
+     "text": "Em cirurgias laparoscópicas, demonstrou-se benefício do bloqueio neuromuscular profundo versus moderado em relação às condições operatórias."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Einstein R Mais Clínica 2021",
+   "taxonomia": {
+    "especialidade": "Perioperatório e Anestesiologia",
+    "tema": "Bloqueadores neuromusculares"
+   },
+   "prova": {
+    "instituicao": "Einstein",
+    "ano": 2021,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-4-einstein-r-clinica-2019-q005",
+   "statement": "Tipo de pólipo colônico que confere maior risco de progressão para adenocarcinoma:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Pólipo pediculado de 12 mm, coloração avermelhada, hamartomatoso."
+    },
+    {
+     "key": "b",
+     "text": "Pólipo séssil de 15 mm, coloração avermelhada, tubular."
+    },
+    {
+     "key": "c",
+     "text": "Pólipo de 3 mm, coloração avermelhada, tubulo-viloso."
+    },
+    {
+     "key": "d",
+     "text": "Pólipo séssil de 8 mm, coloração amarelada, serilhado."
+    },
+    {
+     "key": "e",
+     "text": "Pólipo pediculado de 20 mm, coloração esbranquiçada, hiperplásico."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Einstein R Mais Clínica 2019",
+   "taxonomia": {
+    "especialidade": "Coloproctologia",
+    "tema": "Pólipos e síndromes polipoides"
+   },
+   "prova": {
+    "instituicao": "Einstein",
+    "ano": 2019,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-8-hc-go-r1-acesso-direto-2018-q017",
+   "statement": "A fístula anorretal associada ao maior risco de incontinência anal após o tratamento cirúrgico é a:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Interesfincteriana."
+    },
+    {
+     "key": "b",
+     "text": "Transesfincteriana."
+    },
+    {
+     "key": "c",
+     "text": "Submucosa."
+    },
+    {
+     "key": "d",
+     "text": "Supraelevadora."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "HC-GO R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Coloproctologia",
+    "tema": "Doenças anorretais"
+   },
+   "prova": {
+    "instituicao": "HC-GO",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-25-hsa-guaruja-r1-acesso-direto-2023-q061",
+   "statement": "Com relação ao acesso intraósseo para ressuscitação volêmica em trauma pediátrico, podemos afirmar que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Deve ser retirado assim que se obtiver acesso venoso."
+    },
+    {
+     "key": "b",
+     "text": "Pode ser utilizado pelo período de 7 dias, no máximo."
+    },
+    {
+     "key": "c",
+     "text": "Constitui-se no acesso de escolha para infusão rápida de cristaloides."
+    },
+    {
+     "key": "d",
+     "text": "Deve ser instalado na tíbia póstero-medial ou fêmur distal."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "HSA-Guarujá R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Cirurgia Pediátrica",
+    "tema": "Trauma pediátrico"
+   },
+   "prova": {
+    "instituicao": "HSA-Guarujá",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-42-hospital-oftalmologico-do-acre-hoa-ac-r1-acesso-direto-2023-q062",
+   "statement": "Considere que um menino de 9 anos de idade, compareceu a uma Unidade Básica de Saúde para consulta de rotina anual. Mãe refere que criança vem apresentando roncos noturnos, sono agitado e episódios de pausa respiratória. Ela informa que o filho é agitado, desatento e dorme em sala de aula. Antecedente pessoal: rinite controlada com higiene nasal e profilaxia ambiental. Exame físico: hipertrofia de amígdalas grau III, hipertrofia de cornetos nasais e respiração oral. O diagnóstico e a conduta são, respectivamente:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Transtorno, déficit de atenção e hiperatividade e cloridrato de metilfenidato."
+    },
+    {
+     "key": "b",
+     "text": "Refluxo gastroesofágico e pHmetria."
+    },
+    {
+     "key": "c",
+     "text": "Síndrome da apnéia obstrutiva do sono e polissonografia."
+    },
+    {
+     "key": "d",
+     "text": "Hipertrofia de adenoides e radiograma de cavum."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Oftalmológico do Acre HOA-AC R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Otorrinolaringologia",
+    "tema": "Hipertrofia de adenoide e apneia na criança"
+   },
+   "prova": {
+    "instituicao": "Hospital Oftalmológico do Acre HOA-AC",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "AC",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-71-usp-rp-r-cirurgia-2026-1767984887631-q008",
+   "statement": "Segundo as novas recomendações do ATLS (Advanced Trauma Life Support, 2025, 11ª edição), no atendimento inicial do paciente queimado, as seguintes situações devem levar à intubação imediata, EXCETO:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Redução do nível de consciência, com comprometimento dos reflexos de proteção das vias aéreas."
+    },
+    {
+     "key": "b",
+     "text": "Queimaduras de vibrissas e fuligem em face."
+    },
+    {
+     "key": "c",
+     "text": "Rouquidão, estridor, uso de músculos respiratórios acessórios, retração esternal."
+    },
+    {
+     "key": "d",
+     "text": "Incapacidade de eliminar secreções, fadiga respiratória, oxigenação ou ventilação inadequadas."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "USP-RP R Mais Cirurgia 2026",
+   "taxonomia": {
+    "especialidade": "Cirurgia Geral e Trauma",
+    "tema": "Atendimento inicial ao politraumatizado"
+   },
+   "prova": {
+    "instituicao": "USP-RP",
+    "ano": 2026,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-53-associacao-da-santa-casa-de-misericordia-de-ourinhos-r1-acesso-direto-2022-q021",
+   "statement": "Considerando-se a Doença de Hirschsprung (DH), assinale a alternativa CORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A ausência de células ganglionares na porção proximal do cólon é atribuída a uma falha da migração. cefalocaudal das células ganglionares, para os plexos de Meissner e de Auerbach, pela crista neural entre a quarta e a décima semanas gestacionais."
+    },
+    {
+     "key": "b",
+     "text": "O principal diagnóstico diferencial na criança é a constipação funcional."
+    },
+    {
+     "key": "c",
+     "text": "A DH apresenta uma incidência estimada de 10:5.000 nascidos vivos."
+    },
+    {
+     "key": "d",
+     "text": "A DH é considerada uma doença genética, mendeliana, multigênica e com penetrância total."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Associação da Santa Casa de Misericórdia de Ourinhos R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Cirurgia Pediátrica",
+    "tema": "Doença de Hirschsprung"
+   },
+   "prova": {
+    "instituicao": "Associação da Santa Casa de Misericórdia de Ourinhos",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-31-iamspe-r-cirurgia-2022-1749842839049-q035",
+   "statement": "Durante uma tireoidectomia, uma das estruturas que pode ser lesada é o nervo laríngeo superior. A consequência dessa lesão, quando ela é unilateral, é a:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Paralisia de prega vocal homolateral em abdução."
+    },
+    {
+     "key": "b",
+     "text": "Paralisia de prega vocal homolateral em adução."
+    },
+    {
+     "key": "c",
+     "text": "Perda da potência vocal por paralisia do músculo cricotireóideo."
+    },
+    {
+     "key": "d",
+     "text": "Voz anasalada, por paralisia do véu palatino."
+    },
+    {
+     "key": "e",
+     "text": "Aspiração, por perda da sensibilidade da mucosa da epilaringe."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "IAMSPE R Mais Cirurgia 2022",
+   "taxonomia": {
+    "especialidade": "Otorrinolaringologia",
+    "tema": "Doenças da laringe"
+   },
+   "prova": {
+    "instituicao": "IAMSPE",
+    "ano": 2022,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-91-sao-jose-dos-campos-hsjc-r1-acesso-direto-2021-q022",
+   "statement": "Constitui método complementar para o tratamento da epistaxe posterior de difícil controle, em adultos:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "cauterização bilateral do septo."
+    },
+    {
+     "key": "b",
+     "text": "tamponamento nasal anterior."
+    },
+    {
+     "key": "c",
+     "text": "ligadura da artéria carótida interna."
+    },
+    {
+     "key": "d",
+     "text": "tamponamento nasal antero-posterior."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "São José dos Campos HSJC R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Otorrinolaringologia",
+    "tema": "Epistaxe"
+   },
+   "prova": {
+    "instituicao": "São José dos Campos HSJC",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-80-ses-df-r1-acesso-direto-2025-q019",
+   "statement": "Acerca da profilaxia de tromboembolismo venoso (TEV) em pacientes internados, assinale a alternativa correta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A profilaxia mecânica é mais eficaz do que a farmacológica em pacientes com alto risco de sangramento."
+    },
+    {
+     "key": "b",
+     "text": "A enoxaparina deve ser administrada apenas em pacientes cirúrgicos de alto risco."
+    },
+    {
+     "key": "c",
+     "text": "A profilaxia com heparina de baixo peso molecular reduz significativamente a mortalidade hospitalar em pacientes clínicos."
+    },
+    {
+     "key": "d",
+     "text": "Pacientes com insuficiência renal grave devem receber heparina de baixo peso molecular em dose ajustada."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SES-DF R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Perioperatório e Anestesiologia",
+    "tema": "Profilaxia de tromboembolismo venoso"
+   },
+   "prova": {
+    "instituicao": "SES-DF",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "DF",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-7-enare-r-clinica-2026-q007",
+   "statement": "Homem de 45 anos é acompanhado ambulatorialmente por nódulo tireoidiano. Não há linfadenomegalias cervicais e o nódulo mede 2,2 cm. TSH está dentro da normalidade e não há sintomas compressivos. Após biópsia por punção aspirativa com agulha fina (PAAF) de nódulo sólido, hipoecoico, com margens irregulares, detectado ao ultrassom no lobo esquerdo da tireoide, o laudo citológico classifica o material como Bethesda III – atipia de significado indeterminado/lesão folicular de significado indeterminado (AUS/FLUS). Diante dessa situação, a conduta mais adequada é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Repetir PAAF em 4 a 6 semanas e considerar estudo molecular, conforme recursos disponíveis."
+    },
+    {
+     "key": "b",
+     "text": "Solicitar cintilografia tireoidiana com iodo-123 para avaliação funcional do nódulo."
+    },
+    {
+     "key": "c",
+     "text": "Indicar tireoidectomia total com esvaziamento cervical central preventivo."
+    },
+    {
+     "key": "d",
+     "text": "Iniciar terapia supressiva com levotiroxina por 3 a 6 meses, antes de nova avaliação."
+    },
+    {
+     "key": "e",
+     "text": "Encerrar acompanhamento, pois a categoria Bethesda III tem risco muito baixo de malignidade."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "ENARE R Mais Clínica 2026",
+   "taxonomia": {
+    "especialidade": "Cirurgia de Cabeça e Pescoço",
+    "tema": "Nódulo de tireoide e câncer"
+   },
+   "prova": {
+    "instituicao": "ENARE",
+    "ano": 2026,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-34-psu-mg-r-cirurgia-2022-q006",
+   "statement": "Alguns adjuvantes são utilizados em associação aos anestésicos locais para melhorar a qualidade da anestesia durante o procedimento cirúrgico. Em relação a essa associação é CORRETO afirmar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A adrenalina aumenta o pH do local da cirurgia reduzindo a latência anestésica."
+    },
+    {
+     "key": "b",
+     "text": "Em uma solução de anestésico local contendo adrenalina diluída em 1:400.00 temos 5,0 mcg de adrenalina para cada 1,0 ml da solução."
+    },
+    {
+     "key": "c",
+     "text": "Frascos de anestésico local contendo adrenalina apresentam em geral pH mais ácido podendo ocasionar aumento na latência anestésica."
+    },
+    {
+     "key": "d",
+     "text": "O bicarbonato de sódio reduz o pKa do anestésico reduzindo a latência anestésica."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "PSU-MG R Mais Cirurgia 2022",
+   "taxonomia": {
+    "especialidade": "Perioperatório e Anestesiologia",
+    "tema": "Anestésicos e bloqueios"
+   },
+   "prova": {
+    "instituicao": "PSU-MG",
+    "ano": 2022,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "MG",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-51-surce-r-cirurgia-2020-1777233149471-q014",
+   "statement": "Dentre os tumores congênitos de segmento lateral do pescoço, qual apresenta outra possibilidade de tratamento não cirúrgico?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Cisto dermoide."
+    },
+    {
+     "key": "b",
+     "text": "Cisto branquial."
+    },
+    {
+     "key": "c",
+     "text": "Higroma cístico."
+    },
+    {
+     "key": "d",
+     "text": "Fístula branquial."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SURCE R Mais Cirurgia 2020",
+   "taxonomia": {
+    "especialidade": "Cirurgia de Cabeça e Pescoço",
+    "tema": "Cistos congênitos do pescoço"
+   },
+   "prova": {
+    "instituicao": "SURCE",
+    "ano": 2020,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-26-iamspe-r-clinica-2026-1768399365923-q003",
+   "statement": "A Espinha Bífida, uma das mais comuns malformações congênitas do sistema nervoso central, possui relação com o desenvolvimento de sensibilidade e alergia a:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Leite de vaca."
+    },
+    {
+     "key": "b",
+     "text": "Antibióticos."
+    },
+    {
+     "key": "c",
+     "text": "Analgésicos."
+    },
+    {
+     "key": "d",
+     "text": "Látex."
+    },
+    {
+     "key": "e",
+     "text": "Anticolinérgicos."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "IAMSPE R Mais Clínica 2026",
+   "taxonomia": {
+    "especialidade": "Cirurgia Pediátrica",
+    "tema": "Malformações congênitas"
+   },
+   "prova": {
+    "instituicao": "IAMSPE",
+    "ano": 2026,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-19-hospital-sirio-libanes-hsl-r-clinica-2023-q012",
+   "statement": "Paciente diabético e hipertenso apresenta queda do estado geral. Na investigação é feito fundo de olho que mostra hemorragias retinianas próximas ao disco óptico caracterizando manchas de Roth. O mais indicado é realizar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Doppler transcraniano + angiotomografia encefálica."
+    },
+    {
+     "key": "b",
+     "text": "Ressonância magnética de encéfalo + líquor."
+    },
+    {
+     "key": "c",
+     "text": "Ecocardiograma + hemoculturas."
+    },
+    {
+     "key": "d",
+     "text": "Coagulograma + fator antinuclear (FAN)."
+    },
+    {
+     "key": "e",
+     "text": "Anti-HIV + VDRL."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Sírio Libanês (HSL) R Mais Clínica 2023",
+   "taxonomia": {
+    "especialidade": "Oftalmologia",
+    "tema": "Retinopatias"
+   },
+   "prova": {
+    "instituicao": "Hospital Sírio Libanês (HSL)",
+    "ano": 2023,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-28-famerp-r1-acesso-direto-2024-q026",
+   "statement": "Durante o fechamento da parede abdominal de um paciente submetido a herniorrafia inguinal, o cirurgião resolve aproximar o tecido celular subcutâneo para evitar a formação de seromas. O fio escolhido pelo cirurgião foi o poliglactina (Vicryl). Dentre as características deste fio, podemos afirmar que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Trata se de um fio inabsorvível, de origem sintética e torcido."
+    },
+    {
+     "key": "b",
+     "text": "Trata se de um fio absorvível, de origem sintética e trançado."
+    },
+    {
+     "key": "c",
+     "text": "Trata se de um fio absorvível, de origem sintética e monofilamentar."
+    },
+    {
+     "key": "d",
+     "text": "Trata se de um fio inabsorvível, de origem animal e monofilamentar."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "FAMERP R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Perioperatório e Anestesiologia",
+    "tema": "Técnica operatória: suturas, fios e instrumental"
+   },
+   "prova": {
+    "instituicao": "FAMERP",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-21-ghc-rs-r-cirurgia-2026-1775087306265-q021",
+   "statement": "Sobre as diferenças entre onfalocele e gastrosquise, assinale a alternativa CORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A gastrosquise apresenta maior associação com anomalias cromossômicas do que a onfalocele."
+    },
+    {
+     "key": "b",
+     "text": "Na onfalocele, o defeito ocorre tipicamente a direita do umbigo e há membrana de revestimento."
+    },
+    {
+     "key": "c",
+     "text": "A presença de fígado herniado é mais comum na gastrosquise do que na onfalocele."
+    },
+    {
+     "key": "d",
+     "text": "A gastrosquise costuma cursar com alças espessadas por exposição ao líquido amniótico."
+    },
+    {
+     "key": "e",
+     "text": "Ambas apresentam incidência semelhante de cardiopatias congênitas associadas."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "GHC-RS R Mais Cirurgia 2026",
+   "taxonomia": {
+    "especialidade": "Cirurgia Pediátrica",
+    "tema": "Defeitos da parede abdominal"
+   },
+   "prova": {
+    "instituicao": "GHC-RS",
+    "ano": 2026,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "RS",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-74-usp-sp-r-cirurgia-2022-1731590369740-q062",
+   "statement": "Sobre o tratamento do carcinoma de laringe, selecione a alternativa correta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A extensão de um tumor glótico para a supraglote indicará laringectomia total."
+    },
+    {
+     "key": "b",
+     "text": "A radioterapia exclusiva do estojo laríngeo pode ser indicada para tumores glóticos iniciais e tem poucos efeitos colaterais."
+    },
+    {
+     "key": "c",
+     "text": "A laringectomia parcial de resgate tem taxas de complicações semelhantes às do tratamento cirúrgico inicial."
+    },
+    {
+     "key": "d",
+     "text": "A chance de metástase linfonodal é sempre elevada, independente do sítio primário do tumor laríngeo."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "USP-SP R Mais Cirurgia 2022",
+   "taxonomia": {
+    "especialidade": "Cirurgia de Cabeça e Pescoço",
+    "tema": "Câncer de laringe"
+   },
+   "prova": {
+    "instituicao": "USP-SP",
+    "ano": 2022,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-44-ses-go-r-cirurgia-2026-q035",
+   "statement": "Em um caso de oclusão arterial aguda de membro inferior, qual é a causa mais comum da origem embólica?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Trauma torácico fechado."
+    },
+    {
+     "key": "b",
+     "text": "Aneurisma de Aorta."
+    },
+    {
+     "key": "c",
+     "text": "Cardiológica."
+    },
+    {
+     "key": "d",
+     "text": "Veias gastrocnêmicas."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SES-GO R Mais Cirurgia 2026",
+   "taxonomia": {
+    "especialidade": "Cirurgia Vascular",
+    "tema": "Oclusão arterial aguda"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2026,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-33-hospital-estadual-dr-jayme-dos-santos-neves-hejsn-r1-acesso-direto-2023-q042",
+   "statement": "Em um ultrassom obstétrico, o “sinal da dupla bolha” é indicativo de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Gastrosquise."
+    },
+    {
+     "key": "b",
+     "text": "Atresia duodenal."
+    },
+    {
+     "key": "c",
+     "text": "Hérnia de diafragma."
+    },
+    {
+     "key": "d",
+     "text": "Dextrocárdia."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Estadual Dr Jayme dos Santos Neves (HEJSN) R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Cirurgia Pediátrica",
+    "tema": "Obstruções duodenais e jejunoileais"
+   },
+   "prova": {
+    "instituicao": "Hospital Estadual Dr Jayme dos Santos Neves (HEJSN)",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-3-amp-r-cirurgia-2026-1767647468331-q021",
+   "statement": "Considerando os tumores das glândulas salivares, as afirmações: I. Das glândulas salivares maiores 75% são malignos. II. O adenoma pleomórfico é o mais comum entre os tumores benignos epiteliais. III. O tumor de Warthin é o segundo mais comum entre os tumores benignos.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Todas estão corretas."
+    },
+    {
+     "key": "b",
+     "text": "Apenas II está correta."
+    },
+    {
+     "key": "c",
+     "text": "Apenas III está correta."
+    },
+    {
+     "key": "d",
+     "text": "Apenas I e III estão corretas."
+    },
+    {
+     "key": "e",
+     "text": "Apenas II e III estão corretas."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "AMP R Mais Cirurgia 2026",
+   "taxonomia": {
+    "especialidade": "Cirurgia de Cabeça e Pescoço",
+    "tema": "Tumores de glândulas salivares"
+   },
+   "prova": {
+    "instituicao": "AMP",
+    "ano": 2026,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0783-01008-cg-posprelo-q015",
+   "statement": "Em relação às modalidades de cirurgia bariátrica e seus métodos de emagrecimento, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O Sleeve é considerado uma cirurgia disabsortiva."
+    },
+    {
+     "key": "b",
+     "text": "O bypass é considerado uma cirurgia mista."
+    },
+    {
+     "key": "c",
+     "text": "O bypass é considerado uma cirurgia restritiva somente."
+    },
+    {
+     "key": "d",
+     "text": "A banda gástrica é considerada uma cirurgia disabsortiva."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "AMRIGS R Mais Cirurgia 2023",
+   "taxonomia": {
+    "especialidade": "Cirurgia do Aparelho Digestivo",
+    "tema": "Cirurgia bariátrica e metabólica"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2023,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": "FUNDATEC"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-24-hospital-evangelico-vila-velha-hevv-r-cirurgia-2022-q028",
+   "statement": "Com relação ao trauma vascular cervical, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A ligadura da veia jugular interna e da artéria carótida interna é segura e tem morbidade limitada."
+    },
+    {
+     "key": "b",
+     "text": "Um ferimento penetrante na zona II com evidência de lesão vascular deve ser prontamente abordado com exploração da lesão e reparo sob visualização direta."
+    },
+    {
+     "key": "c",
+     "text": "Hematoma em expansão e perda de pulso associada a déficit neurológico são sinais brandos de lesão vascular, devendo ser conduzidos com observação clínica rigorosa do paciente."
+    },
+    {
+     "key": "d",
+     "text": "Os shunts arteriovenosos não devem ser realizados nos pacientes com hipotensão grave e risco de hipoperfusão cerebral."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Evangélico Vila Velha (HEVV) R Mais Cirurgia 2022",
+   "taxonomia": {
+    "especialidade": "Cirurgia Geral e Trauma",
+    "tema": "Trauma vascular de extremidades"
+   },
+   "prova": {
+    "instituicao": "Hospital Evangélico Vila Velha (HEVV)",
+    "ano": 2022,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-54-hospital-sirio-libanes-hsl-r1-acesso-direto-2024-q026",
+   "statement": "Paciente de 39 anos está internada na UTI em 1 pós-operatório de hernioplastia incisional gigante. Obesa mórbida, passa a apresentar aumento da resistência das vias aéreas, hipotensão refratária, redução da diurese. A hipótese é de síndrome compartimental. No contexto, a melhor orientação para medição da pressão intra-abdominal é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O paciente deve estar em RASS (Richmond Scale) zero e não curarizado."
+    },
+    {
+     "key": "b",
+     "text": "Através de sonda vesical, após instilação de 250 mL de água destilada."
+    },
+    {
+     "key": "c",
+     "text": "O transdutor deve estar em +5 mmHg inicialmente."
+    },
+    {
+     "key": "d",
+     "text": "Através de sonda nasogástrica acoplada a transdutor."
+    },
+    {
+     "key": "e",
+     "text": "Através de sonda vesical, após instilação de 25 mL de soro fisiológico."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Hospital Sírio Libanês (HSL) R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Cirurgia Geral e Trauma",
+    "tema": "Síndrome compartimental abdominal"
+   },
+   "prova": {
+    "instituicao": "Hospital Sírio Libanês (HSL)",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-1-abc-r-cirurgia-2024-q015",
+   "statement": "O dreno pleural mais indicado nos casos de pneumotórax traumático (inclusive por barotrauma) em adultos é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Tubular com perfurações laterais."
+    },
+    {
+     "key": "b",
+     "text": "Blake pela válvula de Heimlich."
+    },
+    {
+     "key": "c",
+     "text": "Abramsom por drenagem ativa."
+    },
+    {
+     "key": "d",
+     "text": "Jackson Pratt por drenagem a vácuo."
+    },
+    {
+     "key": "e",
+     "text": "De sucção sanfonado."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "ABC R Mais Cirurgia 2024",
+   "taxonomia": {
+    "especialidade": "Cirurgia Torácica",
+    "tema": "Pneumotórax e derrames cirúrgicos"
+   },
+   "prova": {
+    "instituicao": "ABC",
+    "ano": 2024,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-65-ufcspa-r-cirurgia-2025-1732644005486-q025",
+   "statement": "Sobre a segurança do paciente em procedimento cirúrgico, é INCORRETO afirmar que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O checklist pré-operatório é utilizado com vistas a reduzir a frequência de complicações que podem resultar em morte."
+    },
+    {
+     "key": "b",
+     "text": "A transformação do ambiente cirúrgico é uma responsabilidade exclusiva do cirurgião responsável pela cirurgia."
+    },
+    {
+     "key": "c",
+     "text": "A análise quantitativa de carga de trabalho e tarefas auxiliares tem relação com o desempenho e a segurança do paciente."
+    },
+    {
+     "key": "d",
+     "text": "Antes da incisão da pele, toda a equipe deve declarar em voz alta que todos os membros foram apresentados por nome e função."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "UFCSPA R Mais Cirurgia 2025",
+   "taxonomia": {
+    "especialidade": "Perioperatório e Anestesiologia",
+    "tema": "Segurança do paciente no centro cirúrgico"
+   },
+   "prova": {
+    "instituicao": "UFCSPA",
+    "ano": 2025,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-40-puc-rs-r-cirurgia-2022-q009",
+   "statement": "Menino, 12 anos, é levado à emergência pelos pais por dor escrotal à esquerda há aproximadamente três horas, com irradiação para a região inguinal do mesmo lado. Também apresentou alguns episódios de vômitos. Sem relato de trauma escrotal prévio. No exame físico, aumento de volume escrotal à esquerda, assim como hiperemia e dor escrotal intensa durante à palpação dessa região. O reflexo cremastérico está ausente à esquerda e presente à direita. Ecografia de bolsa escrotal com doppler revela torção do cordão espermático esquerdo em posição intra-vaginal, testículo esquerdo com tamanho aumentado e ausência de fluxo sanguíneo ao doppler. Em relação ao tratamento do caso, deve-se:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Basear em uma conduta expectante, já que a torção do cordão espermático está em posição intra-vaginal."
+    },
+    {
+     "key": "b",
+     "text": "Indicar a orquiectomia esquerda, em regime de urgência."
+    },
+    {
+     "key": "c",
+     "text": "Realizar a fixação de ambos os testículos no escroto, se o testículo esquerdo apresentar viabilidade na exploração escrotal com a destorção manual dele."
+    },
+    {
+     "key": "d",
+     "text": "Realizar a exploração escrotal, geralmente com uma abordagem inguinal."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "PUC-RS R Mais Cirurgia 2022",
+   "taxonomia": {
+    "especialidade": "Urologia",
+    "tema": "Escroto agudo"
+   },
+   "prova": {
+    "instituicao": "PUC-RS",
+    "ano": 2022,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "RS",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-95-ufsc-universidade-federal-de-santa-catarina-r1-acesso-direto-2020-q039",
+   "statement": "Assinale a alternativa correta sobre as hérnias da parede abdominal.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "As hérnias inguinais são mais comuns no lado esquerdo."
+    },
+    {
+     "key": "b",
+     "text": "As hérnias inguinais diretas ocorrem laterais aos vasos epigástricos inferiores."
+    },
+    {
+     "key": "c",
+     "text": "As hérnias femorais são mais comuns em mulheres, na proporção de 10:1."
+    },
+    {
+     "key": "d",
+     "text": "A hérnia estrangulada é aquela que não consegue ser reduzida de volta ao seu local de origem, sem comprometimento vascular."
+    },
+    {
+     "key": "e",
+     "text": "As hérnias inguinais são as menos frequentes e ocorrem na mesma proporção entre homens e mulheres."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UFSC Universidade Federal de Santa Catarina R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Hérnias e Parede Abdominal",
+    "tema": "Hérnias da parede abdominal"
+   },
+   "prova": {
+    "instituicao": "UFSC Universidade Federal de Santa Catarina",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-107-uespi-r1-acesso-direto-2023-q018",
+   "statement": "Uma hérnia com apenas a borda anti-mesentérica de uma alça de delgado no conteúdo do saco herniário encarcerada ou estrangulada é denominada de hérnia:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "De Spigel."
+    },
+    {
+     "key": "b",
+     "text": "Do obturador."
+    },
+    {
+     "key": "c",
+     "text": "De Douglas."
+    },
+    {
+     "key": "d",
+     "text": "De Richter."
+    },
+    {
+     "key": "e",
+     "text": "De Amyand."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UESPI R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Hérnias e Parede Abdominal",
+    "tema": "Hérnias encarceradas e estranguladas"
+   },
+   "prova": {
+    "instituicao": "UESPI",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-407-6-cirurgia-plastica-ortopedia-traumatologia-pos-prelo-q043",
+   "statement": "Uma das mais importantes e frequentes complicações das fraturas expostas é a infecção. Sabidamente, o uso de antibióticos tem importante papel na prevenção dessa complicação. Em que momento esse antibiótico deve ser iniciado?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Uma hora antes da indução da anestesia."
+    },
+    {
+     "key": "b",
+     "text": "Durante o debridamento."
+    },
+    {
+     "key": "c",
+     "text": "O mais precocemente possível."
+    },
+    {
+     "key": "d",
+     "text": "Após a aplicação do fixador externo."
+    },
+    {
+     "key": "e",
+     "text": "Antes de insuflar o garrote."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "AMRIGS R Mais Cirurgia 2016",
+   "taxonomia": {
+    "especialidade": "Ortopedia e Traumatologia",
+    "tema": "Fraturas expostas"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2016,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-14-einstein-r-cirurgia-2026-q045",
+   "statement": "A terapia por pressão negativa (TPN) é amplamente empregada no tratamento de feridas complexas. Quanto aos seus mecanismos de ação e indicações clínicas, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A microdeformação induzida pela pressão negativa promove reorganização da matriz extracelular e ativa vias de mecanotransdução no citoesqueleto, favorecendo proliferação celular e angiogênese."
+    },
+    {
+     "key": "b",
+     "text": "A aplicação de pressão negativa contínua de alta intensidade (entre –1.500 e –2.000 mmHg) é indicada em feridas contaminadas, pois maximiza a eliminação bacteriana sem risco de dano tecidual."
+    },
+    {
+     "key": "c",
+     "text": "O uso de TPN é uma boa alternativa em feridas tumorais infectadas, pois estimula angiogênese e formação de tecido de granulação."
+    },
+    {
+     "key": "d",
+     "text": "A pressão negativa intermitente é contraindicada em feridas com tecido de granulação, já que as variações pressóricas comprometem a perfusão local e dificultam a migração celular."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Einstein R Mais Cirurgia 2026",
+   "taxonomia": {
+    "especialidade": "Cirurgia Plástica",
+    "tema": "Feridas complexas"
+   },
+   "prova": {
+    "instituicao": "Einstein",
+    "ano": 2026,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  }
+ ]
+}

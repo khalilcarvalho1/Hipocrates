@@ -1,0 +1,72 @@
+pasta,tema_lammi,subtema_lammi,especialidade,tema
+cardiologia,Arritmias,*,Cardiologia,Arritmias e ECG
+cardiologia,Hipertensão Arterial,*,Cardiologia,Hipertensão arterial
+cardiologia,Insuficiência Cardíaca,*,Cardiologia,Insuficiência cardíaca
+cardiologia,Pericárdio e Miocárdio,*,Cardiologia,Miocardiopatias e miocardites
+cardiologia,Semiologia Cardíaca,*,Cardiologia,Semiologia cardiovascular
+cardiologia,Síndromes Coronarianas,*,Cardiologia,Síndromes coronarianas agudas
+cardiologia,Valvopatias,*,Cardiologia,Valvopatias
+endocrinologia,Diabetes Mellitus,CAD e EHH,Endocrinologia,Emergências hiperglicêmicas e hipoglicemia
+endocrinologia,Diabetes Mellitus,*,Endocrinologia,Diabetes mellitus
+endocrinologia,Hipófise,*,Endocrinologia,Hipófise
+gastroenterologia,Cirrose e Hepatopatias,*,Hepatologia,Cirrose e complicações
+gastroenterologia,DII,*,Gastroenterologia,Doenças inflamatórias intestinais
+gastroenterologia,DRGE e Esôfago,*,Gastroenterologia,Doença do refluxo e esôfago
+gastroenterologia,Doença Ulcerosa Péptica,HDA por úlcera,Gastroenterologia,Hemorragia digestiva
+gastroenterologia,Doença Ulcerosa Péptica,*,Gastroenterologia,"Dispepsia, H. pylori e úlcera"
+gastroenterologia,Hepatites Virais,*,Hepatologia,Hepatites virais
+gastroenterologia,Intestino,Hemorragia digestiva baixa,Gastroenterologia,Hemorragia digestiva
+gastroenterologia,Intestino,*,Gastroenterologia,Diarreias e má absorção
+gastroenterologia,Pancreatite,*,Gastroenterologia,Pancreatites
+infectologia,Antibióticos,*,Infectologia,Antimicrobianos
+infectologia,Arboviroses,*,Infectologia,Arboviroses
+infectologia,Sepse,*,Infectologia,Sepse
+medicina-intensiva,Outras Emergências,*,Medicina de Emergência e Terapia Intensiva,Choque
+medicina-militar,ATLS — Protocolo de Trauma,Trauma Torácico,Cirurgia Geral e Trauma,Trauma torácico
+medicina-militar,ATLS — Protocolo de Trauma,Trauma Abdominal,Cirurgia Geral e Trauma,Trauma abdominal
+medicina-militar,ATLS — Protocolo de Trauma,Choque e DCR,Cirurgia Geral e Trauma,Choque hemorrágico
+medicina-militar,ATLS — Protocolo de Trauma,TCE Grave,Cirurgia Geral e Trauma,Trauma cranioencefálico e raquimedular
+medicina-militar,ATLS — Protocolo de Trauma,Trauma de Coluna e TRM,Cirurgia Geral e Trauma,Trauma cranioencefálico e raquimedular
+medicina-militar,ATLS — Protocolo de Trauma,Trauma Genitourinário,Urologia,Trauma urológico
+medicina-militar,ATLS — Protocolo de Trauma,*,Cirurgia Geral e Trauma,Atendimento inicial ao politraumatizado
+medicina-militar,Avaliação e Cinemática,*,Cirurgia Geral e Trauma,Atendimento inicial ao politraumatizado
+obstetricia,Aloimunização e Doença Hemolítica Perinatal,*,Obstetrícia Patológica,Aloimunização materno-fetal
+obstetricia,DHEG,*,Obstetrícia Patológica,Síndromes hipertensivas na gestação
+obstetricia,Infecções Congênitas,*,Obstetrícia Patológica,Infecções na gestação
+obstetricia,Parto,Indicações de cesariana,Obstetrícia Patológica,Cesárea
+obstetricia,Parto,*,Obstetrícia Fisiológica,Assistência ao parto
+obstetricia,Pré-natal,*,Obstetrícia Fisiológica,Pré-natal
+obstetricia,Restrição de Crescimento Fetal e Óbito Fetal,*,Obstetrícia Patológica,Restrição de crescimento fetal
+obstetricia,Rotura Prematura de Membranas,*,Obstetrícia Patológica,Trabalho de parto prematuro e rotura de membranas
+obstetricia,Sangramentos,*,Obstetrícia Patológica,Hemorragia pós-parto
+obstetricia,Sífilis na Gestação e Sífilis Congênita,*,Obstetrícia Patológica,Infecções na gestação
+ortopedia,Conceitos Básicos do Trauma Ortopédico,*,Ortopedia e Traumatologia,Fraturas e luxações
+pediatria,Aleitamento Materno,*,Puericultura,Aleitamento materno
+pediatria,Alimentação Complementar e Cuidados Gerais,*,Puericultura,Alimentação complementar
+pediatria,Alergia Alimentar,*,Gastroenterologia e Nutrição Pediátrica,Doença celíaca e alergia alimentar
+pediatria,Crescimento e Desenvolvimento,Curvas OMS,Puericultura,Crescimento
+pediatria,Crescimento e Desenvolvimento,*,Puericultura,Desenvolvimento
+pediatria,Emergências Pediátricas,*,Emergências Pediátricas,Choque pediátrico
+pediatria,Hebiatria (Adolescência),*,Adolescência,Saúde do adolescente
+pediatria,Imunizações,*,Puericultura,Imunizações
+pediatria,Infecções Congênitas,*,Neonatologia,Infecções congênitas e sepse neonatal
+pediatria,Infecções Pediátricas,Bronquiolite,Pneumologia Pediátrica,Bronquiolite
+pediatria,Infecções Pediátricas,*,Infectologia Pediátrica,Doenças exantemáticas
+pediatria,Neonatologia,Reanimação neonatal (NRP),Neonatologia,Reanimação neonatal
+pediatria,Neonatologia,*,Neonatologia,Distúrbios respiratórios do recém-nascido
+pneumologia,DPOC,*,Pneumologia,DPOC
+pneumologia,Outros temas,*,Pneumologia,
+pneumologia,Pneumonias,*,Pneumologia,Pneumonias
+pneumologia,TEP e TVP,*,Pneumologia,Tromboembolismo pulmonar
+pneumologia,Tuberculose,*,Pneumologia,Tuberculose
+psiquiatria,Ansiedade,TOC,Psiquiatria,Transtorno obsessivo-compulsivo
+psiquiatria,Ansiedade,*,Psiquiatria,Transtornos de ansiedade
+psiquiatria,Depressão,*,Psiquiatria,Transtornos depressivos e bipolar
+psiquiatria,Transtorno Bipolar,*,Psiquiatria,Transtornos depressivos e bipolar
+psiquiatria,Esquizofrenia,*,Psiquiatria,Psicoses
+psiquiatria,Psicopatologia e Semiologia,*,Psiquiatria,Exame do estado mental
+psiquiatria,Suicídio,*,Psiquiatria,Urgências psiquiátricas e risco de suicídio
+psiquiatria,Transtornos Alimentares,*,Psiquiatria,Transtornos alimentares
+psiquiatria,Transtornos Relacionados a Trauma e Estresse,*,Psiquiatria,Estresse pós-traumático e transtornos de adaptação
+psiquiatria,Transtornos Somatoformes e Factícios,*,Psiquiatria,Transtornos somatoformes
+psiquiatria,Transtornos de Personalidade,*,Psiquiatria,Transtornos de personalidade

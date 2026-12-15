@@ -1,0 +1,1938 @@
+{
+ "questions": [
+  {
+   "id": "of-22-enare-r1-acesso-direto-2024-parte-11-q011",
+   "statement": "Um médico assistente é o responsável por comunicar ao paciente que os resultados dos exames mostraram o diagnóstico de câncer metastático. Assinale a alternativa que aborda de forma adequada a comunicação de más notícias como nesse caso.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O paciente precisa ser informado a qualquer custo naquele momento, mesmo que ele deixe claro que não deseja saber."
+    },
+    {
+     "key": "b",
+     "text": "Deve-se deixar claro que não há mais nada a ser feito pelo paciente."
+    },
+    {
+     "key": "c",
+     "text": "A comunicação deve ser rápida e objetiva, sem espaço para dúvidas."
+    },
+    {
+     "key": "d",
+     "text": "Deve-se utilizar termos técnicos independente da compreensão do paciente, garantindo a passagem de informações corretas."
+    },
+    {
+     "key": "e",
+     "text": "Deve-se usar palavras adequadas ao vocabulário do paciente, formular frases curtas e perguntar, com certa frequência, como o paciente está e o que está entendendo."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "ENARE R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Relação médico-paciente"
+   },
+   "prova": {
+    "instituicao": "ENARE",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-44-hospital-universitario-da-uel-r1-acesso-direto-2020-q080",
+   "statement": "Sobre o Contrato Organizativo de Ação Pública (COAP) e a regionalização do SUS, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Com a implantação do COAP, deve continuar o fracionamento do SUS, que nem sempre se articula ou atua de maneira sistêmica."
+    },
+    {
+     "key": "b",
+     "text": "#REF!"
+    },
+    {
+     "key": "c",
+     "text": "O COAP traz insegurança jurídica aos contratados e pode ser um grande contributo para a judicialização da saúde por centrar-se fortemente no conceito de responsabilidade solidária."
+    },
+    {
+     "key": "d",
+     "text": "O único caminho para o SUS ser nacional é regionalizá-lo e dotar a região de saúde de todo o instrumental necessário à gestão compartilhada, interfederativa e responsável."
+    },
+    {
+     "key": "e",
+     "text": "Para ser instituído, a região de saúde deve conter apenas as ações e os serviços de atenção primária à saúde, em uma província sanitária, nos moldes da Espanha."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Hospital Universitário da UEL R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "Descentralização e regionalização"
+   },
+   "prova": {
+    "instituicao": "Hospital Universitário da UEL",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-89-sms-piracicaba-r1-acesso-direto-2023-q046",
+   "statement": "A asbestose é uma pneumoconiose devido à exposição ocupacional a poeiras de asbesto ou amianto. A medida viável mais eficiente para sua prevenção é",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "substituir o amianto por outra substância não tóxica."
+    },
+    {
+     "key": "b",
+     "text": "diminuir o tempo de exposição."
+    },
+    {
+     "key": "c",
+     "text": "obrigar o uso de equipamentos de proteção individual."
+    },
+    {
+     "key": "d",
+     "text": "selecionar apenas trabalhadores não tabagistas."
+    },
+    {
+     "key": "e",
+     "text": "realizar exames médicos periódicos para diagnóstico precoce da doença."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "SMS-Piracicaba R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Saúde do Trabalhador",
+    "tema": "Pneumoconioses"
+   },
+   "prova": {
+    "instituicao": "SMS-Piracicaba",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-7-cepoa-r1-acesso-direto-2020-q026",
+   "statement": "Em relação a história natural da doença, há diferentes níveis de aplicação de medidas preventivas, selecione a alternativa CORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A prevenção primária corresponde ao diagnóstico e ao tratamento precoce."
+    },
+    {
+     "key": "b",
+     "text": "Prevenção secundária corresponde a reabilitação dos indivíduos."
+    },
+    {
+     "key": "c",
+     "text": "A prevenção primária corresponde a prevenção e promoção da saúde."
+    },
+    {
+     "key": "d",
+     "text": "A prevenção terciária corresponde a proteção específica."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "CEPOA R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Processo saúde-doença e causalidade"
+   },
+   "prova": {
+    "instituicao": "CEPOA",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-66-rede-idor-r1-acesso-direto-2026-q042",
+   "statement": "Em relação aos diferentes desenhos de pesquisa em epidemiologia, o modelo conhecido como estudo ecológico pode ser descrito como:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A observação detalhada de fatores de risco ligados ao meio ambiente e doenças em determinada região ao longo do tempo."
+    },
+    {
+     "key": "b",
+     "text": "O acompanhamento de pessoas expostas e não expostas a agrotóxicos, medindo a incidência de doenças com o tempo."
+    },
+    {
+     "key": "c",
+     "text": "O uso de estudos controlados e randomizados para avaliar a eficácia de tratamentos em grupos distintos."
+    },
+    {
+     "key": "d",
+     "text": "A análise de dados agregados, comparando grupos ou populações, em vez de indivíduos."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Rede IDOR R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Estudos epidemiológicos"
+   },
+   "prova": {
+    "instituicao": "Rede IDOR",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-86-santa-casa-de-misericordia-da-barra-mansa-scm-bm-r1-acesso-direto-2026-q098",
+   "statement": "Um paciente assintomático de 50 anos procura seu médico de família solicitando um checkup completo, incluindo dosagem de PSA (Antígeno Prostático Específico) e ressonância magnética de corpo inteiro, influenciado por notícias na internet. O médico, baseado nas evidências atuais que apontam para o risco de sobrediagnóstico e sobretratamento (overtreatment) em rastreamentos não indicados, opta por não solicitar os exames e realiza uma abordagem educativa sobre os riscos das intervenções desnecessárias. Essa conduta médica exemplifica a aplicação do conceito de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Prevenção Quaternária, que visa identificar e evitar intervenções médicas excessivas ou desnecessárias que possam causar danos iatrogênicos físicos ou psíquicos ao paciente, protegendoo da medicalização abusiva."
+    },
+    {
+     "key": "b",
+     "text": "Prevenção Secundária, ao evitar a realização de exames diagnósticos precoces que não alterariam o prognóstico da doença em fase inicial, focando apenas no tratamento de casos sintomáticos avançados."
+    },
+    {
+     "key": "c",
+     "text": "Prevenção Primordial, que foca na eliminação de padrões culturais e sociais que incentivam o consumo excessivo de tecnologias de saúde, atuando em nível populacional e não na consulta individual."
+    },
+    {
+     "key": "d",
+     "text": "Prevenção Primária, pois atua na fase pré-patogênica evitando o surgimento de fatores de risco, como a ansiedade gerada pela realização de exames, impedindo assim a incidência da doença prostática."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Santa Casa de Misericórdia da Barra Mansa (SCM-BM) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Prevenção quaternária e rastreamento"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de Misericórdia da Barra Mansa (SCM-BM)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-66-rede-idor-r1-acesso-direto-2026-q045",
+   "statement": "Sobre os testes diagnósticos, suas métricas e sua validade, afirma-se corretamente que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A especificidade pode ser definida como a medida da probabilidade de resultado positivo em pacientes doentes."
+    },
+    {
+     "key": "b",
+     "text": "A sensibilidade pode ser definida como a probabilidade de resultado negativo em pacientes nãodoentes."
+    },
+    {
+     "key": "c",
+     "text": "A razão de verossimilhança pode ser usada para calcular a probabilidade pós-teste combinando múltiplos testes."
+    },
+    {
+     "key": "d",
+     "text": "A acurácia pode ser positiva ou negativa, sendo a razão entre a probabilidade de um determinado resultado em doentes e não-doentes."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Rede IDOR R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Testes diagnósticos"
+   },
+   "prova": {
+    "instituicao": "Rede IDOR",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-57-instituto-fernandes-figueira-iff-r1-acesso-direto-2026-q038",
+   "statement": "Segundo Barbara Starfield (2002), a Atenção Primária à Saúde (APS) possui atributos essenciais (nucleares) e derivativos. Em relação à descrição e categorização desses atributos, assinale a alternativa CORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A Longitudinalidade é um atributo essencial e refere-se à disponibilidade de serviços que atendam o mais amplo espectro possível de necessidades de saúde da população."
+    },
+    {
+     "key": "b",
+     "text": "A Integralidade é um atributo derivativo que descreve a existência de uma fonte continuada de atenção, desenvolvendo um vínculo pessoal entre o profissional de saúde e o usuário."
+    },
+    {
+     "key": "c",
+     "text": "O Primeiro Contato é um atributo derivativo que descreve a acessibilidade da população ao sistema de saúde em todos os níveis de complexidade."
+    },
+    {
+     "key": "d",
+     "text": "A Orientação Comunitária é um atributo essencial que considera o indivíduo dentro do seu núcleo familiar, avaliando a composição familiar e os papéis exercidos."
+    },
+    {
+     "key": "e",
+     "text": "A Coordenação do Cuidado é um atributo essencial que garante a continuidade da atenção ao longo dos diversos serviços e pontos de atenção da rede, principalmente por meio de sistemas eficazes de informação e comunicação."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Instituto Fernandes Figueira (IFF) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Atributos da APS"
+   },
+   "prova": {
+    "instituicao": "Instituto Fernandes Figueira (IFF)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-81-scmsp-r1-acesso-direto-2023-q041",
+   "statement": "Durante a consulta com pacientes adolescentes, algumas situações próprias da faixa etária não requerem a quebra do sigilo médico. Nesse contexto, o sigilo médico pode ser mantido em relação a:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Namoro, bullying e infecção sexualmente transmissível."
+    },
+    {
+     "key": "b",
+     "text": "Autoagressão, não adesão a tratamentos e prescrição de contraceptivos."
+    },
+    {
+     "key": "c",
+     "text": "Iniciação sexual, prescrição de contraceptivos e infecção sexualmente transmissível."
+    },
+    {
+     "key": "d",
+     "text": "Conflitos de identidade de gênero, gravidez e não adesão a tratamentos."
+    },
+    {
+     "key": "e",
+     "text": "Prescrição de contraceptivos, autoagressão e bullying."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SCMSP R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Ética e Medicina Legal",
+    "tema": "Sigilo médico e prontuário"
+   },
+   "prova": {
+    "instituicao": "SCMSP",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0783-001-ad-ns-posprelo-q099",
+   "statement": "De acordo com as normas de publicidade médica do Código de Ética Médica nº 2.217/2018, é vedado ao médico: I. Permitir que sua participação na divulgação de assuntos médicos, em qualquer meio de comunicação de massa, deixe de ter caráter exclusivamente de esclarecimento e educação da sociedade. II. Divulgar informação sobre assunto médico de forma sensacionalista, promocional ou de conteúdo inverídico. III. Divulgar, fora do meio científico, processo de tratamento ou descoberta cujo valor ainda não esteja expressamente reconhecido cientificamente por órgão competente. IV. Participar de anúncios de empresas comerciais, qualquer que seja sua natureza, valendo-se de sua profissão. Quais estão corretas?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Apenas I e II."
+    },
+    {
+     "key": "b",
+     "text": "Apenas II e III."
+    },
+    {
+     "key": "c",
+     "text": "Apenas III e IV."
+    },
+    {
+     "key": "d",
+     "text": "I, II, III e IV."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "AMRIGS R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Ética e Medicina Legal",
+    "tema": "Código de ética médica"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": "FUNDATEC"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-15-einstein-r1-acesso-direto-2025-q070",
+   "statement": "Sobre revisão sistemática e meta-análise, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Revisão sistemática e meta-análise têm o mesmo significado do ponto de vista de metodologia da pesquisa."
+    },
+    {
+     "key": "b",
+     "text": "Os estudos selecionados das bases de dados, nos quais forem observados vieses, devem ser sistematicamente excluídos."
+    },
+    {
+     "key": "c",
+     "text": "Em uma meta-análise, a estimativa sumária final do efeito considera o peso de cada estudo, levando em conta a precisão de seu resultado."
+    },
+    {
+     "key": "d",
+     "text": "A presença de heterogeneidade entre os estudos invalida o cálculo da estimativa sumário da meta-análise."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Einstein R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Revisão sistemática e metanálise"
+   },
+   "prova": {
+    "instituicao": "Einstein",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-21-puc-sp-sorocaba-r1-acesso-direto-2018-q054",
+   "statement": "Segundo a proposta de Clínica Ampliada do Ministério da Saúde, o Projeto Terapêutico Singular contém quatro movimentos:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Análise do caso clínico, plano terapêutico, seguimento clínico e alta."
+    },
+    {
+     "key": "b",
+     "text": "Análise do caso clínico, plano terapêutico, seguimento clínico e reagendamento."
+    },
+    {
+     "key": "c",
+     "text": "Consulta médica, exames complementares, terapêutica multiprofissional e retornos."
+    },
+    {
+     "key": "d",
+     "text": "Definição de hipóteses diagnósticas, definição de metas, divisão de responsabilidades e reavaliação."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "PUC SP Sorocaba R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Projeto terapêutico singular"
+   },
+   "prova": {
+    "instituicao": "PUC SP Sorocaba",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-60-puc-sp-sorocaba-r1-acesso-direto-2020-q079",
+   "statement": "O conceito de Equidade, quando operacionalizado no campo da saúde, caracteriza-se por:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Regressividade no financiamento, atenção de acordo com o poder econômico, níveis de saúde de acordo com a rede de serviços disponível."
+    },
+    {
+     "key": "b",
+     "text": "Regressividade no financiamento, atenção de acordo com a necessidade, níveis de saúde de acordo com as condições socioeconômicas."
+    },
+    {
+     "key": "c",
+     "text": "Progressividade no financiamento, atenção de acordo com o poder econômico, níveis de saúde de acordo com a rede de serviços disponível."
+    },
+    {
+     "key": "d",
+     "text": "Progressividade no financiamento, atenção igualitária, atenuação da relação entre níveis de saúde e condições socioeconômicas."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "PUC SP Sorocaba R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "Princípios e legislação do SUS"
+   },
+   "prova": {
+    "instituicao": "PUC SP Sorocaba",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-5-alianca-saude-puc-pr-r-clinica-2023-q018",
+   "statement": "Atualmente estamos vivendo uma pandemia de Varíola do Macaco (“Monkeypox”). Sobre essa condição, assinale a alternativa CORRETA.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Os primeiros casos ocorreram por meio do consumo de carne de primatas."
+    },
+    {
+     "key": "b",
+     "text": "O epicentro da pandemia ocorreu no sudeste asiático."
+    },
+    {
+     "key": "c",
+     "text": "Trata-se de uma mutação nova de um vírus que causava doença exclusivamente em animais."
+    },
+    {
+     "key": "d",
+     "text": "Lesões genitais estão presentes na maior parte dos casos."
+    },
+    {
+     "key": "e",
+     "text": "A grande maioria dos casos teve contaminação por via parenteral, por meio de contato com sangue contaminado."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Aliança Saúde (PUC-PR) R Mais Clínica 2023",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Endemias, epidemias e pandemias"
+   },
+   "prova": {
+    "instituicao": "Aliança Saúde (PUC-PR)",
+    "ano": 2023,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "PR",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-80-sms-macae-r1-acesso-direto-2021-q024",
+   "statement": "Os dilemas éticos fazem parte do cotidiano do médico e, hoje, sabe-se que o modelo principialista, baseados na autonomia, beneficiência, não-maleficência e justiça, são insuficientes para dirimir dúvidas em situações de alta complexibilidade moral. Sobre a bioética clínica marque a opção ERRADA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A bioética clínica diz respeito a todas as situações que exigem uma tomada de decisão, quer na prática médica, no cotidiano das demais profissões da saúde ou em situações particulares em comitês de ética."
+    },
+    {
+     "key": "b",
+     "text": "Na ética médica não se deve começar estabelecendo princípios, mas sim por estudo de casos concretos, tendo, por consequência, que toda tomada de decisão tem como partida a história clínica."
+    },
+    {
+     "key": "c",
+     "text": "A ética clínica pode ser resumida como a aplicação teórica dos princípios estabelecidos pela bioética fundamental, seja ela qual for (principialista, utilitária, etc)."
+    },
+    {
+     "key": "d",
+     "text": "Os problemas éticos consistem em conflitos de valores, que têm como suporte os fatos."
+    },
+    {
+     "key": "e",
+     "text": "A bioética torna-se disciplina médica à medida que analisa as dimensões morais do julgamento clínico."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SMS-Macaé R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Ética e Medicina Legal",
+    "tema": "Bioética"
+   },
+   "prova": {
+    "instituicao": "SMS-Macaé",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-105-uespi-r1-acesso-direto-2025-q050",
+   "statement": "O Ministério da Saúde divulgou, no dia 19 de agosto de 2024, a Portaria GM/MS no 5.201, que inclui novas doenças na Lista Nacional de Notificação Compulsória de doenças, agravos e eventos de saúde pública. Em consonância com essa portaria, um caso de dengue deve ser notificado:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Semanalmente à autoridade sanitaria."
+    },
+    {
+     "key": "b",
+     "text": "Imediatamente à autoridade sanitaria."
+    },
+    {
+     "key": "c",
+     "text": "Imediatamente, somente após a confirmação laboratorial."
+    },
+    {
+     "key": "d",
+     "text": "Imediatamente à autoridade sanitária, caso o paciente evolua para alta ou cura."
+    },
+    {
+     "key": "e",
+     "text": "Semanalmente à autoridade sanitária, somente após a confirmação laboratorial."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UESPI R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Vigilância em Saúde",
+    "tema": "Vigilância epidemiológica e notificação"
+   },
+   "prova": {
+    "instituicao": "UESPI",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-120-unitpac-araguaina-r1-acesso-direto-2025-q085",
+   "statement": "Um dos principais desafios enfrentados pelo SUS em termos de financiamento é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O subfinanciamento crônico que limita a capacidade de expansão e manutenção dos serviços de saúde."
+    },
+    {
+     "key": "b",
+     "text": "A sobrecarga causada pelo financia mento exclusivo de doações internacionais."
+    },
+    {
+     "key": "c",
+     "text": "O uso restrito de recursos apenas para a compra de novas tecnologias."
+    },
+    {
+     "key": "d",
+     "text": "O excesso de recursos financeiros dispo níveis sem planejamento adequado."
+    },
+    {
+     "key": "e",
+     "text": "A inexistência de fontes adicionais de financiamento."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UNITPAC Araguaína R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "Financiamento e gestão"
+   },
+   "prova": {
+    "instituicao": "UNITPAC Araguaína",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0783-001-ad-ns-posprelo-q089",
+   "statement": "Analise as seguintes assertivas em relação ao sofrimento psíquico: I. Estudos avaliando a saúde mental da população LGBTQIA+, negros e mulheres demonstram que esses indivíduos têm risco elevado para desenvolver sofrimento psíquico e transtornos mentais. II. Sofrimento psíquico em questões relacionadas à raça, gênero, indígenas e refugiados deve ser avaliado em serviços especializados. III. É fundamental manter-se alerta em situações de sofrimento mental, queixas somáticas inespecíficas e atrasos para consultas ou dificuldade de acesso diante do impacto dos papéis de gênero e da violência doméstica na saúde mental dos pacientes. Quais estão corretas?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Apenas I e II."
+    },
+    {
+     "key": "b",
+     "text": "Apenas I e III."
+    },
+    {
+     "key": "c",
+     "text": "Apenas II e III."
+    },
+    {
+     "key": "d",
+     "text": "I, II e III.\n783_AD_NS | 8/11/202315:20:36"
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "AMRIGS R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Violência na atenção primária"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": "FUNDATEC"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-4-unifesp-r-clinica-2017-q085",
+   "statement": "O intervalo de confiança sempre é calculável para qualquer parâmetro, se:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O tamanho da amostra tender ao infinito."
+    },
+    {
+     "key": "b",
+     "text": "O desvio-padrão for conhecido."
+    },
+    {
+     "key": "c",
+     "text": "A distribuição populacional for igual à normal."
+    },
+    {
+     "key": "d",
+     "text": "A média for diferente de zero."
+    },
+    {
+     "key": "e",
+     "text": "A amostra for probabilística."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "UNIFESP R Mais Clínica 2017",
+   "taxonomia": {
+    "especialidade": "Bioestatística",
+    "tema": "Intervalo de confiança e tamanho amostral"
+   },
+   "prova": {
+    "instituicao": "UNIFESP",
+    "ano": 2017,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0924-001-acesso-direto-pos-prelo-q093",
+   "statement": "Em um estudo de caso-controle, qual é o maior desafio para evitar o viés de seleção?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Garantir que o grupo controle seja representativo da população que deu origem aos casos."
+    },
+    {
+     "key": "b",
+     "text": "Selecionar controles de uma população com alta prevalência da doença."
+    },
+    {
+     "key": "c",
+     "text": "Utilizar apenas um único critério de exposição."
+    },
+    {
+     "key": "d",
+     "text": "Excluir participantes com exposição anterior ao desfecho.\n924_AD_NS | 24/10/2024 18:37:47"
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "AMRIGS R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Medidas de associação e vieses"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-87-sao-leopoldo-mandic-slmandic-r1-acesso-direto-2026-q064",
+   "statement": "A pirâmide populacional brasileira vem passando por mudanças significativas nas últimas décadas, refletindo o processo de transição demográfica. Entre as transformações observadas, destaca-se:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O aumento da base da pirâmide devido à alta taxa de natalidade persistente."
+    },
+    {
+     "key": "b",
+     "text": "A diminuição da proporção de idosos, resultando em uma população predominantemente jovem."
+    },
+    {
+     "key": "c",
+     "text": "O estreitamento da base e o alargamento do topo da pirâmide, indicando envelhecimento populacional."
+    },
+    {
+     "key": "d",
+     "text": "A estabilidade da estrutura etária, com pouca variação nas faixas etárias ao longo do tempo."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "São Leopoldo Mandic (SLMANDIC) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Transição demográfica e epidemiológica"
+   },
+   "prova": {
+    "instituicao": "São Leopoldo Mandic (SLMANDIC)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-41-ses-pb-r-cirurgia-2024-q034",
+   "statement": "Segundo boletim da Secretaria de Estado da Saúde da Paraíba sobre Vírus Respiratórios n. 14, publicado em 04/09/2023, foram notificados 95 óbitos por Síndrome Respiratória Aguda Grave (SRAG) no Estado da Paraíba, que tem uma população estimada (censo 2022) de 3.974.687 pessoas. Com essas informações, o serviço de saúde pode construir indicadores a respeito desse agravo. Considerando tais dados, assinale o indicador de saúde que poderá ser elaborado com os dados descritos:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Coeficiente de incidência."
+    },
+    {
+     "key": "b",
+     "text": "Coeficiente de prevalência."
+    },
+    {
+     "key": "c",
+     "text": "Coeficiente de morbidade geral."
+    },
+    {
+     "key": "d",
+     "text": "Coeficiente de Mortalidade específica."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "SES-PB R Mais Cirurgia 2024",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Medidas de frequência e indicadores de saúde"
+   },
+   "prova": {
+    "instituicao": "SES-PB",
+    "ano": 2024,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "PB",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-50-unitau-sp-r1-acesso-direto-2022-q072",
+   "statement": "A Rede de Atenção em Saúde é uma interessante proposta para organizar a assistência à saúde no SUS e, mesmo que ainda não tenha sido totalmente estruturada na prática, já tem mostrado bons resultados no sentido de organizar os fluxos de informação e de prestigiar a APS (Freitas, Araújo; 2018). FREITAS, Márcia Araújo S.de e ARAÚJO, Maria Rizoneide N. de. As Redes de Atenção à Saúde nos 30 anos do Sistema Único de Saúde: histórias, propostas e desafios. Revista Brasileira de Políticas Públicas, vol. 8, no. 3, p. 31, dez 2018. Considerando a temática citada, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Nas RAS, a concepção de hierarquia é substituída pela de poliarquia e o sistema organiza- se, então, sob a forma de uma rede vertical de atenção à saúde."
+    },
+    {
+     "key": "b",
+     "text": "Nas redes de atenção à saúde há uma hierarquia entre os diferentes pontos de atenção à saúde, em conformação de uma rede horizontal de pontos de atenção à saúde de distintas densidades tecnológicas e seus sistemas de apoio, sem ordem e sem grau de importância entre eles."
+    },
+    {
+     "key": "c",
+     "text": "Apesar da boa intenção, as RAS não são consideradas a melhor estratégia para o enfrentamento da fragmentação da atenção e dos problemas de saúde pública, haja vista os modelos de atenção serem diferentes, tanto para as condições crônicas, quanto para as condições agudas."
+    },
+    {
+     "key": "d",
+     "text": "A organização em redes foi concebida como uma resposta para a garantia do acesso e qualidade a toda população, por meio de oferta de serviços e adoção de mecanismos de referência."
+    },
+    {
+     "key": "e",
+     "text": "As RAS não oportunizam resultados sanitários e econômicos dos sistemas de atenção à saúde, por exemplo, na atenção às pessoas em cuidados paliativos, na avaliação de admissões inapropriadas, na saúde do idoso e na saúde mental."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UNITAU-SP R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "Redes de atenção"
+   },
+   "prova": {
+    "instituicao": "UNITAU-SP",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-91-santa-casa-de-sao-jose-do-rio-preto-scmsjrp-r1-acesso-direto-2026-q077",
+   "statement": "Durante uma consulta, o médico de família e comunidade percebeu que Dona Tereza, 68 anos, portadora de DPOC leve, estava mais triste e pouco aderente ao tratamento. Ao explorar o motivo, ela revela que sente culpa com relação aos filhos, pois teme ser um peso para a família. O profissional escuta atentamente, reconhece os sentimentos da paciente, valoriza suas percepções sobre a doença e, junto com ela, elabora um plano de cuidado que inclui contato com apoio familiar e atividades que ela deseja realizar. Essa abordagem exemplifica, predominantemente, qual dimensão do Método Clínico Centrado na Pessoa?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Explorar a experiência da doença (illness)."
+    },
+    {
+     "key": "b",
+     "text": "Entender a pessoa como um todo."
+    },
+    {
+     "key": "c",
+     "text": "Incorporar prevenção e promoção da saúde na consulta."
+    },
+    {
+     "key": "d",
+     "text": "Fortalecer a relação profissional-pessoa."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Santa Casa de São José do Rio Preto SCMSJRP R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Método clínico centrado na pessoa"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de São José do Rio Preto SCMSJRP",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-51-hospital-universitario-da-uel-r1-acesso-direto-2023-q059",
+   "statement": "No mês de julho de 2022, a Organização Mundial da Saúde declarou a Monkeypox como Emergência de Saúde Pública de Importância Internacional, indicando a necessidade de medidas para evitar a sua disseminação nos países. A respeito dessa infecção em crianças, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A antibioticoterapia está formalmente indicada a fim de evitar infecções bacterianas secundárias."
+    },
+    {
+     "key": "b",
+     "text": "A principal forma de transmissão é por meio da aspiração de gotículas eliminadas pelos pacientes infectados."
+    },
+    {
+     "key": "c",
+     "text": "As lesões de pele evoluem em estágios na sequência crostas, pústulas, vesículas, pápulas e máculas."
+    },
+    {
+     "key": "d",
+     "text": "Junto com as gestantes e os imunodeprimidos, as crianças fazem parte dos grupos mais vulneráveis."
+    },
+    {
+     "key": "e",
+     "text": "O exame mais indicado para a confirmação dos casos é a cultura do Monkeypox vírus das lesões de pele ou mucosas."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Hospital Universitário da UEL R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Vigilância em Saúde",
+    "tema": "Doenças emergentes e surtos"
+   },
+   "prova": {
+    "instituicao": "Hospital Universitário da UEL",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-26-hcmr-hospital-das-clinicas-dr-mario-ribeiro-r1-acesso-direto-2025-q063",
+   "statement": "A United States Preventive Services Task Force (USPSTF) utiliza um sistema de classificação para avaliar a força das recomendações de cuidados preventivos em saúde. O grau de recomendação é baseado na qualidade da evidência disponível e no equilíbrio entre os benefícios e danos das intervenções. Assinale a alternativa INCORRETA em relação ao grau de recomendação USPSTF:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A classificação “A” indica que a intervenção é recomendada, pois existe extrema certeza de que o benefício é substancial."
+    },
+    {
+     "key": "b",
+     "text": "A classificação “l” indica que a evidência é insuficiente."
+    },
+    {
+     "key": "c",
+     "text": "A classificação “C” significa que a intervenção não é recomendada, pois não traz benefício ou os danos superam os benefícios."
+    },
+    {
+     "key": "d",
+     "text": "A classificação “B” implica que a intervenção é recomendada, pois existe moderada certeza de que o benefício é substancial."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "HCMR Hospital das Clínicas Dr Mário Ribeiro R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Medicina baseada em evidências"
+   },
+   "prova": {
+    "instituicao": "HCMR Hospital das Clínicas Dr Mário Ribeiro",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-52-unirio-r1-acesso-direto-2018-q085",
+   "statement": "Sobre a Política Nacional de Promoção da Saúde (PNPS), instituída em 2006, pode-se afirmar que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A promoção da saúde pressupõe intervenções que busquem se antecipar a doenças e agravos, atuando sobre problemas específicos, de modo a alcançar indivíduos ou grupos em risco de adoecer."
+    },
+    {
+     "key": "b",
+     "text": "A Conferência de Alma-Ata constituiu-se em marco do desenvolvimento da promoção da saúde no mundo."
+    },
+    {
+     "key": "c",
+     "text": "A PNPS propõe incluir entre os seus objetivos a priorização de ações de saúde que visem ao controle do câncer cérvico-uterino, à redução da mortalidade infantil e da morbimortalidade por doenças crônicas."
+    },
+    {
+     "key": "d",
+     "text": "O conceito de saúde que sustenta as proposições da PNPS é o que entende a saúde como ausência de doença física, mental e/ou social."
+    },
+    {
+     "key": "e",
+     "text": "A promoção da alimentação saudável, da promoção da prática corporal/atividade física, a prevenção e controle do tabagismo e a prevenção da violência e o estímulo à cultura de paz estão entre as ações propostas pela PNPS."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "UNIRIO R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "Políticas nacionais de saúde"
+   },
+   "prova": {
+    "instituicao": "UNIRIO",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-38-ufes-r1-acesso-direto-2018-q090",
+   "statement": "A responsabilidade pela emissão da Comunicação de Acidente de Trabalho (CAT) em um primeiro momento é do (a):",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Vítima do acidente."
+    },
+    {
+     "key": "b",
+     "text": "Empresa."
+    },
+    {
+     "key": "c",
+     "text": "Médico assistente."
+    },
+    {
+     "key": "d",
+     "text": "Centro de Referência em Saúde do Trabalhador."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "UFES R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Saúde do Trabalhador",
+    "tema": "Legislação trabalhista e acidentes"
+   },
+   "prova": {
+    "instituicao": "UFES",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-87-sao-jose-dos-campos-hsjc-r1-acesso-direto-2020-q075",
+   "statement": "Considere como estatisticamente significativo um p <0,05. Um pesquisador estuda o efeito do medicamento Y sobre os níveis de colesterol. A redução média do colesterol total e seu intervalo de confiança de 95% dos pacientes que recebem placebo é de -10 mg/dL +/- 5 mg/dL. A alteração média do colesterol total dos pacientes recebendo o medicamento Y é de -20 mg/dL. O valor de p para o teste de placebo versus medicamento Y é <0,05. No entanto, a verdade é que, na realidade, o medicamento Y não afeta o colesterol total mais do que o placebo. Que tipo de erro estatístico ocorreu?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Tipo I."
+    },
+    {
+     "key": "b",
+     "text": "Tipo II."
+    },
+    {
+     "key": "c",
+     "text": "Viés de medição."
+    },
+    {
+     "key": "d",
+     "text": "Viés de seleção."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "São José dos Campos HSJC R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Bioestatística",
+    "tema": "Testes de hipótese e significância"
+   },
+   "prova": {
+    "instituicao": "São José dos Campos HSJC",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-85-ses-pe-r1-acesso-direto-2024-parte-1-q090",
+   "statement": "No processo histórico do movimento da Reforma Sanitária Brasileira, no final do século XVIII até as duas primeiras décadas do século XIX, quando as questões de saúde passaram a se constituir como um grave problema econômico para o Brasil, tendo as doenças infectocontagiosas que tomaram grandes proporções nos principais centros urbanos. Tivemos o seguinte modelo assistencial de saúde:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Médico privatista."
+    },
+    {
+     "key": "b",
+     "text": "Médico assistencial previdenciário."
+    },
+    {
+     "key": "c",
+     "text": "De Atenção Primária à Saúde."
+    },
+    {
+     "key": "d",
+     "text": "Sanitarista campanhista."
+    },
+    {
+     "key": "e",
+     "text": "Biomédico."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "SES-PE R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "História da saúde pública e marcos legais do SUS"
+   },
+   "prova": {
+    "instituicao": "SES-PE",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "PE",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-69-ses-pe-r1-acesso-direto-2020-parte-1-q096",
+   "statement": "O Termo de Consentimento Livre e Esclarecido (TCLE) é um instrumento fundamental nas pesquisas envolvendo seres humanos. A que princípio bioético o TCLE está diretamente associado?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Não Maleficência."
+    },
+    {
+     "key": "b",
+     "text": "Beneficência."
+    },
+    {
+     "key": "c",
+     "text": "Justiça Social."
+    },
+    {
+     "key": "d",
+     "text": "Autonomia."
+    },
+    {
+     "key": "e",
+     "text": "Liberdade."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "SES-PE R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Ética e Medicina Legal",
+    "tema": "Consentimento e autonomia do paciente"
+   },
+   "prova": {
+    "instituicao": "SES-PE",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "PE",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-105-univag-centro-universitario-de-varzea-grande-es-r1-acesso-direto-2026-q048",
+   "statement": "Paciente masculino, 36 anos, comparece à unidade básica para testagem rápida após exposição sexual desprotegida com parceiro desconhecido. Está assintomático. Qual conduta correta?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Realizar testagem rápida para HIV, sífilis e hepatites."
+    },
+    {
+     "key": "b",
+     "text": "Aguardar 3 meses para teste sorológico convencional."
+    },
+    {
+     "key": "c",
+     "text": "Solicitar carga viral diretamente."
+    },
+    {
+     "key": "d",
+     "text": "Encaminhar para hospital especializado sem testagem."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UNIVAG Centro Universitário de Várzea Grande (ES) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Estratégia Saúde da Família"
+   },
+   "prova": {
+    "instituicao": "UNIVAG Centro Universitário de Várzea Grande (ES)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-1-abc-r1-acesso-direto-2016-q100",
+   "statement": "Com o objetivo de promover e garantir a integridade física, psíquica e saúde dos trabalhadores, o Ministério do Trabalho, através das Normas Regulamentadoras (NR), estabelece diretrizes relativas à segurança e saúde no ambiente de trabalho. Assinale a alternativa correspondente à Norma que estabelece as medidas de proteção à segurança e à saúde dos trabalhadores dos serviços de saúde.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "NR18."
+    },
+    {
+     "key": "b",
+     "text": "NR22."
+    },
+    {
+     "key": "c",
+     "text": "NR32."
+    },
+    {
+     "key": "d",
+     "text": "NR36."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "ABC R1 Acesso Direto 2016",
+   "taxonomia": {
+    "especialidade": "Saúde do Trabalhador",
+    "tema": "Doenças relacionadas ao trabalho"
+   },
+   "prova": {
+    "instituicao": "ABC",
+    "ano": 2016,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-13-famema-r1-acesso-direto-2019-q015",
+   "statement": "Os dados informados na Declaração de Óbito alimentam as estatísticas nacionais e oficiais sobre o perfil de morte no Brasil, constituindo-se numa importante fonte de dados epidemiológicos. Nela, a “Causa Básica de Morte”:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É a afecção ou a lesão que sobreveio por último na sucessão de eventos que culminou com a morte."
+    },
+    {
+     "key": "b",
+     "text": "É a doença ou lesão que iniciou a cadeia de acontecimentos patológicos que conduziram diretamente à morte."
+    },
+    {
+     "key": "c",
+     "text": "Deve contemplar todos os diagnósticos que contribuíram para a ocorrência da morte."
+    },
+    {
+     "key": "d",
+     "text": "Deve ser preenchida por qualquer profissional de saúde que tenha acesso ao diagnóstico feito pelo médico responsável pela assistência ao falecido."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "FAMEMA R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Ética e Medicina Legal",
+    "tema": "Morte e declaração de óbito"
+   },
+   "prova": {
+    "instituicao": "FAMEMA",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-82-ses-go-r1-acesso-direto-2025-q056",
+   "statement": "O Número Necessário para Tratar (NNT), medida possível de ser calculada no estudo do tipo ensaio clínico:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É calculado pela fórmula: 1 - Redução absoluta do risco."
+    },
+    {
+     "key": "b",
+     "text": "Expressa o número de pacientes que devem ser tratados a fim de que um evento adverso adicional seja evitado."
+    },
+    {
+     "key": "c",
+     "text": "Apresenta excelente resultado quando o resultado é muito distante de 1, visto que um desfecho favorável ocorre em quase todo paciente que recebe a intervenção."
+    },
+    {
+     "key": "d",
+     "text": "Potencializa as hipóteses confirmadas pelo estudo experimental analítico conhecido como \"antes e após\"."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SES-GO R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Medidas de impacto e NNT"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-52-uerj-r1-acesso-direto-2019-q075",
+   "statement": "O ciclo de vida familiar é uma sequência de transformações na história do desenvolvimento da família. Cada família atravessa diferentes fases e cada nova etapa é um desafio para que a cada uma se reorganize e obtenha novamente o seu equilíbrio. Nesse sentido, o ciclo de vida familiar é usado para:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Prever, enquanto uma ferramenta de trabalho, as possíveis situações que serão enfrentadas pela família."
+    },
+    {
+     "key": "b",
+     "text": "Que a realização de uma consulta aconteça, favorecendo a sensibilidade emocional e conhecimento técnico do profissional."
+    },
+    {
+     "key": "c",
+     "text": "Que um plano da família com as informações médicas aconselhe, enfatize as questões em comum e realize as combinações necessárias."
+    },
+    {
+     "key": "d",
+     "text": "Solicitar que cada pessoa mostre seu ponto de vista, sendo importante ouvir a explicação sobre o problema a partir da percepção de cada uma."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UERJ R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Abordagem familiar e comunitária"
+   },
+   "prova": {
+    "instituicao": "UERJ",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-110-unifesp-r1-acesso-direto-2021-q057",
+   "statement": "No Brasil, entre 26 de fevereiro e 26 de abril de 2020, ocorreram 67.471 casos confirmados e 4.592 óbitos pela COVID-19. Considerando uma população de 212 milhões de habitantes, quais foram, respectivamente, as taxas de incidência, mortalidade e letalidade da doença no Brasil no período estudado?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "2,2/100.000 habitantes; 31,8/100 mil habitantes e 6,8%."
+    },
+    {
+     "key": "b",
+     "text": "31,8/100 mil habitantes; 6,8% e 2,2/100 mil habitantes."
+    },
+    {
+     "key": "c",
+     "text": "31,8/100 mil habitantes; 2,2/100 mil habitantes e 6,8%."
+    },
+    {
+     "key": "d",
+     "text": "2,2/100 mil habitantes; 6,8% e 31,8/100 mil habitantes."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UNIFESP R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Indicadores de mortalidade"
+   },
+   "prova": {
+    "instituicao": "UNIFESP",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-12-hospital-universitario-da-uel-r1-acesso-direto-2016-q090",
+   "statement": "Sobre o controle social e a saúde do trabalhador, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A participação do patronato dos serviços privados de saúde tem baixa relevância no controle social da saúde do trabalhador."
+    },
+    {
+     "key": "b",
+     "text": "A Rede Nacional de Saúde do Trabalhador (RENAST) foi implementada no Brasil sem qualquer participação da comunidade."
+    },
+    {
+     "key": "c",
+     "text": "As Conferências de Saúde do Trabalhador são momentos importantes de análise, avaliação e formulação da situação da saúde do trabalhador no país, desde a realidade municipal até a nacional."
+    },
+    {
+     "key": "d",
+     "text": "O controle social da saúde do trabalhador no SUS ocorre de forma indireta e apenas na Conferência Nacional de Saúde, realizada a cada 4 anos."
+    },
+    {
+     "key": "e",
+     "text": "Os usuários dos serviços de saúde participam do controle social da saúde do trabalhador somente nos conselhos locais de saúde."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Universitário da UEL R1 Acesso Direto 2016",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "Controle social"
+   },
+   "prova": {
+    "instituicao": "Hospital Universitário da UEL",
+    "ano": 2016,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-55-ufma-r1-acesso-direto-2019-q004",
+   "statement": "De acordo com o The Kalamazoo Consensus Statement, é essencial na comunicação médico paciente: I - O médico deverá incentivar o paciente a participar de decisões sobre tratamentos, ainda que ele ou ela não deseje isso. II - A discussão sobre os próximos passos de um tratamento é facultativa. Nos casos em que o paciente desejar saber possíveis desfechos, o médico deverá explicar prontamente. III - O médico deverá obter elucidação da história da doença do paciente enquanto orienta a entrevista através de um processo de raciocínio diagnóstico. IV - Esse consenso considera a relação médico- paciente como uma parceria e respeita a participação ativa dos pacientes na tomada de decisão. São verdadeiras as afirmativas:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "I e III"
+    },
+    {
+     "key": "b",
+     "text": "II e III"
+    },
+    {
+     "key": "c",
+     "text": "III e IV"
+    },
+    {
+     "key": "d",
+     "text": "II e IV"
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UFMA R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Relação médico-paciente"
+   },
+   "prova": {
+    "instituicao": "UFMA",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-39-hmtj-hospital-maternidade-therezinha-de-jesus-r1-acesso-direto-2024-q044",
+   "statement": "Marque a opção que explicita de maneira mais adequada o princípio da descentralização político-administrativa do SUS:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Cobertura em atenção básica para 100% da população, fluxos adequados entre os serviços de diferentes densidades tecnológicas, sistemas de regulação eficientes, profissionais comprometidos."
+    },
+    {
+     "key": "b",
+     "text": "Redistribuição de poder, repassando competências a instâncias decisórias que se localizarem mais próximo da população de referência."
+    },
+    {
+     "key": "c",
+     "text": "Redefinição das características da gestão pública de saúde, oferecendo a oportunidade de financiamento das ações para o nível municipal."
+    },
+    {
+     "key": "d",
+     "text": "Qualificação dos gestores municipais para que possam gerir os recursos transferidos pela União, mas com transferência das decisões políticas e administrativas para o nível Estadual."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "HMTJ Hospital Maternidade Therezinha de Jesus R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Sistema Único de Saúde",
+    "tema": "Descentralização e regionalização"
+   },
+   "prova": {
+    "instituicao": "HMTJ Hospital Maternidade Therezinha de Jesus",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-44-hospital-sta-rita-de-cassia-hsrc-es-r1-acesso-direto-2026-1764007363665-q042",
+   "statement": "Assinale a alternativa que apresenta a correta associação de complicações mais frequentes das pneumoconioses no trabalho, além da fibrose do parênquima pulmonar.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Silicose: tuberculose."
+    },
+    {
+     "key": "b",
+     "text": "Asbestose: bronquiectasias."
+    },
+    {
+     "key": "c",
+     "text": "Silicose: mesotelioma de pleura."
+    },
+    {
+     "key": "d",
+     "text": "Asbestose: hipertensão pulmonar."
+    },
+    {
+     "key": "e",
+     "text": "Silicose: asma brônquica."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Hospital Sta Rita de Cássia HSRC-ES R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Saúde do Trabalhador",
+    "tema": "Pneumoconioses"
+   },
+   "prova": {
+    "instituicao": "Hospital Sta Rita de Cássia HSRC-ES",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-29-hospital-municipal-dr-mario-gatti-r1-acesso-direto-2017-q093",
+   "statement": "Assinale a alternativa correta. O modelo de Dahlgren e Whitehead inclui os determinantes sociais de saúde dispostos em diferentes camadas, desde uma camada mais próxima dos determinantes individuais, como sexo e idade, até uma camada distal, onde se situam os macrodeterminantes, como por exemplo as condições culturais e ambientais gerais. Na camada imediatamente externa aos determinantes individuais, num limite entre estes e os determinantes sociais se situam:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Rede sociais e comunitárias."
+    },
+    {
+     "key": "b",
+     "text": "Fatores genéticos e hereditários."
+    },
+    {
+     "key": "c",
+     "text": "Estilo de vida dos indivíduos."
+    },
+    {
+     "key": "d",
+     "text": "Condições de vida e trabalho."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Municipal Dr Mário Gatti R1 Acesso Direto 2017",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Processo saúde-doença e causalidade"
+   },
+   "prova": {
+    "instituicao": "Hospital Municipal Dr Mário Gatti",
+    "ano": 2017,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-67-ses-go-r1-acesso-direto-2020-q045",
+   "statement": "Na bioestatística, valores de x que dividem uma série ordenada de dados em quatro grupos, cada um reunindo 25% das observações, são:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "As modas."
+    },
+    {
+     "key": "b",
+     "text": "As medianas."
+    },
+    {
+     "key": "c",
+     "text": "Os quartis."
+    },
+    {
+     "key": "d",
+     "text": "As somas dos postos."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SES-GO R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Bioestatística",
+    "tema": "Estatística descritiva e inferencial"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-13-instituto-benjamin-constant-ibc-r1-acesso-direto-2016-q088",
+   "statement": "O delineamento de pesquisa mais adequado para o estudo de incidência das doenças é o:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Estudo ecológico."
+    },
+    {
+     "key": "b",
+     "text": "Estudo de séries temporais."
+    },
+    {
+     "key": "c",
+     "text": "Estudo de caso-controle."
+    },
+    {
+     "key": "d",
+     "text": "Estudo de coorte."
+    },
+    {
+     "key": "e",
+     "text": "Ensaios clínicos."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Instituto Benjamin Constant (IBC) R1 Acesso Direto 2016",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Estudos epidemiológicos"
+   },
+   "prova": {
+    "instituicao": "Instituto Benjamin Constant (IBC)",
+    "ano": 2016,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-90-secretaria-municipal-de-saude-de-campo-grande-sms-r1-acesso-direto-2021-q026",
+   "statement": "Assinale a alternativa que melhor descreve as ações da prevenção quaternária, de acordo com a definição da WONCA (Organização Mundial de Médicos de Família):",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Remoção de fatores de risco que causam problemas de saúde."
+    },
+    {
+     "key": "b",
+     "text": "Detecção de pessoas em risco de hipermedicalização."
+    },
+    {
+     "key": "c",
+     "text": "Redução das complicações de uma doença."
+    },
+    {
+     "key": "d",
+     "text": "Provisão de cuidados paliativos adequados."
+    },
+    {
+     "key": "e",
+     "text": "Diagnóstico precoce de doenças ou problemas de saúde."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Secretaria Municipal de Saúde de Campo Grande (SMS-CG) R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Prevenção quaternária e rastreamento"
+   },
+   "prova": {
+    "instituicao": "Secretaria Municipal de Saúde de Campo Grande (SMS-CG)",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-109-ufcspa-r1-acesso-direto-2024-q004",
+   "statement": "Com relação aos testes diagnósticos múltiplos é CORRETO afirmar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Os testes em série geralmente são utilizados em situações clinicas em que não há necessidade de uma rápida avaliação."
+    },
+    {
+     "key": "b",
+     "text": "Os médicos geralmente solicitam testes em paralelo quando é necessária uma avaliação em nível de ambulatório e a condição clinica é estável."
+    },
+    {
+     "key": "c",
+     "text": "Múltiplos testes em paralelo geralmente aumentam a especificidade."
+    },
+    {
+     "key": "d",
+     "text": "Múltiplos testes em série geralmente aumentam a sensibilidade."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UFCSPA R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Testes diagnósticos"
+   },
+   "prova": {
+    "instituicao": "UFCSPA",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-1-abc-r1-acesso-direto-2026-q098",
+   "statement": "Mariana, 42 anos, é hipertensa e acompanha seu tratamento há 5 anos na mesma Unidade de Saúde da Família. Ao viajar para visitar familiares, apresentou uma crise hipertensiva e buscou atendimento em outra unidade, onde não conheciam seu histórico de saúde. Sobre os atributos da Atenção Primária à Saúde, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O fato de a paciente ter recebido assistência em outra unidade de saúde demonstra o atributo da integralidade, uma vez que foi acolhida em serviço distinto."
+    },
+    {
+     "key": "b",
+     "text": "O atendimento continuado de Mariana pela mesma equipe de saúde, ao longo dos anos, caracteriza o atributo da longitudinalidade."
+    },
+    {
+     "key": "c",
+     "text": "A necessidade de acessar cuidados em município diferente exemplifica o atributo de descentralização."
+    },
+    {
+     "key": "d",
+     "text": "O desconhecimento do histórico clínico de Mariana pela outra equipe demonstra falha no atributo da universalidade, que garante a cobertura para toda a população."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "ABC R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Atributos da APS"
+   },
+   "prova": {
+    "instituicao": "ABC",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-10-ghc-rs-r-clinica-2023-q011",
+   "statement": "Com relação ao sigilo profissional médico, assinale a alternativa correta. O médico deverá preservar o sigilo profissional nas seguintes situações, exceto:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Em relação aos pais de menor de idade."
+    },
+    {
+     "key": "b",
+     "text": "No fornecimento de informações a seguradoras, adicionais ao constante na declaração de óbito."
+    },
+    {
+     "key": "c",
+     "text": "Ao abordar aspectos de pacientes já de conhecimento público."
+    },
+    {
+     "key": "d",
+     "text": "Quando se tratar de recusa em revelar doença sexualmente transmissível a parceiro sexual."
+    },
+    {
+     "key": "e",
+     "text": "Na referência a casos identificáveis desde que com a anuência por escrito do paciente."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "GHC-RS R Mais Clínica 2023",
+   "taxonomia": {
+    "especialidade": "Ética e Medicina Legal",
+    "tema": "Sigilo médico e prontuário"
+   },
+   "prova": {
+    "instituicao": "GHC-RS",
+    "ano": 2023,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "RS",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-27-hmasp-r1-acesso-direto-2023-q088",
+   "statement": "Sobre os elementos de uma revisão sistemática, bem como etapas e considerações metodológicas, podemos afirmar, exceto:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Constitui uma etapa: identificar as razoes para as diferenças entre os estudos (hetereogeneidade), quando houver"
+    },
+    {
+     "key": "b",
+     "text": "Na etapa de agrupamento, pelo menos dois revisores são necessários para confirmar a consistência do processo de seleção."
+    },
+    {
+     "key": "c",
+     "text": "Constitui uma etapa: descrever as características e o risco de viés de cada estudo"
+    },
+    {
+     "key": "d",
+     "text": "Constitui uma etapa: definir uma questão específica"
+    },
+    {
+     "key": "e",
+     "text": "O formato PICO organiza a questão"
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "HMASP R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Epidemiologia",
+    "tema": "Revisão sistemática e metanálise"
+   },
+   "prova": {
+    "instituicao": "HMASP",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-66-scmbh-r1-acesso-direto-2021-q061",
+   "statement": "“Um conjunto de condutas / ações / medidas, de caráter clínico ou não, propostas para dialogar com as necessidades de saúde de um sujeito individual ou coletivo, geralmente em situações mais complexas, construídas a partir da discussão de uma equipe multidisciplinar” é a definição de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Projeto terapêutico singular."
+    },
+    {
+     "key": "b",
+     "text": "Apoio matricial."
+    },
+    {
+     "key": "c",
+     "text": "Equipes de referência."
+    },
+    {
+     "key": "d",
+     "text": "Clínica ampliada."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "SCMBH R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Atenção Primária e Medicina de Família",
+    "tema": "Projeto terapêutico singular"
+   },
+   "prova": {
+    "instituicao": "SCMBH",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  }
+ ]
+}

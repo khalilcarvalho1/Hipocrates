@@ -1,80 +1,65 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { AuthProvider }       from '@/contexts/AuthContext'
-import { StudyProvider }      from '@/contexts/StudyContext'
-import { useAuthContext }     from '@/contexts/AuthContext'
-import { AppShell }           from '@/components/layout/AppShell'
-import { ProtectedRoute }     from '@/components/common/ProtectedRoute'
+import { ReactNode, Suspense, lazy } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
+import { AuthProvider, useAuthContext } from '@/contexts/AuthContext'
+import { StoreProvider } from '@/lib/store'
+import { ToastProvider, Empty, Loading } from '@/ui/kit'
+import { Shell } from '@/ui/Shell'
+import { InicioPage } from '@/app/InicioPage'
+import { BancoPage } from '@/app/BancoPage'
+import { ResolverPage } from '@/app/ResolverPage'
+import { ListasPage } from '@/app/ListasPage'
+import { SimuladoPage } from '@/app/SimuladoPage'
+import { CadernoPage } from '@/app/CadernoPage'
+import { FlashcardsPage } from '@/app/FlashcardsPage'
+const DesempenhoPage = lazy(() => import('@/app/DesempenhoPage').then(m => ({ default: m.DesempenhoPage })))
+import { CadastroPage, EsqueciSenhaPage, LoginPage, NovaSenhaPage } from '@/app/AuthPages'
 
-import { HomePage }           from '@/pages/HomePage'
-import { BancoPage }          from '@/pages/BancoPage'
-import { FlashcardsPage }     from '@/pages/FlashcardsPage'
-import { SimuladoPage }       from '@/pages/SimuladoPage'
-import { AulasPage }          from '@/pages/AulasPage'
-import { AulaDetailPage }     from '@/pages/AulaDetailPage'
-import { CasosPage }          from '@/pages/CasosPage'
-import { DiretrizesPage }     from '@/pages/DiretrizesPage'
-import { DiretrizDetailPage } from '@/pages/DiretrizDetailPage'
-import { RankingPage }        from '@/pages/RankingPage'
-import { DashboardPage }      from '@/pages/DashboardPage'
-import { SobrePage }          from '@/pages/SobrePage'
-import { AdminPage }          from '@/pages/AdminPage'
-import { NotFoundPage }       from '@/pages/NotFoundPage'
-import { LoginPage }          from '@/pages/auth/LoginPage'
-import { RegisterPage }       from '@/pages/auth/RegisterPage'
-import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
-import { ResetPasswordPage }  from '@/pages/auth/ResetPasswordPage'
-
-import { AreasListPage }      from '@/pages/AreasListPage'
-import { AreaDetailPage }     from '@/pages/AreaDetailPage'
-import { TemaDetailPage }     from '@/pages/TemaDetailPage'
-import { RevisaoErrosPage }   from '@/pages/RevisaoErrosPage'
-
-function StudyProviderWithAuth({ children }: { children: React.ReactNode }) {
+function StoreDoUsuario({ children }: { children: ReactNode }) {
   const { user } = useAuthContext()
-  return <StudyProvider user={user}>{children}</StudyProvider>
+  return <StoreProvider userId={user?.id ?? null}>{children}</StoreProvider>
 }
 
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <StudyProviderWithAuth>
-          <Routes>
-            <Route path="/login"           element={<LoginPage />} />
-            <Route path="/register"        element={<RegisterPage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route path="/reset-password"  element={<ResetPasswordPage />} />
+        <StoreDoUsuario>
+          <ToastProvider>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/cadastro" element={<CadastroPage />} />
+              <Route path="/esqueci-a-senha" element={<EsqueciSenhaPage />} />
+              <Route path="/reset-password" element={<NovaSenhaPage />} />
+              {/* endereços antigos da LAMMI */}
+              <Route path="/register" element={<Navigate to="/cadastro" replace />} />
+              <Route path="/forgot-password" element={<Navigate to="/esqueci-a-senha" replace />} />
 
-            <Route element={<AppShell />}>
-              <Route path="/"            element={<HomePage />} />
-
-              <Route path="/areas"                        element={<AreasListPage />} />
-              <Route path="/areas/:areaId"                element={<AreaDetailPage />} />
-              <Route path="/areas/:areaId/temas/:temaId"  element={<TemaDetailPage />} />
-
-              <Route path="/banco"          element={<BancoPage />} />
-              <Route path="/flashcards"     element={<FlashcardsPage />} />
-              <Route path="/simulado"       element={<SimuladoPage />} />
-              <Route path="/aulas"          element={<AulasPage />} />
-              <Route path="/aulas/:id"      element={<AulaDetailPage />} />
-              <Route path="/casos"          element={<CasosPage />} />
-              <Route path="/diretrizes"     element={<DiretrizesPage />} />
-              <Route path="/diretrizes/:id" element={<DiretrizDetailPage />} />
-              <Route path="/ranking"        element={<RankingPage />} />
-              <Route path="/dashboard"      element={<DashboardPage />} />
-              <Route path="/sobre"          element={<SobrePage />} />
-              <Route path="/revisao-erros"  element={<RevisaoErrosPage />} />
-
-              <Route element={<ProtectedRoute adminOnly />}>
-                <Route path="/admin" element={<AdminPage />} />
+              <Route element={<Shell />}>
+                <Route path="/" element={<InicioPage />} />
+                <Route path="/questoes" element={<BancoPage />} />
+                <Route path="/questoes/resolver" element={<ResolverWrap />} />
+                <Route path="/listas" element={<ListasPage />} />
+                <Route path="/listas/:id" element={<ResolverPage key="lista" modo="lista" />} />
+                <Route path="/simulados/:id" element={<SimuladoPage />} />
+                <Route path="/caderno-de-erros" element={<CadernoPage />} />
+                <Route path="/caderno-de-erros/revisar" element={<ResolverPage key="caderno" modo="caderno" />} />
+                <Route path="/flashcards" element={<FlashcardsPage />} />
+                <Route path="/desempenho" element={<Suspense fallback={<div className="page"><Loading /></div>}><DesempenhoPage /></Suspense>} />
+                <Route path="/banco" element={<Navigate to="/questoes" replace />} />
+                <Route path="/dashboard" element={<Navigate to="/desempenho" replace />} />
+                <Route path="/revisao-erros" element={<Navigate to="/caderno-de-erros" replace />} />
+                <Route path="*" element={<div className="page"><Empty title="Página não encontrada" text="O endereço pode ter mudado." /></div>} />
               </Route>
-
-              <Route path="/404" element={<NotFoundPage />} />
-              <Route path="*"    element={<Navigate to="/404" replace />} />
-            </Route>
-          </Routes>
-        </StudyProviderWithAuth>
+            </Routes>
+          </ToastProvider>
+        </StoreDoUsuario>
       </AuthProvider>
     </BrowserRouter>
   )
+}
+
+function ResolverWrap() {
+  const [sp] = useSearchParams()
+  const ids = sp.get('ids')
+  return ids ? <ResolverPage key={`ids-${ids.slice(0, 40)}`} modo="ids" /> : <ResolverPage key="filtro" modo="filtro" />
 }

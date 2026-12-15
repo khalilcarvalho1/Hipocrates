@@ -1,0 +1,82 @@
+arquivo,theme,especialidade,tema
+cardiologia/angina-estavel,*,Cardiologia,Doença arterial coronariana crônica
+cardiologia/sca,*,Cardiologia,Síndromes coronarianas agudas
+cardiologia/arritmias,*,Cardiologia,Arritmias e ECG
+cardiologia/bradiarritmias,*,Cardiologia,Arritmias e ECG
+cardiologia/cardiomiopatias,*,Cardiologia,Miocardiopatias e miocardites
+cardiologia/miocardites,*,Cardiologia,Miocardiopatias e miocardites
+cardiologia/pericardites,*,Cardiologia,Pericardiopatias
+cardiologia/tamponamento,*,Cardiologia,Pericardiopatias
+cardiologia/cardiopatias-congenitas,*,Cardiologia Pediátrica,Cardiopatias congênitas
+cardiologia/has,*,Cardiologia,Hipertensão arterial
+cardiologia/insuficiencia-cardiaca,*,Cardiologia,Insuficiência cardíaca
+cardiologia/semiologia,*,Cardiologia,Semiologia cardiovascular
+cardiologia/valvopatias,*,Cardiologia,Valvopatias
+endocrinologia/cetoacidose,*,Endocrinologia,Emergências hiperglicêmicas e hipoglicemia
+endocrinologia/hipoglicemia,*,Endocrinologia,Emergências hiperglicêmicas e hipoglicemia
+endocrinologia/complicacoes-cronicas,*,Endocrinologia,Diabetes mellitus
+endocrinologia/diagnostico-classificacao,*,Endocrinologia,Diabetes mellitus
+endocrinologia/tratamento,*,Endocrinologia,Diabetes mellitus
+endocrinologia/diabetes-insipidus,*,Endocrinologia,Hipófise
+endocrinologia/hipofise,*,Endocrinologia,Hipófise
+gastroenterologia/acalasia,*,Gastroenterologia,Doença do refluxo e esôfago
+gastroenterologia/drge,*,Gastroenterologia,Doença do refluxo e esôfago
+gastroenterologia/crohn,*,Gastroenterologia,Doenças inflamatórias intestinais
+gastroenterologia/retocolite,*,Gastroenterologia,Doenças inflamatórias intestinais
+gastroenterologia/doenca-celiaca,*,Gastroenterologia,Diarreias e má absorção
+gastroenterologia/sindromes-disabsortivas,*,Gastroenterologia,Diarreias e má absorção
+gastroenterologia/hemorragia-digestiva,*,Gastroenterologia,Hemorragia digestiva
+gastroenterologia/hemorragia-digestiva-baixa,*,Gastroenterologia,Hemorragia digestiva
+gastroenterologia/hepatites,*,Hepatologia,Hepatites virais
+gastroenterologia/hipertensao-portal,*,Hepatologia,Cirrose e complicações
+gastroenterologia/pancreatite,*,Gastroenterologia,Pancreatites
+gastroenterologia/ulcera-peptica,dup_hda,Gastroenterologia,Hemorragia digestiva
+gastroenterologia/ulcera-peptica,*,Gastroenterologia,"Dispepsia, H. pylori e úlcera"
+infectologia/antibioticoterapia,*,Infectologia,Antimicrobianos
+infectologia/dengue,*,Infectologia,Arboviroses
+infectologia/zika,*,Infectologia,Arboviroses
+infectologia/sepse,*,Infectologia,Sepse
+medicina-intensiva/choques,*,Medicina de Emergência e Terapia Intensiva,Choque
+medicina-militar/trauma-toracico,*,Cirurgia Geral e Trauma,Trauma torácico
+obstetricia/aloimunizacao,*,Obstetrícia Patológica,Aloimunização materno-fetal
+obstetricia/restricao-crescimento-fetal,*,Obstetrícia Patológica,Restrição de crescimento fetal
+obstetricia/dheg,*,Obstetrícia Patológica,Síndromes hipertensivas na gestação
+obstetricia/hemorragia-pos-parto,*,Obstetrícia Patológica,Hemorragia pós-parto
+obstetricia/infeccoes-congenitas,*,Obstetrícia Patológica,Infecções na gestação
+obstetricia/sifilis,*,Obstetrícia Patológica,Infecções na gestação
+obstetricia/parto,par_cesarea,Obstetrícia Patológica,Cesárea
+obstetricia/parto,*,Obstetrícia Fisiológica,Assistência ao parto
+obstetricia/pre-natal,*,Obstetrícia Fisiológica,Pré-natal
+obstetricia/rotura-prematura-membranas,*,Obstetrícia Patológica,Trabalho de parto prematuro e rotura de membranas
+ortopedia/trauma-ortopedico,*,Ortopedia e Traumatologia,Fraturas e luxações
+pediatria/aleitamento,*,Puericultura,Aleitamento materno
+pediatria/alimentacao-complementar,*,Puericultura,Alimentação complementar
+pediatria/alergia-alimentar,*,Gastroenterologia e Nutrição Pediátrica,Doença celíaca e alergia alimentar
+pediatria/bronquiolite,*,Pneumologia Pediátrica,Bronquiolite
+pediatria/choque-pediatrico,*,Emergências Pediátricas,Choque pediátrico
+pediatria/crescimento,*,Puericultura,Crescimento
+pediatria/desenvolvimento,*,Puericultura,Desenvolvimento
+pediatria/disturbios-respiratorios-neonatais,*,Neonatologia,Distúrbios respiratórios do recém-nascido
+pediatria/doencas-exantematicas,*,Infectologia Pediátrica,Doenças exantemáticas
+pediatria/hebiatria,*,Adolescência,Saúde do adolescente
+pediatria/infeccoes-congenitas,*,Neonatologia,Infecções congênitas e sepse neonatal
+pediatria/reanimacao-neonatal,*,Neonatologia,Reanimação neonatal
+pediatria/vacinacao,*,Puericultura,Imunizações
+pneumologia/doencas-intersticiais,*,Pneumologia,Doenças pulmonares intersticiais
+pneumologia/espirometria,*,Pneumologia,Provas de função pulmonar
+pneumologia/insuficiencia-respiratoria,*,Pneumologia,Insuficiência respiratória e ventilação
+pneumologia/pneumotorax,*,Pneumologia,Pneumotórax espontâneo
+pneumologia/dpoc,*,Pneumologia,DPOC
+pneumologia/pneumonias,*,Pneumologia,Pneumonias
+pneumologia/tep,*,Pneumologia,Tromboembolismo pulmonar
+pneumologia/tuberculose,*,Pneumologia,Tuberculose
+psiquiatria/bipolar,*,Psiquiatria,Transtornos depressivos e bipolar
+psiquiatria/depressao,*,Psiquiatria,Transtornos depressivos e bipolar
+psiquiatria/esquizofrenia,*,Psiquiatria,Psicoses
+psiquiatria/personalidade,*,Psiquiatria,Transtornos de personalidade
+psiquiatria/semiologia-psiquiatrica,*,Psiquiatria,Exame do estado mental
+psiquiatria/somatoformes,*,Psiquiatria,Transtornos somatoformes
+psiquiatria/suicidio,*,Psiquiatria,Urgências psiquiátricas e risco de suicídio
+psiquiatria/tept,*,Psiquiatria,Estresse pós-traumático e transtornos de adaptação
+psiquiatria/toc,*,Psiquiatria,Transtorno obsessivo-compulsivo
+psiquiatria/transtornos-alimentares,*,Psiquiatria,Transtornos alimentares

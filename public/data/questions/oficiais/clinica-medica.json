@@ -1,0 +1,1528 @@
+{
+ "questions": [
+  {
+   "id": "of-12-centro-medico-de-campinas-cmc-r1-acesso-direto-2025-q001",
+   "statement": "Um paciente de 65 anos, tabagista há 40 anos, apresenta tosse persistente há 6 meses, associada a perda de peso e dispneia progressiva. No exame físico, observam-se estertores finos em bases pulmonares. A tomografia computadorizada do tórax revela opacidades em vidro fosco e espessamento septal. Considerando o histórico e os achados, qual o diagnóstico mais provável?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Pneumonia intersticial usual."
+    },
+    {
+     "key": "b",
+     "text": "Tuberculose pulmonar."
+    },
+    {
+     "key": "c",
+     "text": "Fibrose pulmonar idiopática."
+    },
+    {
+     "key": "d",
+     "text": "Carcinoma broncogênico."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Centro Médico de Campinas (CMC) R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Pneumologia",
+    "tema": "Doenças pulmonares intersticiais"
+   },
+   "prova": {
+    "instituicao": "Centro Médico de Campinas (CMC)",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-128-universidade-estadual-do-maranhao-uema-r1-acesso-direto-2023-q035",
+   "statement": "No contexto da hipertensão intracraniana, os seguintes sinais compõem a Tríade de Cushing:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Bradipneia - bradicardia - hipertensão arterial."
+    },
+    {
+     "key": "b",
+     "text": "Taquipneia - taquicardia - hipotensão arterial."
+    },
+    {
+     "key": "c",
+     "text": "Bradipneia - taquicardia - hipertensão arterial."
+    },
+    {
+     "key": "d",
+     "text": "Taquipneia - bradicardia - hipotensão arterial."
+    },
+    {
+     "key": "e",
+     "text": "Taquipneia - bradicardia - hipertensão arterial."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Universidade Estadual do Maranhão UEMA R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Neurologia",
+    "tema": "Hipertensão intracraniana"
+   },
+   "prova": {
+    "instituicao": "Universidade Estadual do Maranhão UEMA",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-26-hospital-evangelico-vila-velha-hevv-r-clinica-2021-parte-1-q021",
+   "statement": "Em relação ao delirium em pacientes hospitalizados, assinale a alternativa INCORRETA.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A idade e a disfunção cognitiva prévia são fatores de risco para sua ocorrência."
+    },
+    {
+     "key": "b",
+     "text": "Os diazepínicos são a droga de escolha para o tratamento da fase aguda."
+    },
+    {
+     "key": "c",
+     "text": "Tratamento ineficaz da dor não tem relação com a ocorrência de delirium."
+    },
+    {
+     "key": "d",
+     "text": "Os pacientes com delirium hipoativo podem ter o seu diagnóstico despercebido."
+    },
+    {
+     "key": "e",
+     "text": "As consequências dos episódios de delirium podem permanecer por anos."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Evangélico Vila Velha (HEVV) R Mais Clínica 2021",
+   "taxonomia": {
+    "especialidade": "Geriatria",
+    "tema": "Delirium no idoso"
+   },
+   "prova": {
+    "instituicao": "Hospital Evangélico Vila Velha (HEVV)",
+    "ano": 2021,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-40-hospital-naval-marcilio-dias-hnmd-r1-acesso-direto-2025-q014",
+   "statement": "Qual a causa mais comum de Hemorragia Subaracnoidea, excluindo-se o traumatismo intracraniano?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Malformação arteriovenosa."
+    },
+    {
+     "key": "b",
+     "text": "Fístula arteriovenosa dural."
+    },
+    {
+     "key": "c",
+     "text": "Ruptura de aneurisma sacular."
+    },
+    {
+     "key": "d",
+     "text": "Causa idiopática."
+    },
+    {
+     "key": "e",
+     "text": "Fístula arteriovenosa subdural."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Naval Marcilio Dias (HNMD) R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Neurologia",
+    "tema": "Acidente vascular cerebral"
+   },
+   "prova": {
+    "instituicao": "Hospital Naval Marcilio Dias (HNMD)",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-25-ses-rj-r1-acesso-direto-2018-q037",
+   "statement": "Paciente obeso mórbido apresentou pancreatite aguda leve após libação alcoólica. A tomografia computadorizada de abdômen evidenciou um incidentaloma de adrenal direita de 3 cm. Considerando a prevalência dessas lesões em adrenal sem sinais de malignidade, é mais provável que esse paciente possua na adrenal direita um:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Adenoma não funcionante."
+    },
+    {
+     "key": "b",
+     "text": "Feocromocitoma."
+    },
+    {
+     "key": "c",
+     "text": "Aldesteronoma."
+    },
+    {
+     "key": "d",
+     "text": "Mielolipoma."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "SES-RJ R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Endocrinologia",
+    "tema": "Adrenal"
+   },
+   "prova": {
+    "instituicao": "SES-RJ",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "RJ",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-18-hospital-angelina-caron-hac-pr-r-clinica-2025-q040",
+   "statement": "Dona Maria, 78 anos, viúva, reside sozinha e é acompanhada pela Unidade Básica de Saúde local. Nos últimos seis meses, seus familiares notaram perda de peso não intencional, diminuição da força muscular e maior dificuldade para realizar atividades cotidianas, como preparar refeições e cuidar da higiene pessoal. Relata cansaço constante e episódios de desequilíbrio ao caminhar, resultando em uma queda recente sem lesões graves. Ao exame físico, observa-se redução da massa muscular e marcha instável. Qual das seguintes alternativas melhor descreve a classificação do grau de fragilidade de Dona Maria e as principais complicações a serem prevenidas?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Sua classificação é de idosa robusta, pois mantém sua independência em atividades básicas, mas necessita de suplementação nutricional para prevenir sarcopenia."
+    },
+    {
+     "key": "b",
+     "text": "Dona Maria apresenta sarcopenia leve, sendo indicada apenas avaliação nutricional para prevenir progressão da fragilidade."
+    },
+    {
+     "key": "c",
+     "text": "Paciente está em pré-fragilidade, caracterizada pela presença de um único critério (perda de peso), e deve ser orientada para reabilitação funcional visando prevenir dependência funcional."
+    },
+    {
+     "key": "d",
+     "text": "Dona Maria é classificada como idosa frágil grave, e a melhor conduta é o encaminhamento para institucionalização de longa permanência, a fim de manter cuidado especializado e evitar complicações maiores."
+    },
+    {
+     "key": "e",
+     "text": "Paciente com fragilidade moderada, evidenciada por múltiplos critérios (perda de peso, diminuição da força muscular e desequilíbrio) e está em risco elevado de quedas, hospitalizações e morte."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Hospital Angelina Caron (HAC-PR) R Mais Clínica 2025",
+   "taxonomia": {
+    "especialidade": "Geriatria",
+    "tema": "Síndromes geriátricas"
+   },
+   "prova": {
+    "instituicao": "Hospital Angelina Caron (HAC-PR)",
+    "ano": 2025,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "PR",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-38-ses-go-r-clinica-2022-q045",
+   "statement": "A Poliarterite Nodosa (PAN) é uma vasculite necrosante sistêmica que acomete vasos de médio calibre. Dentre os critérios classificatórios propostos pelo Colégio Americano de Reumatologia (1990), inclui-se a infecção pelo vírus da:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Mononucleose."
+    },
+    {
+     "key": "b",
+     "text": "Hepatite B."
+    },
+    {
+     "key": "c",
+     "text": "Imunodeficiência humana."
+    },
+    {
+     "key": "d",
+     "text": "Hepatite C."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SES-GO R Mais Clínica 2022",
+   "taxonomia": {
+    "especialidade": "Reumatologia",
+    "tema": "Vasculites"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2022,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-43-hospital-oftalmologico-brasilia-hob-df-r1-acesso-direto-2025-q015",
+   "statement": "A Síndrome do Intestino Irritável (SII) é um distúrbio funcional do trato gastrointestinal que impacta significativamente a qualidade de vida dos pacientes. A característica CORRETA é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A dor abdominal está frequentemente associada à anorexia e desnutrição."
+    },
+    {
+     "key": "b",
+     "text": "A dor abdominal costuma piorar com alimentação e estresse."
+    },
+    {
+     "key": "c",
+     "text": "A dor abdominal raramente melhora com a eliminação de fezes."
+    },
+    {
+     "key": "d",
+     "text": "A dor abdominal geralmente acorda o paciente durante o sono."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Oftalmológico Brasília (HOB-DF) R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Gastroenterologia",
+    "tema": "Síndrome do intestino irritável e distúrbios funcionais"
+   },
+   "prova": {
+    "instituicao": "Hospital Oftalmológico Brasília (HOB-DF)",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "DF",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-9-famema-r-clinica-2020-q055",
+   "statement": "Homem, 66 anos, com antecedente de diabetes tipo 2 e hipertensão arterial sistêmica, procura atendimento médico com queixa de visão dupla. Exame físico: estrabismo convergente à direita, sem alterações pupilares. Não foram observados outros déficits motores, sensitivos ou comprometimento de pares cranianos. Não apresenta melhora com o repouso ou sinais de fadigabilidade. Foi realizada tomografia de crânio que apenas revelou sinais discretos de microangiopatia. O diagnóstico mais provável é de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Miastenia gravis."
+    },
+    {
+     "key": "b",
+     "text": "Mononeuropatia craniana."
+    },
+    {
+     "key": "c",
+     "text": "Infarto lacunar."
+    },
+    {
+     "key": "d",
+     "text": "Parkinson."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "FAMEMA R Mais Clínica 2020",
+   "taxonomia": {
+    "especialidade": "Neurologia",
+    "tema": "Semiologia neurológica e topografia de lesões"
+   },
+   "prova": {
+    "instituicao": "FAMEMA",
+    "ano": 2020,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-7-enare-r-cirurgia-2023-q041",
+   "statement": "Dentre as malformações vasculares do estômago, são causas de hemorragia digestiva alta, EXCETO",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Lesão de Dieulafoy."
+    },
+    {
+     "key": "b",
+     "text": "Watermelon stomach."
+    },
+    {
+     "key": "c",
+     "text": "Síndrome de Osler-Weber-Rendu."
+    },
+    {
+     "key": "d",
+     "text": "Síndrome blue rubber bleb nevus."
+    },
+    {
+     "key": "e",
+     "text": "Lesão de Mallory-Weiss."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "ENARE R Mais Cirurgia 2023",
+   "taxonomia": {
+    "especialidade": "Gastroenterologia",
+    "tema": "Hemorragia digestiva"
+   },
+   "prova": {
+    "instituicao": "ENARE",
+    "ano": 2023,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-62-unicamp-r-cirurgia-2023-q017",
+   "statement": "No melanoma cutâneo os níveis de invasão de Breslow podem determinar a indicação da pesquisa do linfonodo sentinela (LSN). Em quais situações anatomopatológicas, na presença de melanoma com Breslow medida inferior a 1mm, é indicada a pesquisa do LSN?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Índice mitótico de 1 a 2 mitoses por cm2."
+    },
+    {
+     "key": "b",
+     "text": "Presença de regressão."
+    },
+    {
+     "key": "c",
+     "text": "Presença de ulceração."
+    },
+    {
+     "key": "d",
+     "text": "Paciente jovem."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UNICAMP R Mais Cirurgia 2023",
+   "taxonomia": {
+    "especialidade": "Dermatologia",
+    "tema": "Câncer de pele"
+   },
+   "prova": {
+    "instituicao": "UNICAMP",
+    "ano": 2023,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-11-hc-go-r-clinica-2022-q018",
+   "statement": "Se constituem em opções terapêuticas eficazes para a colite pelo Clostridium difficile:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Ciprofloxacina e metronidazol."
+    },
+    {
+     "key": "b",
+     "text": "Ceftriaxona e ciprofloxacina."
+    },
+    {
+     "key": "c",
+     "text": "Imipenem/cilastatina e ceftriaxona."
+    },
+    {
+     "key": "d",
+     "text": "Metronidazol e vancomicina."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "HC-GO R Mais Clínica 2022",
+   "taxonomia": {
+    "especialidade": "Gastroenterologia",
+    "tema": "Diarreias e má absorção"
+   },
+   "prova": {
+    "instituicao": "HC-GO",
+    "ano": 2022,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-5-einstein-r-clinica-2020-q049",
+   "statement": "A doença de Crohn apresenta alterações características, como:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A inflamação da parede intestinal acomete todas as suas camadas, ou seja, é transmural."
+    },
+    {
+     "key": "b",
+     "text": "A inflamação acomete sempre o intestino delgado, preferencialmente o íleo, e o cólon."
+    },
+    {
+     "key": "c",
+     "text": "Acometimento do reto e da região perianal ocorre em cerca de 90% dos casos."
+    },
+    {
+     "key": "d",
+     "text": "A inflamação na parede intestinal é contínua, não poupando nenhuma parte da parede na área afetada."
+    },
+    {
+     "key": "e",
+     "text": "Em cerca de 10% apenas o íleo está acometido."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Einstein R Mais Clínica 2020",
+   "taxonomia": {
+    "especialidade": "Gastroenterologia",
+    "tema": "Doenças inflamatórias intestinais"
+   },
+   "prova": {
+    "instituicao": "Einstein",
+    "ano": 2020,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-71-hospital-municipal-dr-mario-gatti-r1-acesso-direto-2022-q041",
+   "statement": "O tratamento específico da Síndrome de Guillain-Barré (SGB) visa primordialmente a acelerar o processo de recuperação:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Diminuindo as complicações associadas à fase aguda e reduzindo os déficits neurológicos residuais em longo prazo, e inclui o uso de plasmaférese e imunoglobulina humana intravenosa (IgIV)."
+    },
+    {
+     "key": "b",
+     "text": "Diminuindo as complicações associadas à fase aguda e não reduzindo os déficits neurológicos residuais em longo prazo, e inclui o uso de plasmaférese e imunoglobulina humana intravenosa (IgIV)."
+    },
+    {
+     "key": "c",
+     "text": "Diminuindo as complicações associadas à fase aguda e reduzindo os déficits neurológicos residuais em longo prazo, e inclui o uso de plasmaférese e não a imunoglobulina humana intravenosa (IgIV)."
+    },
+    {
+     "key": "d",
+     "text": "Diminuindo as complicações associadas à fase aguda e reduzindo os déficits neurológicos residuais em longo prazo, e exclui o uso de plasmaférese e imunoglobulina humana intravenosa (IgIV)."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Hospital Municipal Dr Mário Gatti R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Neurologia",
+    "tema": "Doenças neuromusculares"
+   },
+   "prova": {
+    "instituicao": "Hospital Municipal Dr Mário Gatti",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-9-cermam-r1-acesso-direto-2020-q055",
+   "statement": "Paciente diagnosticada com sífilis latente. Qual o tratamento adequado?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Penicilina G benzatina 2.400.000 U Intramuscular (IM) / semana por 3 semanas (total = 7.200.000 U)."
+    },
+    {
+     "key": "b",
+     "text": "Penicilina G benzatina 2.400.00U IM dose única."
+    },
+    {
+     "key": "c",
+     "text": "Penicilina G cristalina 2 a 4 milhões de unidades IV 4/4 h (12-24 milhões/dia), por 10 a 14 dias."
+    },
+    {
+     "key": "d",
+     "text": "Penicilina G Procaína 1.200.000 U IM, por 10 dias."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "CERMAM R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Infectologia",
+    "tema": "Infecções sexualmente transmissíveis"
+   },
+   "prova": {
+    "instituicao": "CERMAM",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-73-uerj-r-cirurgia-2021-q043",
+   "statement": "A apresentação do carcinoma medular da tireoide na sua forma familiar, associada à neoplasia endócrina múltipla, ocorre geralmente com a presença de tumor no(s):",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Istmo."
+    },
+    {
+     "key": "b",
+     "text": "Lobo direito."
+    },
+    {
+     "key": "c",
+     "text": "Lobo piramidal."
+    },
+    {
+     "key": "d",
+     "text": "Lobos direito e esquerdo."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UERJ R Mais Cirurgia 2021",
+   "taxonomia": {
+    "especialidade": "Endocrinologia",
+    "tema": "Neoplasias endócrinas múltiplas"
+   },
+   "prova": {
+    "instituicao": "UERJ",
+    "ano": 2021,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-32-scmrp-r-clinica-2023-q024",
+   "statement": "Homem de 72 anos com histórico de insuficiência cardíaca apresenta a sua primeira descompensação. Ele é então submetido à toracocentese devido à dispneia e derrame pleural à esquerda. Logo após drenar 2 litros de líquido pleural, o paciente desenvolve dispneia intensa e hipoxemia. Que medida poderia ter sido tomada para aliviar efetivamente os sintomas do paciente, mas que também reduziria o risco dessa complicação?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Administrar albumina parenteral após a toracocentese."
+    },
+    {
+     "key": "b",
+     "text": "Administrar soro fisiológico antes da toracocentese."
+    },
+    {
+     "key": "c",
+     "text": "Limitar a pressão pleural expiratória final a menos de (–) 20 cm H₂O."
+    },
+    {
+     "key": "d",
+     "text": "Limitar o volume pleural removido a menos de 500 mL."
+    },
+    {
+     "key": "e",
+     "text": "Realizar a ventilação não invasiva (BiPAP) após o procedimento."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SCMRP R Mais Clínica 2023",
+   "taxonomia": {
+    "especialidade": "Pneumologia",
+    "tema": "Derrame pleural"
+   },
+   "prova": {
+    "instituicao": "SCMRP",
+    "ano": 2023,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-44-hospital-sta-rita-de-cassia-hsrc-es-r1-acesso-direto-2026-1764007363665-q046",
+   "statement": "Em relação à prevenção do suicídio, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Pessoas que falam sobre o suicídio não farão mal a si próprias, pois querem apenas chamar a atenção."
+    },
+    {
+     "key": "b",
+     "text": "Não devemos falar sobre o suicídio pois isso pode aumentar o risco."
+    },
+    {
+     "key": "c",
+     "text": "A maioria das pessoas que está pensando em suicídio comunica seus pensamentos e intenções, dando sinais e fazendo comentários sobre “querer morrer”."
+    },
+    {
+     "key": "d",
+     "text": "É proibido que a mídia aborde o suicídio, com a finalidade de estimular as pessoas que apresentam ideação."
+    },
+    {
+     "key": "e",
+     "text": "Indivíduos com ideação suicida querem mesmo morrer, ou seja, estão decididos."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Sta Rita de Cássia HSRC-ES R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Psiquiatria",
+    "tema": "Urgências psiquiátricas e risco de suicídio"
+   },
+   "prova": {
+    "instituicao": "Hospital Sta Rita de Cássia HSRC-ES",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-99-usp-sp-r-cirurgia-2021-1727904186411-q013",
+   "statement": "Sobre pacientes com miocardiopatia chagásica, assinale a alternativa correta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "No Brasil a cardiomiopatia chagásica é a segunda causa mais comum de indicação de transplante cardíaco, sendo precedida pela cardiomiopatia isquêmica."
+    },
+    {
+     "key": "b",
+     "text": "A etiologia chagásica apresenta melhor prognóstico em pacientes com cardiomiopatia se comparada às outras etiologias."
+    },
+    {
+     "key": "c",
+     "text": "O resultado do transplante nesse subgrupo de pacientes é melhor do que o de outras etiologias."
+    },
+    {
+     "key": "d",
+     "text": "Os pacientes são mais jovens e apresentam hipertensão pulmonar grave."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "USP-SP R Mais Cirurgia 2021",
+   "taxonomia": {
+    "especialidade": "Cardiologia",
+    "tema": "Miocardiopatias e miocardites"
+   },
+   "prova": {
+    "instituicao": "USP-SP",
+    "ano": 2021,
+    "finalidade": "R+ · Cirurgia",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-25-hmtj-hospital-maternidade-therezinha-de-jesus-r1-acesso-direto-2020-q041",
+   "statement": "Paciente foi picado por cascavel. Desta forma a melhor forma de prevenir a insuficiência renal inclui:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O acidente ofídico crotálico impõe risco de rabdomiólise com mioglobinúria. O tratamento inclui hidratação e uso de diuréticos osmóticos."
+    },
+    {
+     "key": "b",
+     "text": "Depleção de glutamato que pode ser revertido com administração de acetilcisteína."
+    },
+    {
+     "key": "c",
+     "text": "Vasoplegia, que causa hipotensão, maior responsável pela insuficiência renal nos acidentes crotálicos, deve ser tratada com noradrenalina."
+    },
+    {
+     "key": "d",
+     "text": "O veneno age com interrupção dos funcionamentos dos receptores nos ductos coletores. Melhor medicação é a furosemida."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "HMTJ Hospital Maternidade Therezinha de Jesus R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Medicina de Emergência e Terapia Intensiva",
+    "tema": "Acidentes por animais peçonhentos"
+   },
+   "prova": {
+    "instituicao": "HMTJ Hospital Maternidade Therezinha de Jesus",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-87-sao-leopoldo-mandic-slmandic-r1-acesso-direto-2026-q020",
+   "statement": "Homem, 62 anos, com dispneia súbita e dor torácica ventilatório- dependente há 6 horas. Antecedente de cirurgia ortopédica há 3 semanas e trombose venosa profunda prévia. Ao exame: FC: 112 bpm, SatO2: 90% em ar ambiente e edema doloroso de panturrilha direita. O médico considera embolia pulmonar o diagnóstico mais provável. Com base no Escore de Wells, assinale a alternativa verdadeira:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Baixa probabilidade pré-teste; solicitar D-dimero."
+    },
+    {
+     "key": "b",
+     "text": "Probabilidade intermediária; solicitar mapeamento V/Q."
+    },
+    {
+     "key": "c",
+     "text": "Alta probabilidade pré-teste (> 6 pontos); prosseguir com angiotomografia pulmonar."
+    },
+    {
+     "key": "d",
+     "text": "O Escore de Wells não se aplica na presença de sinais clínicos de TVP."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "São Leopoldo Mandic (SLMANDIC) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Pneumologia",
+    "tema": "Tromboembolismo pulmonar"
+   },
+   "prova": {
+    "instituicao": "São Leopoldo Mandic (SLMANDIC)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-97-santa-casa-de-misericordia-de-campo-grande-scmcg-r1-acesso-direto-2024-q005",
+   "statement": "O Centro de Atenção Psicossocial (CAPS) é foco de grande investimento nesta última década. Sendo correto afirmar que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Os CAPS foram extintos por concentram grande parte dos recursos humanos em saúde mental e não prover assistência psiquiátrica consoante as necessidades da população de seu território."
+    },
+    {
+     "key": "b",
+     "text": "Os CAPS não mais concentram grande parte dos recursos humanos em saúde mental e não conseguem prover assistência psiquiátrica consoante as necessidades da população de seu território."
+    },
+    {
+     "key": "c",
+     "text": "Os CAPS existentes estão em reformulação e não concentram grande parte dos recursos humanos em saúde mental, para mudar a assistência psiquiátrica consoante as necessidades da população de seu território."
+    },
+    {
+     "key": "d",
+     "text": "Os CAPS existentes concentram grande parte dos recursos humanos em saúde mental e devem prover assistência psiquiátrica consoante as necessidades da população de seu território."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Santa Casa de Misericórdia de Campo Grande (SCMCG) R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Psiquiatria",
+    "tema": "Reforma psiquiátrica e rede de atenção psicossocial"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de Misericórdia de Campo Grande (SCMCG)",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-56-ufrj-r-clinica-2025-parte-1-q040",
+   "statement": "Pode-se afirmar que são hospedeiros intermediários do Schistosoma mansoni:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Caramujos planorbídeos."
+    },
+    {
+     "key": "b",
+     "text": "Primatas humanos."
+    },
+    {
+     "key": "c",
+     "text": "Gambás."
+    },
+    {
+     "key": "d",
+     "text": "Tatus."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UFRJ R Mais Clínica 2025",
+   "taxonomia": {
+    "especialidade": "Infectologia",
+    "tema": "Esquistossomose"
+   },
+   "prova": {
+    "instituicao": "UFRJ",
+    "ano": 2025,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-27-psu-go-r-clinica-2023-q047",
+   "statement": "Paciente, 34 anos de idade, em pós-operatório imediato de parto cesáreo recebeu transfusão de concentrado de hemácias sem filtro, nos primeiros 50 mL de infusão iniciou febre aferida de 38,5°C, negou dor lombar, náuseas ou outro sintoma concomitante. Qual deve ser o primeiro cuidado dispensado à paciente pela equipe assistente?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Contactar a agência transfusional para a notificação da reação e coleta de amostras da bolsa."
+    },
+    {
+     "key": "b",
+     "text": "Administrar antipirético e corticoesteroides."
+    },
+    {
+     "key": "c",
+     "text": "Suspender a transfusão."
+    },
+    {
+     "key": "d",
+     "text": "Solicitar a agência transfusional a instalação de filtro de desleucotização."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "PSU-GO R Mais Clínica 2023",
+   "taxonomia": {
+    "especialidade": "Hematologia",
+    "tema": "Transfusão"
+   },
+   "prova": {
+    "instituicao": "PSU-GO",
+    "ano": 2023,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-11-centro-medico-de-campinas-cmc-r1-acesso-direto-2024-q079",
+   "statement": "Entende-se como “Prevenção Primordial ao Tabagismo” aquela que é realizada antes da iniciação do ato de fumar. Sendo que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Nessa abordagem, primeiramente, identificam-se os fatores de riscos para o tabagismo, com ampla abrangência desde a vulnerabilidade do próprio indivíduo, sem os determinantes sociais no qual está inserido."
+    },
+    {
+     "key": "b",
+     "text": "Nessa abordagem, primeiramente, identificam-se os fatores de riscos para o tabagismo, com ampla abrangência desde a vulnerabilidade do próprio indivíduo, como os determinantes sociais no qual está inserido."
+    },
+    {
+     "key": "c",
+     "text": "Nessa abordagem, primeiramente, se anulam os fatores de riscos para o tabagismo, com ampla abrangência desde a vulnerabilidade do próprio indivíduo, como os determinantes sociais no qual está inserido."
+    },
+    {
+     "key": "d",
+     "text": "Nessa abordagem, primeiramente, identificam-se os fatores de riscos para o tabagismo, sem uma ampla abrangência do próprio indivíduo, como os determinantes sociais no qual está inserido."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Centro Médico de Campinas (CMC) R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Psiquiatria",
+    "tema": "Transtornos por uso de substâncias"
+   },
+   "prova": {
+    "instituicao": "Centro Médico de Campinas (CMC)",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-8-centro-medico-de-campinas-cmc-r-cirurgia-2020-q025",
+   "statement": "Qual a urgência abdominal de tratamento cirúrgico mais frequente em pacientes com tuberculose abdominal?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Obstrução intestinal."
+    },
+    {
+     "key": "b",
+     "text": "Peritonite bacteriana espontânea."
+    },
+    {
+     "key": "c",
+     "text": "Granulomas infectados."
+    },
+    {
+     "key": "d",
+     "text": "Obstrução biliar."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Centro Médico de Campinas (CMC) R Mais Cirurgia 2020",
+   "taxonomia": {
+    "especialidade": "Pneumologia",
+    "tema": "Tuberculose"
+   },
+   "prova": {
+    "instituicao": "Centro Médico de Campinas (CMC)",
+    "ano": 2020,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-82-santa-casa-de-misericordia-de-aracatuba-scma-sp-r1-acesso-direto-2020-q010",
+   "statement": "Podemos afirmar que em todos os pacientes em uso de anticoagulantes orais que serão submetidos à ICP Intervenção Coronária Percutânea:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É desnecessário que se proceda à avaliação da necessidade de manutenção da anticoagulação e ao cálculo do risco de sangramento."
+    },
+    {
+     "key": "b",
+     "text": "É necessário que se proceda à avaliação da necessidade de manutenção da anticoagulação e ao cálculo do risco de sangramento."
+    },
+    {
+     "key": "c",
+     "text": "É necessário que se proceda à avaliação da necessidade de manutenção da anticoagulação independente do cálculo do risco de sangramento."
+    },
+    {
+     "key": "d",
+     "text": "É necessário que se proceda à avaliação da necessidade de manutenção da anticoagulação, mas não do cálculo do risco de sangramento."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Santa Casa de Misericórdia de Araçatuba (SCMA-SP) R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Hematologia",
+    "tema": "Anticoagulação"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de Misericórdia de Araçatuba (SCMA-SP)",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-77-ses-go-r1-acesso-direto-2023-q069",
+   "statement": "Trata-se de um transtorno constituído por sintomas que afetam funções motoras/sensoriais voluntárias, sugerindo etiologia neurológica, embora seja causado por fatores psicológicos. Costuma ser precedido por forte estresse emocional, apesar de não haver intencionalidade na produção de sintomas. Historicamente, já foi chamado de \"histeria\", termo em desuso hoje. A nomenclatura atual desse transtorno é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Transtorno de sintomas somáticos."
+    },
+    {
+     "key": "b",
+     "text": "Transtorno hipocondríaco."
+    },
+    {
+     "key": "c",
+     "text": "Transtorno factício."
+    },
+    {
+     "key": "d",
+     "text": "Transtorno conversivo."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "SES-GO R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Psiquiatria",
+    "tema": "Transtornos somatoformes"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-11-hospital-professor-edmundo-vasconcelos-r1-acesso-direto-2016-q029",
+   "statement": "Paciente feminina de 87 anos, é trazida em consulta pelos familiares por alteração de comportamento e agressividade. Segundo eles, ela já vinha apresentando episódios de esquecimento progressivo há aproximadamente 5 anos, porém não deram importância, pois achavam que era normal para idade. Ultimamente, andava mais inquieta e com alteração do sono. Ela já não cuidava da casa nem do dinheiro. Tomava banho sozinha, mas nem sempre se lavava direito. Sem comorbidades. Exame clínico e laboratorial normal, bem como uma tomografia de crânio, que fizeram há 6 meses devido a uma queda da própria altura. Miniexame do estado mental = 19 pontos (escolaridade de 10 anos), teste relógio alterado (números fora do relógio). Qual o diagnóstico provável e o grau de acometimento atual da paciente?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Doença de Alzheimer fase moderada."
+    },
+    {
+     "key": "b",
+     "text": "Doença de Alzheimer fase leve."
+    },
+    {
+     "key": "c",
+     "text": "Demência vascular em fase inicial."
+    },
+    {
+     "key": "d",
+     "text": "Demência fronto temporal fase moderada."
+    },
+    {
+     "key": "e",
+     "text": "Doença de Alzheimer fase avançada."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Hospital Professor Edmundo Vasconcelos R1 Acesso Direto 2016",
+   "taxonomia": {
+    "especialidade": "Neurologia",
+    "tema": "Demências"
+   },
+   "prova": {
+    "instituicao": "Hospital Professor Edmundo Vasconcelos",
+    "ano": 2016,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-31-scmrp-r-clinica-2020-q031",
+   "statement": "Mulher de 30 anos de idade, chega no departamento de emergência com perda de peso, intolerância ao calor, taquicárdica. No laboratório o TSH é suprimido e o T4 livre aumentado. Qual é a causa mais comum destes achados?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Tireoidite de Hashimoto."
+    },
+    {
+     "key": "b",
+     "text": "Tireoidite de quervain."
+    },
+    {
+     "key": "c",
+     "text": "Doença de plummer."
+    },
+    {
+     "key": "d",
+     "text": "Doença de Graves."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "SCMRP R Mais Clínica 2020",
+   "taxonomia": {
+    "especialidade": "Endocrinologia",
+    "tema": "Tireoide"
+   },
+   "prova": {
+    "instituicao": "SCMRP",
+    "ano": 2020,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-12-puc-rs-r1-acesso-direto-2015-q081",
+   "statement": "Menina, 9 anos, está em tratamento profilático para asma, com corticoide inalatório. Na avaliação do controle clínico das últimas quatro semanas, tem apresentado sintomas diurnos três vezes por semana. Vem à consulta por exacerbação da asma. Qual o nível de controle do paciente, de acordo com as Diretrizes da Sociedade Brasileira de Pneumologia e Tisiologia de 2012?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Asma controlada."
+    },
+    {
+     "key": "b",
+     "text": "Asma não controlada."
+    },
+    {
+     "key": "c",
+     "text": "Asma parcialmente controlada."
+    },
+    {
+     "key": "d",
+     "text": "Asma moderada."
+    },
+    {
+     "key": "e",
+     "text": "Asma grave."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "PUC-RS R1 Acesso Direto 2015",
+   "taxonomia": {
+    "especialidade": "Pneumologia",
+    "tema": "Asma"
+   },
+   "prova": {
+    "instituicao": "PUC-RS",
+    "ano": 2015,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "RS",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-119-univag-centro-universitario-de-varzea-grande-es-r1-acesso-direto-2025-q014",
+   "statement": "Assinale a alternativa que não se relaciona com os principais problemas enfrentados na ventilação mecânica das crianças graves:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Vazamento do balonete do tubo oro traqueal."
+    },
+    {
+     "key": "b",
+     "text": "Propriedades mecânicas da parede torácica."
+    },
+    {
+     "key": "c",
+     "text": "Breves desconexões de partes do circuito respiratório."
+    },
+    {
+     "key": "d",
+     "text": "Conectores adicionais, tubos, sensores e filtros usados em crianças estáveis e mais velhas."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UNIVAG Centro Universitário de Várzea Grande (ES) R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Pneumologia",
+    "tema": "Insuficiência respiratória e ventilação"
+   },
+   "prova": {
+    "instituicao": "UNIVAG Centro Universitário de Várzea Grande (ES)",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-51-hospital-de-cirurgia-r1-acesso-direto-2026-q034",
+   "statement": "Paciente, 10 anos, diabética tipo 1, é admitida na emergência com desidratação, respiração de Kussmaul, hálito cetônico e sonolência. A glicemia capilar é de 450 mg/dL e a gasometria venosa revela pH de 7,15, bicarbonato de 10 mEq/L e excesso de base de -15. O manejo da Cetoacidose Diabética (CAD) foi iniciado. Após a fase de expansão volêmica inicial, inicia-se a fase de reidratação e insulinoterapia. Sobre a condução desta fase, é CORRETO afirmar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A correção da acidose metabólica com bicarbonato de sódio em infusão contínua deve ser mantida até que o pH sanguíneo atinja o valor de 7,40."
+    },
+    {
+     "key": "b",
+     "text": "A insulina regular deve ser administrada em infusão contínua na dose de 0,1 U/kg/hora, e a velocidade de queda da glicemia deve ser controlada para evitar o risco de edema cerebral."
+    },
+    {
+     "key": "c",
+     "text": "A insulinoterapia deve ser interrompida assim que a glicemia atingir valores inferiores a 250 mg/dL, para evitar o risco de hipoglicemia."
+    },
+    {
+     "key": "d",
+     "text": "A reposição de potássio só deve ser iniciada após a normalização completa dos seus níveis séricos, mesmo que o paciente apresente diurese."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital de Cirurgia R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Endocrinologia",
+    "tema": "Emergências hiperglicêmicas e hipoglicemia"
+   },
+   "prova": {
+    "instituicao": "Hospital de Cirurgia",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-76-ses-go-r1-acesso-direto-2022-q093",
+   "statement": "Qual é a doença cujo helminto é o mais prevalente no mundo e o de maior letalidade no Brasil, podendo acometer fígado e pulmões na sua forma larvária e na forma adulta atua no intestino?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Ancilostomíase."
+    },
+    {
+     "key": "b",
+     "text": "Ascaridíase."
+    },
+    {
+     "key": "c",
+     "text": "Estrongiloidíase."
+    },
+    {
+     "key": "d",
+     "text": "Giardíase."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SES-GO R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Infectologia",
+    "tema": "Parasitoses intestinais"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-11-cvv-francisca-julia-r1-acesso-direto-2023-q010",
+   "statement": "Tratamento farmacológico de primeira linha para tratamento da escabiose é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Benzoato de Benzila."
+    },
+    {
+     "key": "b",
+     "text": "Enxofre precipitado."
+    },
+    {
+     "key": "c",
+     "text": "Ivermectina."
+    },
+    {
+     "key": "d",
+     "text": "Permetina 1%."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "CVV-Francisca Júlia R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Dermatologia",
+    "tema": "Infecções de pele"
+   },
+   "prova": {
+    "instituicao": "CVV-Francisca Júlia",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-29-hospital-angelina-caron-hac-pr-r-clinica-2024-q015",
+   "statement": "Qual o tumor cerebral primário maligno mais frequente em adultos? \"Greenberg MS. Manual de Neurocirurgia. Página 662. Sétima edição — Editora Artmed 2013.\"",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Gliossarcoma;"
+    },
+    {
+     "key": "b",
+     "text": "Estesioneuroblastoma;"
+    },
+    {
+     "key": "c",
+     "text": "Glioblastoma Multiforme;"
+    },
+    {
+     "key": "d",
+     "text": "Meduloblastoma"
+    },
+    {
+     "key": "e",
+     "text": "Hemangiopericitoma."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Angelina Caron (HAC-PR) R Mais Clínica 2024",
+   "taxonomia": {
+    "especialidade": "Neurologia",
+    "tema": "Tumores do sistema nervoso central"
+   },
+   "prova": {
+    "instituicao": "Hospital Angelina Caron (HAC-PR)",
+    "ano": 2024,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "PR",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-59-usp-rp-r-clinica-2022-q060",
+   "statement": "Homem, 60 anos, assintomático, comparece para avaliação de rotina. É tabagista (30 anosmaço) e seu pai teve infarto agudo do miocárdio aos 50 anos. Exame físico: PA: 140/95 mmHg; peso: 89 kg; altura: 1,72 m; sem outras anormalidades. Exames laboratoriais: colesterol total: 280 mg/dL; triglicérides: 240 mg/dL; HDL-c: 32 mg/dL; LDL- c: 200 mg/dL; glicemia de jejum: 118 mg/dL. Qual é o mecanismo de ação do fármaco de primeira linha para o controle da dislipidemia neste caso?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Inibição da absorção intestinal de colesterol."
+    },
+    {
+     "key": "b",
+     "text": "Degradação da PCSK (proproteína convertase subtilisina/cexina)-9."
+    },
+    {
+     "key": "c",
+     "text": "Estímulo dos PPAR (Peroxisome proliferator-activated receptor)."
+    },
+    {
+     "key": "d",
+     "text": "Inibição da enzima hidroximetilglutaril CoA redutase."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "USP-RP R Mais Clínica 2022",
+   "taxonomia": {
+    "especialidade": "Cardiologia",
+    "tema": "Dislipidemia e risco cardiovascular"
+   },
+   "prova": {
+    "instituicao": "USP-RP",
+    "ano": 2022,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-67-scmsjc-r1-acesso-direto-2021-q030",
+   "statement": "Indica-se implante de marcapasso cardíaco definitivo nos casos irreversíveis e permanentes de bloqueio atrioventricular:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Completo congênito."
+    },
+    {
+     "key": "b",
+     "text": "De 2º grau tipo II."
+    },
+    {
+     "key": "c",
+     "text": "De 2º grau tipo I."
+    },
+    {
+     "key": "d",
+     "text": "De 1º grau."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SCMSJC R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Cardiologia",
+    "tema": "Arritmias e ECG"
+   },
+   "prova": {
+    "instituicao": "SCMSJC",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-47-ufma-r-clinica-2020-q007",
+   "statement": "Marque a alternativa que contém somente causas e condições associadas a bronquiectasias:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Fibrose cística, Síndrome de Kartagener, Síndrome de Müchhausen e infecções fúngica."
+    },
+    {
+     "key": "b",
+     "text": "Discinesia Ciliar Primária, Deficiência de alfa-1 antitripsina, Tuberculose e Síndrome CREST."
+    },
+    {
+     "key": "c",
+     "text": "Imunodeficiências primárias, Síndrome de Young, Sequestro Pulmonar e Síndrome de Sjögren."
+    },
+    {
+     "key": "d",
+     "text": "Tuberculose, Sarampo, Fibrose Cística e Síndrome de Tourette."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UFMA R Mais Clínica 2020",
+   "taxonomia": {
+    "especialidade": "Pneumologia",
+    "tema": "Bronquiectasias"
+   },
+   "prova": {
+    "instituicao": "UFMA",
+    "ano": 2020,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-38-hospital-estadual-dr-jayme-dos-santos-neves-hejsn-r1-acesso-direto-2025-q017",
+   "statement": "O cuidado paliativo profissional (geral e especializado) também necessita de um apoio:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Que vai além dos profissionais de saúde (familiares, cuidadores, comunidades locais, voluntários) para exercerem os cuidados do dia a dia do paciente e não apoiarem aqueles que o fazem."
+    },
+    {
+     "key": "b",
+     "text": "Que vai além dos profissionais de saúde (familiares, cuidadores, comunidades locais, voluntários) para exercerem os cuidados do dia a dia do paciente ou apoiarem aqueles que o fazem."
+    },
+    {
+     "key": "c",
+     "text": "Que não pode ultrapassar além dos profissionais de saúde (familiares, cuidadores, comunidades locais, voluntários) para exercerem os cuidados do dia a dia do paciente ou apoiarem aqueles que o fazem."
+    },
+    {
+     "key": "d",
+     "text": "Que vai além dos profissionais de saúde (familiares, cuidadores, comunidades locais, voluntários) para nunca exercerem os cuidados do dia a dia do paciente ou apoiarem aqueles que o fazem."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Estadual Dr Jayme dos Santos Neves (HEJSN) R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Geriatria",
+    "tema": "Cuidados paliativos"
+   },
+   "prova": {
+    "instituicao": "Hospital Estadual Dr Jayme dos Santos Neves (HEJSN)",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  }
+ ]
+}

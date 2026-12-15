@@ -1,0 +1,40 @@
+id,especialidade,tema,motivo
+sca_004,Cardiologia Pediátrica,Doença de Kawasaki,aneurisma coronariano em criança
+sca_005,Cardiologia,Miocardiopatias e miocardites,Takotsubo
+sca_006,Cardiologia,Miocardiopatias e miocardites,Takotsubo
+sca_087,Cardiologia,Miocardiopatias e miocardites,Takotsubo
+sca_009,Cardiologia,Dislipidemia e risco cardiovascular,escore de cálcio em assintomático
+sca_040,Cardiologia,Pericardiopatias,pericardite aguda
+sca_044,Cardiologia,Doença arterial coronariana crônica,vasoespasmo
+sca_062,Cardiologia,Doença arterial coronariana crônica,vasoespasmo
+sca_063,Cardiologia,Doença arterial coronariana crônica,vasoespasmo
+sca_086,Cardiologia,Doença arterial coronariana crônica,vasoespasmo
+sca_066,Cardiologia,Doença arterial coronariana crônica,cirurgia de revascularização
+sca_055,Cardiologia,Arritmias e ECG,taquicardia com manobra vagal
+sca_070,Cardiologia,Arritmias e ECG,cardiodesfibrilador após infarto
+sca_067,Cardiologia,Parada cardiorrespiratória e ressuscitação,parada cardiorrespiratória
+sca_109,Cardiologia,Parada cardiorrespiratória e ressuscitação,parada cardiorrespiratória
+dac_002,Cardiologia,Dislipidemia e risco cardiovascular,prevenção cardiovascular
+dac_004,Cardiologia,Dislipidemia e risco cardiovascular,estratificação de risco
+dac_012,Cardiologia,Dislipidemia e risco cardiovascular,avaliação antes de exercício
+dac_014,Cardiologia,Dislipidemia e risco cardiovascular,metas de prevenção secundária
+dac_022,Cardiologia,Dislipidemia e risco cardiovascular,epidemiologia de fatores de risco
+dac_028,Cardiologia,Dislipidemia e risco cardiovascular,calcificação coronariana
+dac_038,Cardiologia,Dislipidemia e risco cardiovascular,aterosclerose subclínica
+dac_063,Cardiologia,Dislipidemia e risco cardiovascular,equivalentes de risco
+dac_007,Perioperatório e Anestesiologia,Avaliação pré-operatória,isquemia perioperatória
+dac_010,Cardiologia,Síndromes coronarianas agudas,equivalentes isquêmicos na SCA
+dac_023,Cardiologia,Síndromes coronarianas agudas,angina instável
+dac_024,Cardiologia,Síndromes coronarianas agudas,dor em curso na consulta
+dac_060,Cardiologia,Síndromes coronarianas agudas,diagnóstico diferencial de infarto
+cc_001,Cardiologia Pediátrica,Sopros e avaliação cardiológica na criança,sopro inocente
+cc_008,Cardiologia Pediátrica,Sopros e avaliação cardiológica na criança,sopro inocente
+cc_011,Cardiologia Pediátrica,Sopros e avaliação cardiológica na criança,sopro de Still
+cc_043,Cardiologia Pediátrica,Sopros e avaliação cardiológica na criança,sopro inocente
+cc_062,Cardiologia Pediátrica,Sopros e avaliação cardiológica na criança,sopro inocente ou patológico
+cc_016,Cardiologia Pediátrica,Febre reumática,cardiopatia reumática
+cc_028,Cardiologia,Valvopatias,estenose aórtica no adulto
+cc_035,Obstetrícia Patológica,Lúpus e trombofilias na gestação,bloqueio cardíaco fetal
+cc_047,Cardiologia,Síndromes coronarianas agudas,dor torácica no adulto
+cc_048,Cardiologia,Síndromes coronarianas agudas,dor torácica no adulto
+cc_053,Cirurgia Vascular,Doença venosa e trombose venosa profunda,malformação venosa

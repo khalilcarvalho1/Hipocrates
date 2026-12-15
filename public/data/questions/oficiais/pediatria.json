@@ -1,0 +1,1532 @@
+{
+ "questions": [
+  {
+   "id": "of-108-sao-leopoldo-mandic-slmandic-r1-acesso-direto-2023-q031",
+   "statement": "Assinale a alternativa incorreta sobre a purpura de Henoch-Schonlein.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É caracterizada por lesões purpúricas palpáveis não trombóticas, nos membros inferiores e nas nádegas, dor abdominal, artrite e nefrite."
+    },
+    {
+     "key": "b",
+     "text": "Além dos agentes infecciosos, os medicamentos, alimentos e insetos podem provocar urticaria aguda em crianças e adolescentes."
+    },
+    {
+     "key": "c",
+     "text": "Em casos com dor abdominal ou articular importante, os corticoides sistêmicos podem aliviar tais sintomas."
+    },
+    {
+     "key": "d",
+     "text": "Apenas nos casos graves, com necessidade de internação em terapia intensiva, o tratamento sintomático se faz necessário."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "São Leopoldo Mandic (SLMandic) R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Reumatologia Pediátrica",
+    "tema": "Púrpura de Henoch-Schönlein"
+   },
+   "prova": {
+    "instituicao": "São Leopoldo Mandic (SLMandic)",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-36-hospital-estadual-do-acre-hea-r1-acesso-direto-2023-q024",
+   "statement": "Atualmente, as telas, antes restritas à televisão, evoluíram para dispositivos de mídia como smartphones e tablets e fazem parte do cotidiano de pessoas de diferentes níveis sociais e faixas etárias, inclusive crianças em idades cada vez mais precoces. Usando seus conhecimentos sobre o tema, marque a resposta correta sobre as recomendações da Sociedade Brasileira de Pediatria para o uso de tela na infância.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Crianças com idades entre 2 e 5 anos, limitar o tempo de telas ao máximo de 2 horas/dia, sempre com supervisão de pais/cuidadores/responsáveis."
+    },
+    {
+     "key": "b",
+     "text": "Para todas as idades: nada de telas durante as refeições e desconectar 1-2 horas antes de dormir."
+    },
+    {
+     "key": "c",
+     "text": "Adolescentes com idades entre 11 e 18 anos, limitar o tempo de telas e jogos de videogames a 5 horas/dia, e nunca deixar \"\"virar a noite\"\" jogando."
+    },
+    {
+     "key": "d",
+     "text": "Crianças com idades entre 6 e 10 anos, limitar o tempo de telas ao máximo de 3 horas/dia, sempre com supervisão de pais/responsáveis."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Estadual do Acre (HEA) R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Puericultura",
+    "tema": "Atividade física e uso de telas"
+   },
+   "prova": {
+    "instituicao": "Hospital Estadual do Acre (HEA)",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "AC",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-8-hc-go-r1-acesso-direto-2015-q094",
+   "statement": "A dor abdominal é um problema comum, ocorrendo de forma recorrente em cerca de 10% das crianças em idade escolar. Em seu diagnóstico:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "As causas orgânicas são responsáveis pela maioria dos casos, daí a importância de uma extensa investigação."
+    },
+    {
+     "key": "b",
+     "text": "Os processos infecciosos e inflamatórios podem ser causa de DAR, porém as parasitoses e a constipação intestinal devem ser lembradas."
+    },
+    {
+     "key": "c",
+     "text": "A dor abdominal funcional ocorre em 10% das crianças, nas quais nenhuma causa orgânica é encontrada."
+    },
+    {
+     "key": "d",
+     "text": "O exame simples de urina, o parasitológico de fezes, a ultrassonografia abdominal e a endoscopia digestiva alta fazem parte da investigação inicial."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "HC-GO R1 Acesso Direto 2015",
+   "taxonomia": {
+    "especialidade": "Gastroenterologia e Nutrição Pediátrica",
+    "tema": "Constipação e dor abdominal"
+   },
+   "prova": {
+    "instituicao": "HC-GO",
+    "ano": 2015,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-75-ses-go-r1-acesso-direto-2026-1774461760150-q016",
+   "statement": "Qual é a principal terapia neuroprotetora para os recém-nascidos com encefalopatia hipóxicoisquêmica grave?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Criocirurgia."
+    },
+    {
+     "key": "b",
+     "text": "Óxido nítrico."
+    },
+    {
+     "key": "c",
+     "text": "Hipotermia terapêutica."
+    },
+    {
+     "key": "d",
+     "text": "Midazolan contínuo."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SES-GO R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Neonatologia",
+    "tema": "Asfixia perinatal"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-10-dante-pazzanese-r1-acesso-direto-2026-q037",
+   "statement": "Recém-nascido de 11 dias de vida, com sexo fenotípico feminino, é levado à Unidade Básica de Saúde para avaliação de teste do pezinho alterado, com elevação significativa da 17- hidroxiprogesterona (17-OHP). A mãe relata que, desde o 7º dia de vida, a bebê apresenta vômitos em jato, letargia progressiva, diminuição da sucção e perda de peso significativa. Ao exame físico, a criança encontra-se letárgica, com mucosas secas, tempo de enchimento capilar aumentado, pressão arterial de 60x30 mmHg e frequência cardíaca de 180bpm. Apresenta genitália ambígua caracterizada por clitoromegalia e fusão parcial dos grandes lábios, sem gônadas palpáveis e sem hepatomegalia. Não há consanguinidade nem história familiar de mortes neonatais ou malformações. Com base nas informações clínicas e laboratoriais, qual é o diagnóstico mais provável?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Síndrome de insensibilidade parcial aos andrógenos."
+    },
+    {
+     "key": "b",
+     "text": "Hiperplasia adrenal congênita por deficiência de 11ß-hidroxilase."
+    },
+    {
+     "key": "c",
+     "text": "Hiperplasia adrenal congênita por deficiência de 21-hidroxilase."
+    },
+    {
+     "key": "d",
+     "text": "Deficiência de 3ß-hidroxiesteroide desidrogenase."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Dante Pazzanese R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Endocrinologia Pediátrica",
+    "tema": "Distúrbios do desenvolvimento sexual"
+   },
+   "prova": {
+    "instituicao": "Dante Pazzanese",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-29-hubfs-hujbb-r1-acesso-direto-2023-q054",
+   "statement": "Ao discutir o caso de um lactente com 60 dias de vida, admitido em unidade de terapia intensiva com sépsis secundária a abscesso cutâneo pós-picada de inseto, o preceptor questiona a seus residentes sobre os sinais de alerta para erro inato da imunidade em crianças. A resposta correta é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Duas ou mais otites por ano."
+    },
+    {
+     "key": "b",
+     "text": "Quatro ou mais pneumonias por ano."
+    },
+    {
+     "key": "c",
+     "text": "Candidíase oral em recém-nascidos."
+    },
+    {
+     "key": "d",
+     "text": "História de imunodeficiência na família."
+    },
+    {
+     "key": "e",
+     "text": "Diarreia aguda."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "HUBFS-HUJBB R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Genética e Síndromes",
+    "tema": "Erros inatos do metabolismo"
+   },
+   "prova": {
+    "instituicao": "HUBFS-HUJBB",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-7-cermam-r1-acesso-direto-2026-q073",
+   "statement": "Durante uma ação de saúde em uma comunidade ribeirinha, você é chamado para avaliar uma criança de 11 meses que apresenta diarreia há dois dias e três episódios de vômitos desde a manhã. A mãe relata que o bebê tem mamado menos e não urina há cerca de 6 horas. Ao exame, a criança está irritada, com olhos fundos e prega cutânea que se desfaz lentamente (cerca de 6 segundos). Não há febre. Para prevenir futuros episódios de desidratação como o descrito no caso em crianças, a mais eficaz entre as seguintes medidas é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Iniciar dieta oral com introdução progressiva de alimentos."
+    },
+    {
+     "key": "b",
+     "text": "Manter a amamentação exclusiva até pelo menos 4 meses."
+    },
+    {
+     "key": "c",
+     "text": "Aumentar a frequência das mamadas durante episódios de diarreia."
+    },
+    {
+     "key": "d",
+     "text": "Iniciar água de coco e Imolac Lactiol."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "CERMAM R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Infectologia Pediátrica",
+    "tema": "Diarreia e desidratação"
+   },
+   "prova": {
+    "instituicao": "CERMAM",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-56-iscmsc-r1-acesso-direto-2026-q024",
+   "statement": "Recém-nascido a termo, assintomático, com teste rápido para sífilis positivo no nascimento e mãe tratada de forma inadequada na gestação. Qual conduta está indicada?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Alta com orientação ambulatorial."
+    },
+    {
+     "key": "b",
+     "text": "Internação para avaliação e tratamento com penicilina cristalina por 10 dias."
+    },
+    {
+     "key": "c",
+     "text": "Iniciar penicilina benzatina em dose única."
+    },
+    {
+     "key": "d",
+     "text": "Aguardar resultados laboratoriais para decidir tratamento."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "ISCMSC R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Neonatologia",
+    "tema": "Exame físico do recém-nascido"
+   },
+   "prova": {
+    "instituicao": "ISCMSC",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0525-00003-pediatria-pos-prelo-q010-dup2",
+   "statement": "Assinale a alternativa correta referente ao hipotireoidismo congênito.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Diante das manifestações clínicas facilmente detectáveis, o diagnóstico é simples a partir do nascimento."
+    },
+    {
+     "key": "b",
+     "text": "Período crítico de dependência dos hormônios tireoidianos para formação do sistema nervoso central, abrange desde a vida fetal até dois anos de idade."
+    },
+    {
+     "key": "c",
+     "text": "No recém-nascido sadio, as primeiras horas de vida são o período ideal para a coleta da primeira amostra de sangue para a triagem."
+    },
+    {
+     "key": "d",
+     "text": "Aproximadamente 80% das crianças são diagnosticadas clinicamente durante o período neonatal."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "AMRIGS R Mais Pediatria 2019",
+   "taxonomia": {
+    "especialidade": "Endocrinologia Pediátrica",
+    "tema": "Hipotireoidismo congênito"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2019,
+    "finalidade": "R+ · Pediatria",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-98-hcufpr-r1-acesso-direto-2022-q083",
+   "statement": "Em relação à paralisia cerebral espástica em crianças, é correto afirmar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É tipicamente progressiva, com piora motora ao passar dos anos."
+    },
+    {
+     "key": "b",
+     "text": "Entre os fatores de risco, encontram-se a injúria hipóxico-isquêmica e as malformações do encéfalo."
+    },
+    {
+     "key": "c",
+     "text": "A espasticidade é um dos componentes da síndrome do neurônio motor inferior."
+    },
+    {
+     "key": "d",
+     "text": "É o tipo mais raro de paralisia cerebral."
+    },
+    {
+     "key": "e",
+     "text": "É secundária a lesões nos núcleos da base."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "HCUFPR R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Neurologia Pediátrica",
+    "tema": "Paralisia cerebral"
+   },
+   "prova": {
+    "instituicao": "HCUFPR",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-59-instituto-e-hospital-oftalmologico-de-anapolis-r1-acesso-direto-2023-q044",
+   "statement": "Sobre os reflexos temporários, observados no desenvolvimento neuropsicomotor normal do bebê, é correto afirmar que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O reflexo de Babinski é perceptível apenas durante os 6 primeiros meses de vida."
+    },
+    {
+     "key": "b",
+     "text": "O reflexo de Moro tipicamente é perceptível ao nascimento e perdura até aproximadamente o 6° mês."
+    },
+    {
+     "key": "c",
+     "text": "O reflexo de Magnus e Klein é máximo aos 2 meses e costuma desaparecer até o 5° mês."
+    },
+    {
+     "key": "d",
+     "text": "O reflexo de Babinski é perceptível por volta do 6° mês e desaparece aproximadamente aos 24 meses de vida."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Instituto e Hospital Oftalmológico de Anápolis R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Puericultura",
+    "tema": "Desenvolvimento"
+   },
+   "prova": {
+    "instituicao": "Instituto e Hospital Oftalmológico de Anápolis",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-17-enare-r1-acesso-direto-2024-parte-6-q072",
+   "statement": "Assinale a opção que indica o órgão responsável pela promoção e proteção dos direitos da criança e do adolescente no Brasil, conforme estabelecido pelo Estatuto da Criança e do Adolescente:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Ministério da Saúde."
+    },
+    {
+     "key": "b",
+     "text": "Polícia Federal."
+    },
+    {
+     "key": "c",
+     "text": "Secretaria de Educação."
+    },
+    {
+     "key": "d",
+     "text": "Conselho Tutelar."
+    },
+    {
+     "key": "e",
+     "text": "Ministério da Justiça."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "ENARE R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Proteção à Criança e ao Adolescente",
+    "tema": "Estatuto da Criança e do Adolescente e notificação"
+   },
+   "prova": {
+    "instituicao": "ENARE",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": "FGV"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-36-hospital-evangelico-vila-velha-hevv-r1-acesso-direto-2021-q043",
+   "statement": "Uma criança de 5 anos é atendida no ambulatório por gengivorragia após escovação de dentes, episódios que se repetiam há 3 dias. Havia apresentado tosse, coriza hialina, diarreia e febrícula na semana passada. Ao exame físico, a criança está em bom estado geral, observandose a presença de petéquias em pescoço e pálpebras e hematomas em ambos os membros inferiores. Seus principais exames complementares mostram ecografia abdominal normal, hemoglobina de 11g/dl, leucócitos de 8.300/mm³ sem formas jovens e plaquetas de 21.000/mm³. A hipótese diagnóstica mais provável é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Síndrome hematofagocítica."
+    },
+    {
+     "key": "b",
+     "text": "Leucemia linfocítica aguda."
+    },
+    {
+     "key": "c",
+     "text": "Leucemia mielocítica aguda."
+    },
+    {
+     "key": "d",
+     "text": "Púrpura de Henoch-Schönlein."
+    },
+    {
+     "key": "e",
+     "text": "Púrpura trombocitopênica imune."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Hospital Evangélico Vila Velha (HEVV) R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Hematologia e Oncologia Pediátrica",
+    "tema": "Plaquetopenias na infância"
+   },
+   "prova": {
+    "instituicao": "Hospital Evangélico Vila Velha (HEVV)",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-27-unirio-r1-acesso-direto-2016-q052",
+   "statement": "Pré-escolar, 18 meses de idade, sexo masculino, é trazido à consulta, pois sua mãe está preocupada com o sono da criança. Está apresentando, frequentemente, durante a noite, gritos e choro contínuo súbito, inconsolável, não relacionado com fome, \"parecendo não reconhecer os pais e não respondendo ao chamado\". O episódio tem duração de até 15 minutos e depois a criança volta a dormir. Na manhã seguinte, acorda bem e não recorda o ocorrido. A manifestação é compatível com:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Cólicas."
+    },
+    {
+     "key": "b",
+     "text": "Pesadelo."
+    },
+    {
+     "key": "c",
+     "text": "Epilepsia."
+    },
+    {
+     "key": "d",
+     "text": "Terror noturno."
+    },
+    {
+     "key": "e",
+     "text": "Refluxo gastroesofágico."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UNIRIO R1 Acesso Direto 2016",
+   "taxonomia": {
+    "especialidade": "Puericultura",
+    "tema": "Sono e comportamento na infância"
+   },
+   "prova": {
+    "instituicao": "UNIRIO",
+    "ano": 2016,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-sesa2504-2026-caderno-de-questoes-neonatologia-pre-requisito-em-pediatria-versao-de-divulgacao-a-imprens-4fa4516b-q047",
+   "statement": "Menino de 11 anos, com IMC escore Z +3,2, é acompanhado no ambulatório de nutrologia pediátrica. Apresenta histórico familiar de obesidade e hipertensão arterial. Os exames laboratoriais mostram glicemia de jejum normal e HDL colesterol baixo. A família solicita “remédio para emagrecer”. Nessa situação, a conduta inicial adequada no manejo da obesidade infantil é",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "implementar mudanças no ambiente obesogênico inicialmente, mas reavaliar logo, com possibilidade iniciar medicação e/ou plano alimentar mais específico."
+    },
+    {
+     "key": "b",
+     "text": "iniciar tratamento farmacológico com orlistate, associado à dieta restritiva hipocalórica."
+    },
+    {
+     "key": "c",
+     "text": "encaminhar diretamente para avaliação de cirurgia bariátrica, devido ao escore Z acima de +3."
+    },
+    {
+     "key": "d",
+     "text": "indicar dieta cetogênica, por curto período, para promover perda rápida de peso e melhorar o perfil lipídico."
+    },
+    {
+     "key": "e",
+     "text": "prescrever inibidor de apetite (sibutramina) sob supervisão médica rigorosa, para facilitar adesão ao tratamento."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "SUS-SP R Mais Pediatria 2026",
+   "taxonomia": {
+    "especialidade": "Puericultura",
+    "tema": "Obesidade na infância"
+   },
+   "prova": {
+    "instituicao": "SUS-SP",
+    "ano": 2026,
+    "finalidade": "R+ · Pediatria",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-52-uerj-r1-acesso-direto-2019-q047",
+   "statement": "O uso de anticorpo monoclonal palivizumabe na época de sazonalidade do Vírus Sincicial Respiratório (VSR) comprovadamente reduz em até 50% a frequência e o tempo de hospitalização por infecções por tal vírus, em especial em crianças de alto risco. É considerada criança de alto risco aquela que no primeiro ano de vida:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É prematura de muito baixo peso, independente de idade gestacional ao nascimento e que necessitou de oxigênio por mais de 28 dias após o nascimento."
+    },
+    {
+     "key": "b",
+     "text": "É prematura com idade gestacional de nascimento menor do que 32 semanas e que necessitou de oxigênio por mais de 28 dias após o nascimento."
+    },
+    {
+     "key": "c",
+     "text": "Tem cardiopatia congênita, cianótica ou acianótica, independente da hemodinâmica e de idade gestacional ao nascimento."
+    },
+    {
+     "key": "d",
+     "text": "Tem sibilância recorrente, que necessita de terapêutica com beta-agonista ao menos cinco vezes no mês."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "UERJ R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Pneumologia Pediátrica",
+    "tema": "Bronquiolite"
+   },
+   "prova": {
+    "instituicao": "UERJ",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-62-instituto-fernandes-figueira-iff-r1-acesso-direto-2025-q023",
+   "statement": "Uma gravidez na adolescência interfere com a evolução social, econômica e emocional da mulher, trazendo repercussões negativas também para família e para toda sociedade. Segundo relatório de 2018 da Organização Pan-Americana da Saúde/Organização Mundial da Saúde (Opas/OMS), a taxa mundial de gravidez na adolescência persiste elevada, estimada em 46 nascimentos para cada 1.000 meninas. A taxa brasileira é altíssima e está estimada em 68,4 nascimentos/1.000 adolescentes (ONUBR, 2018). Com base nesse tema, marque a opção CORRETA.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Com o objetivo de reduzir a gestação na adolescência, políticas governamentais que visam a abstenção sexual são exitosas em postergar a iniciação sexual das jovens."
+    },
+    {
+     "key": "b",
+     "text": "O combate à pobreza traz consequências benéficas em vários segmentos sociais, entretanto a melhora econômica e social não foi capaz de reduzir os índices de gestação na adolescência."
+    },
+    {
+     "key": "c",
+     "text": "A introdução de uma aula na grade escolar sobre fisiologia do sistema reprodutor, contracepção e infecções sexualmente transmissíveis é extremamente eficaz para redução da gestação na adolescência."
+    },
+    {
+     "key": "d",
+     "text": "O profissional de saúde deve convocar o responsável e atender o adolescente na presença do mesmo para garantir que todas suas orientações sobre contracepção serão seguidas."
+    },
+    {
+     "key": "e",
+     "text": "As políticas para redução da gestação na adolescência devem combater a violência sexual, uma vez que esse crime responde por quase metade das mulheres grávidas com menos de 16 anos."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Instituto Fernandes Figueira (IFF) R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Adolescência",
+    "tema": "Sexualidade e contracepção na adolescência"
+   },
+   "prova": {
+    "instituicao": "Instituto Fernandes Figueira (IFF)",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0476-00040-pr-hemato-e-hemo-onco-pedi-pos-prelo-q002-dup2",
+   "statement": "Qual das seguintes alterações genéticas confere o melhor prognóstico para uma criança com leucemia mieloide aguda?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "t(8;21)."
+    },
+    {
+     "key": "b",
+     "text": "Monossomia do 7."
+    },
+    {
+     "key": "c",
+     "text": "FLT3-ITD."
+    },
+    {
+     "key": "d",
+     "text": "t(5;11)."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "AMRIGS R Mais Pediatria 2018",
+   "taxonomia": {
+    "especialidade": "Hematologia e Oncologia Pediátrica",
+    "tema": "Leucemias e tumores sólidos"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2018,
+    "finalidade": "R+ · Pediatria",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-31-sus-sp-r1-acesso-direto-2018-q054",
+   "statement": "Lactente de 10 meses de idade, previamente saudável, apresentou febre alta (maior de 39°C) de início abrupto, sem qualquer pródromo, que durou 4 dias. Juntamente com a febre, se observou tosse, coriza e fezes diarreicas. Logo que a febre cedeu, a criança apresentou um exantema maculopapular discreto na face, pescoço e tronco. Ao exame físico, notou-se pápulas eritematosas no palato mole e discreto aumento dos linfonodos cervicais. O diagnóstico mais provável é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Varicela."
+    },
+    {
+     "key": "b",
+     "text": "Exantema súbito."
+    },
+    {
+     "key": "c",
+     "text": "Escarlatina."
+    },
+    {
+     "key": "d",
+     "text": "Exantema alérgico."
+    },
+    {
+     "key": "e",
+     "text": "Sarampo."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SUS-SP R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Infectologia Pediátrica",
+    "tema": "Doenças exantemáticas"
+   },
+   "prova": {
+    "instituicao": "SUS-SP",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-106-uern-r1-acesso-direto-2023-q070",
+   "statement": "Como fator de risco para infecção de vias aéreas superiores em crianças podemos as seguintes alternativas, sendo INCORRETO apenas:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Uso de chupetas"
+    },
+    {
+     "key": "b",
+     "text": "Irmãos em idade escolar"
+    },
+    {
+     "key": "c",
+     "text": "Frequentar creche/escola"
+    },
+    {
+     "key": "d",
+     "text": "Imunodeficiência humoral"
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UERN R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Infectologia Pediátrica",
+    "tema": "Infecções de vias aéreas"
+   },
+   "prova": {
+    "instituicao": "UERN",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-7-hospital-municipal-dr-mario-gatti-r1-acesso-direto-2015-q077",
+   "statement": "Criança de 4 anos, com diagnóstico de Anemia Falciforme, vem ao pronto-socorro com história de ter iniciado hoje, dor abdominal, palidez e prostração. Ao exame físico: temperatura axilar 38°C, hipotenso, palidez cutânea +++/4, icterícia de esclera, FC: 168 bpm, FR: 56 ipm, fígado 1 cm do RCD e baço 5 cm do RDE. A hipótese diagnostica mais provável é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Sequestro esplénico."
+    },
+    {
+     "key": "b",
+     "text": "Crise aplástica."
+    },
+    {
+     "key": "c",
+     "text": "Colelitíase aguda."
+    },
+    {
+     "key": "d",
+     "text": "Septicemia."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Hospital Municipal Dr Mário Gatti R1 Acesso Direto 2015",
+   "taxonomia": {
+    "especialidade": "Hematologia e Oncologia Pediátrica",
+    "tema": "Anemias na infância"
+   },
+   "prova": {
+    "instituicao": "Hospital Municipal Dr Mário Gatti",
+    "ano": 2015,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-54-ufes-r1-acesso-direto-2019-q049",
+   "statement": "Alergia Alimentar (AA) é causada por mecanismos mediados pela imunidade humoral e/ou por imunidade celular. Com relação as alergias alimentares por IgE, marque a alternativa INCORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "As manifestações clínicas mais frequentes de AA são as imediatas, e aparecem em menos de duas horas após a exposição ao alimento. Podem ser cutâneas, gastrointestinais, respiratórias ou sistêmicas."
+    },
+    {
+     "key": "b",
+     "text": "As reações alérgicas mediadas por IgE induzem a produção de anticorpos da classe IgE específica, através do contato com o alérgeno específico."
+    },
+    {
+     "key": "c",
+     "text": "A história clínica e o exame físico confirmam o diagnóstico de AA."
+    },
+    {
+     "key": "d",
+     "text": "A retirada do alérgeno da alimentação é o único tratamento comprovado para AA e tem um impacto negativo na qualidade de vida da criança e de sua família."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UFES R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Gastroenterologia e Nutrição Pediátrica",
+    "tema": "Doença celíaca e alergia alimentar"
+   },
+   "prova": {
+    "instituicao": "UFES",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-fmho2401-2025-caderno-de-questoes-pre-requisito-em-area-cirurgica-basica-e-cirurgia-geral-versao-de-divulg-da3c0c13-q039",
+   "statement": "Criança de 2 anos chega ao PS com história de ingestão de soda cáustica em flocos há 12 horas. EF: BEG, eupneica, presença de queimadura em lábios e cavidade oral. A conduta é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "EDA."
+    },
+    {
+     "key": "b",
+     "text": "liberação de dieta, e se boa aceitação, alta após período de observação."
+    },
+    {
+     "key": "c",
+     "text": "gastrostomia cirúrgica."
+    },
+    {
+     "key": "d",
+     "text": "passagem de sonda nasogástrica."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UNESP R Mais Cirurgia 2025",
+   "taxonomia": {
+    "especialidade": "Emergências Pediátricas",
+    "tema": "Intoxicações e acidentes"
+   },
+   "prova": {
+    "instituicao": "UNESP",
+    "ano": 2025,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-98-santa-casa-de-misericordia-de-aracatuba-scma-sp-r1-acesso-direto-2023-q017",
+   "statement": "Quanto ao tempo de resolução da hipoglicemia neonatal transitória, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "48 a 72 horas."
+    },
+    {
+     "key": "b",
+     "text": "1 a 3 semanas."
+    },
+    {
+     "key": "c",
+     "text": "Até o segundo mês de vida."
+    },
+    {
+     "key": "d",
+     "text": "Ao longo do primeiro ano de vida."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Santa Casa de Misericórdia de Araçatuba (SCMA-SP) R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Neonatologia",
+    "tema": "Distúrbios metabólicos do recém-nascido"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de Misericórdia de Araçatuba (SCMA-SP)",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-6-enare-r-cirurgia-2024-parte-1-q022",
+   "statement": "Na avaliação do RX simples de tórax de um paciente pediátrico com suspeita de aspiração de corpo estranho, após uma semana de evolução, não se espera encontrar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Desvio da cissura principal."
+    },
+    {
+     "key": "b",
+     "text": "Desvio mediastinal."
+    },
+    {
+     "key": "c",
+     "text": "Redução dos espaços intercostais."
+    },
+    {
+     "key": "d",
+     "text": "Inversão da curvatura diafragmática."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "ENARE R Mais Cirurgia 2024",
+   "taxonomia": {
+    "especialidade": "Emergências Pediátricas",
+    "tema": "Corpo estranho e engasgo"
+   },
+   "prova": {
+    "instituicao": "ENARE",
+    "ano": 2024,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": "FGV"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-25-esfcex-r1-acesso-direto-2024-q058",
+   "statement": "Em um estudo longitudinal sobre o desenvolvimento puberal, um grupo de médicos pediatras avalia uma coorte de crianças para identificar os marcadores iniciais e a sequência de eventos da puberdade. Considerando o conhecimento atual sobre os mecanismos fisiológicos e as manifestações clínicas da puberdade, assinale a alternativa correta em relação à puberdade em meninos:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A pubarca, ou desenvolvimento dos pelos pubianos, é o marco inicial da puberdade masculina e precede o crescimento testicular."
+    },
+    {
+     "key": "b",
+     "text": "O aumento do volume testicular para mais de 4 mL, avaliado pelo método de Prader, é geralmente o primeiro sinal puberal em meninos, ocorrendo, no Brasil, em média entre 13 e 14 anos de idade."
+    },
+    {
+     "key": "c",
+     "text": "A ginecomastia (uni ou bilateral) é frequentemente o primeiro sinal de puberdade em meninos e indica o início da secreção de testosterona pelo testículo."
+    },
+    {
+     "key": "d",
+     "text": "Um menino que não apresente volume testicular maior que 4 mL após os 14 anos de idade deve ser considerado como atraso puberal e deve ser clinicamente avaliado."
+    },
+    {
+     "key": "e",
+     "text": "O crescimento peniano é o primeiro sinal de puberdade em meninos, precedendo o aumento do volume testicular e o desenvolvimento de pelos pubianos."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "ESFCEX R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Endocrinologia Pediátrica",
+    "tema": "Puberdade"
+   },
+   "prova": {
+    "instituicao": "ESFCEX",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-6-cermam-r1-acesso-direto-2016-q066",
+   "statement": "Os pais levam seu filho de 3 anos para consulta de Puericultura. Após avaliação detalhada, verifica-se que o z-escore do peso da criança encontra-se entre +3<+2; estatura/idade entre +2<+1; IMC entre +3<+2. Segundo os critérios da OMS, 2006. Assinale a alternativa com a avaliação do estado nutricional desta criança:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Peso e estatura adequados pra idade; risco de sobrepeso."
+    },
+    {
+     "key": "b",
+     "text": "Peso adequado pra idade; estatura adequada pra idade; eutrofia."
+    },
+    {
+     "key": "c",
+     "text": "Peso elevado pra idade; estatura adequada pra idade; sobrepeso."
+    },
+    {
+     "key": "d",
+     "text": "Peso elevado pra idade; estatura adequada pra idade; eutrofia."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "CERMAM R1 Acesso Direto 2016",
+   "taxonomia": {
+    "especialidade": "Puericultura",
+    "tema": "Consulta de puericultura"
+   },
+   "prova": {
+    "instituicao": "CERMAM",
+    "ano": 2016,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-30-hospital-angelina-caron-hac-pr-r1-acesso-direto-2026-q100",
+   "statement": "Adolescente, 15 anos, apresenta poliúria, polidipsia, vômitos; glicemia 520 mg/dL, gasometria arterial com pH 7,18 e bicarbonato 8 mEq, parcial de urina com cetonúria ++. Baseado em seu diagnóstico, qual o próximo passo para o tratamento?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Bolus de insulina endovenosa + infusão contínua."
+    },
+    {
+     "key": "b",
+     "text": "Repor volume com soro fisiológico 0,9% na dose de 10-20mL/kg e iniciar infusão de insulina contínua na dose de 0,05-0,1U/kg/h, sem realizar bolus."
+    },
+    {
+     "key": "c",
+     "text": "Corrigir eletrólitos antes da infusão de insulina contínua."
+    },
+    {
+     "key": "d",
+     "text": "Fazer insulina regular subcutânea em dose alta."
+    },
+    {
+     "key": "e",
+     "text": "Administrar Gluconato de cálcio 10% e iniciar sedação. SOCIEDADE BRASILEIRA DE PEDIATRIA. Tratado de Pediatria. 6 ed. Barueri, SP: Manole, 2024. 2 v."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Angelina Caron (HAC-PR) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Endocrinologia Pediátrica",
+    "tema": "Diabetes na infância"
+   },
+   "prova": {
+    "instituicao": "Hospital Angelina Caron (HAC-PR)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "PR",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0677-00038-medicina-de-emergencia-pediatria-677-mep-pos-prelo-q003",
+   "statement": "Qual a prescrição de quimioprofilaxia em lactentes menores de seis meses contactantes ou comunicantes de coqueluche?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Azitromicina 10 mg/Kg, uma dose ao dia durante cinco dias."
+    },
+    {
+     "key": "b",
+     "text": "Sulfametoxazol 200 mg e trimetoprima 40 mg, de 12 em 12 horas, durante cinco dias."
+    },
+    {
+     "key": "c",
+     "text": "Azitromicina, 5 mg/Kg em dose única."
+    },
+    {
+     "key": "d",
+     "text": "Sulfametoxazol 100 mg e trimetoprima 20 mg em dose única."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "AMRIGS R Mais Pediatria 2022",
+   "taxonomia": {
+    "especialidade": "Infectologia Pediátrica",
+    "tema": "Coqueluche"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2022,
+    "finalidade": "R+ · Pediatria",
+    "uf": null,
+    "banca": "FUNDATEC"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-91-uern-r1-acesso-direto-2020-q084",
+   "statement": "A adolescência é um período marcado por impulsividade, inquietude, incertezas e comportamento desafiador em meninos e meninas. Em relação a esta fase da vida NÃO PODEMOS AFIRMAR:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Ser filha de mãe adolescente representa fator que favorece a iniciação precoce."
+    },
+    {
+     "key": "b",
+     "text": "A OMS considera iniciação sexual precoce a ocorrência de relações sexuais com idademenor ou igual à 13 anos."
+    },
+    {
+     "key": "c",
+     "text": "Atentar para mudança de comportamento como fobias e masturbação excessiva, pois alterações emocionais e psíquicas são comuns em crianças/adolescentes vítimas de violência doméstica e abuso sexual."
+    },
+    {
+     "key": "d",
+     "text": "Deixar de prescrever o anticoncepcional para a menor de 14 anos por ela estar desacompanhada representa forma de negligência médica pelo risco de gravidez a queela está exposta."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "UERN R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Adolescência",
+    "tema": "Saúde do adolescente"
+   },
+   "prova": {
+    "instituicao": "UERN",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0594-00003-pediatria-pr-pos-prelo-q012",
+   "statement": "Em relação às complicações da caxumba, são afirmações corretas, EXCETO:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A orquite é um achado mais frequente em adolescentes pós-puberdade quando comparado aos pré-púberes."
+    },
+    {
+     "key": "b",
+     "text": "Na maior parte dos casos, a orquite é bilateral."
+    },
+    {
+     "key": "c",
+     "text": "Pode ocorrer atrofia dos testículos, mas a esterilidade é rara mesmo com o envolvimento bilateral."
+    },
+    {
+     "key": "d",
+     "text": "A ooforite é incomum em adolescentes pós-puberes, mas pode causar dor severa e pode ser confundida com apendicite."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "AMRIGS R Mais Pediatria 2020",
+   "taxonomia": {
+    "especialidade": "Infectologia Pediátrica",
+    "tema": "Caxumba"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2020,
+    "finalidade": "R+ · Pediatria",
+    "uf": null,
+    "banca": "FUNDATEC"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-38-ses-go-r-clinica-2022-q046",
+   "statement": "Em uma criança do sexo feminino, com idade menor de seis anos, diagnosticada com artrite idiopática juvenil oligoarticular, que apresenta pesquisa do FAN positiva, uma complicação extraarticular especialmente comum é a:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Iridociclite."
+    },
+    {
+     "key": "b",
+     "text": "Conjuntivite."
+    },
+    {
+     "key": "c",
+     "text": "Uveíte aguda."
+    },
+    {
+     "key": "d",
+     "text": "Isquemia do nervo óptico."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "SES-GO R Mais Clínica 2022",
+   "taxonomia": {
+    "especialidade": "Reumatologia Pediátrica",
+    "tema": "Artrite idiopática juvenil"
+   },
+   "prova": {
+    "instituicao": "SES-GO",
+    "ano": 2022,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-84-santa-casa-de-misericordia-de-limeira-scml-r1-acesso-direto-2020-q034",
+   "statement": "A anemia falciforme é uma alteração da hemoglobina (Hb) com modificação na estrutura molecular e com produção de Hb anormal. É uma doença de herança autossômica recessiva. Na triagem neonatal (teste do pezinho), os recém-nascidos portadores de traço falciforme apresentarão a seguinte interpretação:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "FS."
+    },
+    {
+     "key": "b",
+     "text": "FSC."
+    },
+    {
+     "key": "c",
+     "text": "FAS."
+    },
+    {
+     "key": "d",
+     "text": "FA."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Santa Casa de Misericórdia de Limeira SCML R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Neonatologia",
+    "tema": "Triagem neonatal"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de Misericórdia de Limeira SCML",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-58-instituto-e-hospital-oftalmologico-de-anapolis-r1-acesso-direto-2021-q071",
+   "statement": "Uma criança de 7 anos é atendida com tosse e febre baixa há 3 dias. Ao exame, está febril, levemente dispnéica, com aumento do tempo expiratório, murmúrio vesicular simétrico sem ruídos adventícios e oximetria de 95%. A mãe informa que a criança é portadora de asma e usa medicação inalatória contendo corticoide e broncodilatador diariamente. Qual é a conduta adequada?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Observar a evolução e manter a medicação em uso."
+    },
+    {
+     "key": "b",
+     "text": "Indicar beta-2 de curta duração e corticoide oral, mantendo medicação em uso."
+    },
+    {
+     "key": "c",
+     "text": "Suspender a medicação em uso e indicar beta-2 de curta duração e corticoide oral."
+    },
+    {
+     "key": "d",
+     "text": "Aumentar a dose da medicação em uso e observar a evolução."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Instituto e Hospital Oftalmológico de Anápolis R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Pneumologia Pediátrica",
+    "tema": "Asma na infância"
+   },
+   "prova": {
+    "instituicao": "Instituto e Hospital Oftalmológico de Anápolis",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0604-00031-pr-nefrologia-pediatria-10-pos-prelo-q013",
+   "statement": "Para a prevenção de acidentes na infância, do nascimento aos seis meses de idade, são orientações aos pais, conforme a Caderneta de Saúde da Criança do Ministério da Saúde, EXCETO:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Nunca usar talco."
+    },
+    {
+     "key": "b",
+     "text": "Proteger o berço com grades altas com, no máximo, seis centímetros entre elas."
+    },
+    {
+     "key": "c",
+     "text": "Verificar a temperatura da água do banho, sendo o ideal estar entre 23ºC e 26ºC."
+    },
+    {
+     "key": "d",
+     "text": "Transportar a criança no bebê conforto colocado no banco de trás do carro e voltado para o vidro traseiro."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "AMRIGS R Mais Pediatria 2021",
+   "taxonomia": {
+    "especialidade": "Proteção à Criança e ao Adolescente",
+    "tema": "Prevenção de acidentes e segurança infantil"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2021,
+    "finalidade": "R+ · Pediatria",
+    "uf": null,
+    "banca": "FUNDATEC"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-30-secretaria-municipal-de-saude-de-campo-grande-sms-r1-acesso-direto-2022-q031",
+   "statement": "Segundo as Diretrizes de Atenção da Triagem Auditiva Neonatal (TNA) do Ministério da Saúde (2012) são considerados neonatos ou Lactentes com indicadores de Risco para Deficiência Auditiva (LRDA) aqueles que apresentarem os seguintes fatores em suas histórias clínicas (JCIH, 2007; LEWIS et al., 2012), EXCETO:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Antecedente familiar de surdez permanente, com início desde a infância, os casos de consanguinidade devem ser incluídos."
+    },
+    {
+     "key": "b",
+     "text": "Ocorrência de qualquer uma das seguintes condições quando o tempo de permanência na UTI por mais de cinco dias: exposição a antibióticos aminoglicosídeos; hiperbilirrubinemia e anóxia perinatal."
+    },
+    {
+     "key": "c",
+     "text": "Infecções congênitas: toxoplasmose, rubéola, citomegalovírus, herpes, sífilis e HIV."
+    },
+    {
+     "key": "d",
+     "text": "Infecções bacterianas ou virais pós-natais como citomegalovírus, herpes, sarampo, varicela e meningite."
+    },
+    {
+     "key": "e",
+     "text": "Nenhuma das alternativas anteriores."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Secretaria Municipal de Saúde de Campo Grande (SMS-CG) R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Puericultura",
+    "tema": "Triagens visual e auditiva"
+   },
+   "prova": {
+    "instituicao": "Secretaria Municipal de Saúde de Campo Grande (SMS-CG)",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0924-001-acesso-direto-pos-prelo-q078",
+   "statement": "Menina de 2 anos de idade, previamente hígida, com febre, apresenta uma crise convulsiva. O caso pode ser classificado como convulsão febril simples se tiver as seguintes características: I. Crise generalizada e sem história de convulsão afebril prévia. II. Tiver duração inferior a 15 minutos e sem déficit neurológico prévio. III. Não tiver recorrência dentro de 24h e não tiver infecção no sistema nervoso central. Quais estão corretas?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Apenas I."
+    },
+    {
+     "key": "b",
+     "text": "Apenas II."
+    },
+    {
+     "key": "c",
+     "text": "Apenas III."
+    },
+    {
+     "key": "d",
+     "text": "I, II e III."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "AMRIGS R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Emergências Pediátricas",
+    "tema": "Convulsão febril e estado de mal"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-7-enare-r-cirurgia-2024-parte-2-q034",
+   "statement": "Em relação à paralisia do plexo braquial, tradicionalmente conhecida como paralisia braquial obstétrica, assinale a afirmativa incorreta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "As pupilas das crianças devem ser avaliadas."
+    },
+    {
+     "key": "b",
+     "text": "Segundo a classificação de Mallet, é considerado grau V quando a criança apresenta abdução global < 30 graus, rotação externa global < 20 graus e impossibilidade de levar a mão até o pescoço."
+    },
+    {
+     "key": "c",
+     "text": "Muitos bebês com paralisias menores se recuperam completamente; esse é o caso dos bebês que iniciam a recuperação de todos os grupos musculares nos primeiros 30 a 60 dias."
+    },
+    {
+     "key": "d",
+     "text": "Menos frequentemente o plexo inteiro, de C5 a T1 está afetado. Raramente, a parte inferior do tronco é a parte mais afetada (paralisia de Klumke)."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "ENARE R Mais Cirurgia 2024",
+   "taxonomia": {
+    "especialidade": "Neonatologia",
+    "tema": "Tocotraumatismos"
+   },
+   "prova": {
+    "instituicao": "ENARE",
+    "ano": 2024,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": "FGV"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-53-iamspe-r1-acesso-direto-2026-q089",
+   "statement": "O Programa Nacional de Imunizações (PNI), criado em 1973, representa uma das políticas públicas de saúde mais bem-sucedidas do Brasil, sendo responsável pela erradicação e controle de diversas doenças imunopreveníveis. O calendário vacinal estabelecido pelo Ministério da Saúde define os imunobiológicos que devem ser administrados em cada faixa etária, garantindo proteção adequada desde os primeiros dias de vida. A vacinação precoce é fundamental para proteger o recém-nascido contra doenças graves, considerando a imaturidade do sistema imunológico nessa fase. De acordo com o calendário vacinal do PNI vigente, as vacinas que a criança deverá receber no primeiro mês de vida (ao nascer) são:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "BCG e Hepatite B."
+    },
+    {
+     "key": "b",
+     "text": "Hepatite B e VIP."
+    },
+    {
+     "key": "c",
+     "text": "BCG, Hepatite B e Rotavírus."
+    },
+    {
+     "key": "d",
+     "text": "Hepatite A, BCG e Tríplice viral."
+    },
+    {
+     "key": "e",
+     "text": "Pneumocócica 10 e BCG."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "IAMSPE R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Puericultura",
+    "tema": "Imunizações"
+   },
+   "prova": {
+    "instituicao": "IAMSPE",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-55-instituto-e-hospital-oftalmologico-de-anapolis-r1-acesso-direto-2020-q061",
+   "statement": "Após um período expulsivo prolongado de parto vaginal, um bebê nasce em apneia e com hipotonia generalizada. É levado ao berço de reanimação e, após os passos iniciais, apresenta FC = 80bpm e apneia. Após o 1º ciclo de Ventilação com Pressão Positiva (VPP) com máscara facial e oxigênio a 21%, a FC é de 80bpm, a respiração é irregular, e o recém-nascido apresenta cianose generalizada. O oxímetro de pulso ainda não mostra a saturação de oxigênio. O próximo passo na reanimação é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Oferecer oxigênio a 100% por via inalatória."
+    },
+    {
+     "key": "b",
+     "text": "Verificar o ajuste da máscara à face do recém-nascido e repetir a VPP com oxigênio a 21%, por mais 30 segundos."
+    },
+    {
+     "key": "c",
+     "text": "Intubar o recém-nascido e realizar a VPP com balão e cânula orotraqueal, com oxigênio a 100%."
+    },
+    {
+     "key": "d",
+     "text": "Iniciar massagem cardíaca e oferecer oxigênio por máscara não reinalante."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Instituto e Hospital Oftalmológico de Anápolis R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Neonatologia",
+    "tema": "Reanimação neonatal"
+   },
+   "prova": {
+    "instituicao": "Instituto e Hospital Oftalmológico de Anápolis",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  }
+ ]
+}
