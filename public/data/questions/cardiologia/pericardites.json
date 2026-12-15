@@ -475,34 +475,6 @@
       "source": "USP-RP R1 2022",
       "reviewed": false,
       "created_at": "2026-07-26T00:00:00.000Z"
-    },
-    {
-      "id": "peri_017",
-      "statement": "Homem, 58 anos, com anasarca e dispneia. Apresenta turgência jugular patológica, com sinal de Kussmaul e retração do ápice cardíaco na sístole (sinal de Broadbent). A radiografia de tórax é normal. ECG com baixa voltagem. O diagnóstico mais provável é:",
-      "alternatives": [
-        {
-          "key": "a",
-          "text": "Tamponamento cardíaco."
-        },
-        {
-          "key": "b",
-          "text": "Cardiomiopatia restritiva."
-        },
-        {
-          "key": "c",
-          "text": "Infarto de VD."
-        },
-        {
-          "key": "d",
-          "text": "Pericardite constritiva."
-        }
-      ],
-      "correct_key": "d",
-      "explanation": "Sinal de Kussmaul (elevação paradoxal da pressão venosa jugular na inspiração) associado ao sinal de Broadbent (retração sistólica do ápice/parede torácica posterolateral, por aderência do pericárdio espessado) são achados semiológicos clássicos e relativamente específicos de pericardite constritiva, diferenciando-a do tamponamento cardíaco (onde o Kussmaul tipicamente está ausente) e da cardiomiopatia restritiva verdadeira.",
-      "theme": "peri_aguda",
-      "difficulty": "dificil",
-      "reviewed": false,
-      "created_at": "2026-07-27T00:00:00.000Z"
     }
   ]
 }
