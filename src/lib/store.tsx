@@ -28,9 +28,23 @@ export interface ExecSimulado {
   atual: number
   segundosRestantes: number
 }
-export type Motivo = 'nao_sabia' | 'confundi' | 'atencao' | 'chute'
-export const MOTIVOS: Record<Motivo, string> = {
-  nao_sabia: 'Não sabia', confundi: 'Confundi conceitos', atencao: 'Falta de atenção', chute: 'Chutei',
+/** Tipo de erro: um dos prontos abaixo ou um criado pelo aluno ("p_" + id). */
+export type Motivo = string
+export const MOTIVOS: Record<string, string> = {
+  nao_sabia: 'Não sabia o conteúdo', confundi: 'Confundi conceitos', atencao: 'Falta de atenção', leitura: 'Li o enunciado errado',
+  esqueci: 'Esqueci na hora', chute: 'Chutei',
+}
+export interface MotivoProprio { id: string; nome: string }
+/** Tipos de erro na ordem em que aparecem: os prontos e depois os do aluno. */
+export function listaMotivos(d: UserData): { id: string; nome: string; proprio: boolean }[] {
+  return [
+    ...Object.entries(MOTIVOS).map(([id, nome]) => ({ id, nome, proprio: false })),
+    ...(d.motivosProprios || []).map(m => ({ id: m.id, nome: m.nome, proprio: true })),
+  ]
+}
+export function nomeMotivo(d: UserData, id?: string) {
+  if (!id) return undefined
+  return MOTIVOS[id] || d.motivosProprios?.find(m => m.id === id)?.nome
 }
 export interface ItemErro {
   q: string
@@ -64,6 +78,8 @@ export interface UserData {
   srs: Record<string, SRSCard> // por id de flashcard (próprios e da base)
   revisoesFc: string[] // datas ISO de cada revisão de flashcard
   riscadas: Record<string, string[]>
+  /** tipos de erro criados pelo aluno */
+  motivosProprios: MotivoProprio[]
   prefs: Prefs
   filtro: Filtro
   /** versão da árvore de assuntos em que o filtro foi salvo (os assuntos são guardados por posição) */
@@ -75,7 +91,7 @@ export const ARVORE_ASSUNTOS = 'taxonomia-561'
 
 const VAZIO: UserData = {
   versao: 1, tentativas: [], pastas: [], listas: [], simulados: {}, caderno: {}, flashcards: [], srs: {}, revisoesFc: [],
-  riscadas: {}, prefs: { porPagina: 5, fonte: 1, metaDiaria: 30, ordem: 'padrao' }, filtro: FILTRO_VAZIO, arvoreFiltro: ARVORE_ASSUNTOS,
+  riscadas: {}, motivosProprios: [], prefs: { porPagina: 5, fonte: 1, metaDiaria: 30, ordem: 'padrao' }, filtro: FILTRO_VAZIO, arvoreFiltro: ARVORE_ASSUNTOS,
 }
 
 // Revisão do caderno de erros: volta em 1, 3, 7 e 15 dias; sai depois de 2 acertos seguidos.
@@ -122,6 +138,9 @@ interface Ctx {
   finalizarSimulado: (id: string, gabarito: Record<string, string>) => void
   reiniciarSimulado: (id: string) => void
   marcarMotivo: (q: string, motivo?: Motivo, nota?: string) => void
+  adicionarAoCaderno: (q: string, motivo?: Motivo, nota?: string) => void
+  criarMotivo: (nome: string) => MotivoProprio
+  excluirMotivo: (id: string) => void
   removerDoCaderno: (q: string) => void
   criarFlashcard: (f: Omit<Flashcard, 'id' | 'criadoEm'>) => Flashcard
   editarFlashcard: (id: string, p: Partial<Flashcard>) => void
@@ -165,17 +184,17 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
     const tentativas = [...d.tentativas, { q, alt, ok, em: agora, origem, ref }]
     const caderno = { ...d.caderno }
     const it = caderno[q]
-    if (!ok) {
-      caderno[q] = {
-        q, motivo: it?.motivo, nota: it?.nota, nivel: 0, proxima: somarDias(INTERVALOS[0]), acertosSeguidos: 0,
-        vezesErrada: (it?.vezesErrada || 0) + 1, entrouEm: it && !it.dominadaEm ? it.entrouEm : agora, dominadaEm: undefined,
-      }
-    } else if (it && !it.dominadaEm) {
-      const acertosSeguidos = it.acertosSeguidos + 1
-      const nivel = Math.min(it.nivel + 1, INTERVALOS.length - 1)
-      caderno[q] = {
-        ...it, acertosSeguidos, nivel, proxima: somarDias(INTERVALOS[nivel]),
-        dominadaEm: acertosSeguidos >= ACERTOS_PARA_SAIR ? agora : undefined,
+    // A questão só entra no caderno quando o aluno escolhe; aqui só atualiza a revisão de quem já está lá.
+    if (it && !it.dominadaEm) {
+      if (!ok) {
+        caderno[q] = { ...it, nivel: 0, proxima: somarDias(INTERVALOS[0]), acertosSeguidos: 0, vezesErrada: it.vezesErrada + 1 }
+      } else {
+        const acertosSeguidos = it.acertosSeguidos + 1
+        const nivel = Math.min(it.nivel + 1, INTERVALOS.length - 1)
+        caderno[q] = {
+          ...it, acertosSeguidos, nivel, proxima: somarDias(INTERVALOS[nivel]),
+          dominadaEm: acertosSeguidos >= ACERTOS_PARA_SAIR ? agora : undefined,
+        }
       }
     }
     return { ...d, tentativas, caderno }
@@ -228,6 +247,25 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
       up(d => ({ ...d, simulados: { ...d.simulados, [id]: { ...d.simulados[id], finalizadoEm: new Date().toISOString() } } }))
     },
     reiniciarSimulado: id => up(d => { const s = { ...d.simulados }; delete s[id]; return { ...d, simulados: s } }),
+    adicionarAoCaderno: (q, motivo, nota) => up(d => {
+      const agora = new Date().toISOString()
+      const it = d.caderno[q]
+      const erros = d.tentativas.filter(t => t.q === q && !t.ok).length
+      return { ...d, caderno: { ...d.caderno, [q]: {
+        q, motivo: motivo ?? it?.motivo, nota: nota ?? it?.nota, nivel: 0, proxima: somarDias(INTERVALOS[0]), acertosSeguidos: 0,
+        vezesErrada: Math.max(erros, it?.vezesErrada || 0), entrouEm: it && !it.dominadaEm ? it.entrouEm : agora, dominadaEm: undefined,
+      } } }
+    }),
+    criarMotivo: nome => {
+      const m: MotivoProprio = { id: 'p_' + uid(), nome: nome.trim().slice(0, 40) }
+      up(d => ({ ...d, motivosProprios: [...(d.motivosProprios || []), m] }))
+      return m
+    },
+    excluirMotivo: id => up(d => ({
+      ...d,
+      motivosProprios: (d.motivosProprios || []).filter(m => m.id !== id),
+      caderno: Object.fromEntries(Object.entries(d.caderno).map(([k, v]) => [k, v.motivo === id ? { ...v, motivo: undefined } : v])),
+    })),
     marcarMotivo: (q, motivo, nota) => up(d => d.caderno[q] ? { ...d, caderno: { ...d.caderno, [q]: { ...d.caderno[q], motivo, nota: nota ?? d.caderno[q].nota } } } : d),
     removerDoCaderno: q => up(d => { const c = { ...d.caderno }; delete c[q]; return { ...d, caderno: c } }),
     criarFlashcard: f => {

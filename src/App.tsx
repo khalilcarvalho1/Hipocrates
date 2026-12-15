@@ -12,7 +12,7 @@ import { SimuladoPage } from '@/app/SimuladoPage'
 import { CadernoPage } from '@/app/CadernoPage'
 import { FlashcardsPage } from '@/app/FlashcardsPage'
 const DesempenhoPage = lazy(() => import('@/app/DesempenhoPage').then(m => ({ default: m.DesempenhoPage })))
-import { CadastroPage, EsqueciSenhaPage, LoginPage, NovaSenhaPage } from '@/app/AuthPages'
+import { AuthCallbackPage, CadastroPage, EsqueciSenhaPage, LoginPage, NovaSenhaPage } from '@/app/AuthPages'
 
 function StoreDoUsuario({ children }: { children: ReactNode }) {
   const { user } = useAuthContext()
@@ -30,6 +30,7 @@ export default function App() {
               <Route path="/cadastro" element={<CadastroPage />} />
               <Route path="/esqueci-a-senha" element={<EsqueciSenhaPage />} />
               <Route path="/reset-password" element={<NovaSenhaPage />} />
+              <Route path="/auth/callback" element={<AuthCallbackPage />} />
               {/* endereços antigos da LAMMI */}
               <Route path="/register" element={<Navigate to="/cadastro" replace />} />
               <Route path="/forgot-password" element={<Navigate to="/esqueci-a-senha" replace />} />

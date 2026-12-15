@@ -115,7 +115,7 @@ export function CriarDrawer({ idx, ids, tipoInicial, nomeInicial, onClose }: {
         </div>
       }
       footer={<>
-        {erro && nome && <span className="small" style={{ color: 'var(--err)', textAlign: 'center' }}>{erro}</span>}
+        {erro && <span className="small" style={{ color: 'var(--err)', textAlign: 'center' }}>{erro}</span>}
         <button className="btn btn-primary btn-lg btn-block" disabled={!!erro} onClick={() => setEtapa('local')}>Escolher onde salvar <Icon name="arrowR" size={18} /></button>
       </>}
     >

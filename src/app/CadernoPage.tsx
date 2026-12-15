@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '@/ui/Icon'
 import { Empty, Loading, dataCurta, fmt, useIndex, useToast } from '@/ui/kit'
 import { usePageTitle } from '@/ui/Shell'
-import { ACERTOS_PARA_SAIR, INTERVALOS, ItemErro, MOTIVOS, Motivo, errosParaRevisar, hoje, useStore } from '@/lib/store'
+import { ACERTOS_PARA_SAIR, INTERVALOS, ItemErro, Motivo, errosParaRevisar, hoje, listaMotivos, nomeMotivo, useStore } from '@/lib/store'
+import { Sheet } from '@/ui/Tela'
+import { ChipsTipoErro } from './TiposErro'
 import { Question, getQuestions } from '@/lib/qindex'
 
 type Aba = 'ativas' | 'dominadas'
@@ -11,7 +13,9 @@ type Aba = 'ativas' | 'dominadas'
 export function CadernoPage() {
   usePageTitle('Caderno de erros', 'Cada erro volta para revisão em 1, 3, 7 e 15 dias')
   const { idx } = useIndex()
-  const { data, removerDoCaderno, criarLista } = useStore()
+  const { data, removerDoCaderno, criarLista, marcarMotivo, excluirMotivo } = useStore()
+  const [editar, setEditar] = useState<string | null>(null)
+  const [gerenciar, setGerenciar] = useState(false)
   const navigate = useNavigate()
   const toast = useToast()
   const [aba, setAba] = useState<Aba>('ativas')
@@ -66,7 +70,7 @@ export function CadernoPage() {
         <div className="card stat"><div className="k">No caderno</div><div className="v">{fmt(ativas.length)}</div><div className="s">questões em revisão</div></div>
         <div className="card stat"><div className="k">Para hoje</div><div className="v" style={{ color: 'var(--gold-2)' }}>{fmt(hojeN)}</div><div className="s">chegaram no dia de revisão</div></div>
         <div className="card stat"><div className="k">Dominadas</div><div className="v" style={{ color: 'var(--ok)' }}>{fmt(dominadas.length)}</div><div className="s">saíram depois de {ACERTOS_PARA_SAIR} acertos</div></div>
-        <div className="card stat"><div className="k">Sem motivo</div><div className="v">{fmt(ativas.filter(i => !i.motivo).length)}</div><div className="s">marque o porquê do erro</div></div>
+        <div className="card stat"><div className="k">Sem motivo</div><div className="v">{fmt(ativas.filter(i => !i.motivo).length)}</div><div className="s">marque o tipo de erro</div></div>
       </div>
 
       <div className="tabs mb-16" style={{ background: 'transparent', paddingLeft: 0 }}>
@@ -77,15 +81,16 @@ export function CadernoPage() {
       {!base.length ? (
         <Empty
           title={aba === 'ativas' ? 'Seu caderno está vazio' : 'Nenhuma questão dominada ainda'}
-          text={aba === 'ativas' ? 'Toda questão que você errar entra aqui automaticamente, com data para voltar.' : 'Acerte a mesma questão duas vezes seguidas nas revisões e ela aparece aqui.'}
+          text={aba === 'ativas' ? 'Depois de responder, toque em Adicionar ao caderno nas questões que quer revisar. Cada uma volta em 1, 3, 7 e 15 dias.' : 'Acerte a mesma questão duas vezes seguidas nas revisões e ela aparece aqui.'}
           action={aba === 'ativas' && <Link className="btn btn-primary" to="/questoes">Resolver questões</Link>}
         />
       ) : (<>
         <div className="row wrap mb-8" style={{ gap: 6 }}>
-          <span className="small muted" style={{ fontWeight: 800, marginRight: 4 }}>Motivo</span>
+          <span className="small muted" style={{ fontWeight: 800, marginRight: 4 }}>Tipo de erro</span>
           <button className={`chip chip-click${motivo === null ? ' on' : ''}`} onClick={() => setMotivo(null)}>Todos</button>
-          {(Object.keys(MOTIVOS) as Motivo[]).map(m => <button key={m} className={`chip chip-click${motivo === m ? ' on' : ''}`} onClick={() => setMotivo(m)}>{MOTIVOS[m]} ({base.filter(i => i.motivo === m).length})</button>)}
-          <button className={`chip chip-click${motivo === 'sem' ? ' on' : ''}`} onClick={() => setMotivo('sem')}>Sem motivo</button>
+          {listaMotivos(data).map(m => { const n = base.filter(i => i.motivo === m.id).length; return (n > 0 || motivo === m.id) && <button key={m.id} className={`chip chip-click${motivo === m.id ? ' on' : ''}`} onClick={() => setMotivo(m.id)}>{m.nome} ({n})</button> })}
+          <button className={`chip chip-click${motivo === 'sem' ? ' on' : ''}`} onClick={() => setMotivo('sem')}>Sem tipo ({base.filter(i => !i.motivo).length})</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => setGerenciar(true)}><Icon name="tag" size={14} />Meus tipos de erro</button>
         </div>
         <div className="row wrap mb-16" style={{ gap: 6 }}>
           <span className="small muted" style={{ fontWeight: 800, marginRight: 4 }}>Especialidade</span>
@@ -110,7 +115,7 @@ export function CadernoPage() {
                 <div className="row between wrap" style={{ gap: 8 }}>
                   <div className="row wrap" style={{ gap: 6 }}>
                     <span className="pill">{r ? idx.areaOf(r).esp : 'Questão removida'}</span>
-                    {i.motivo ? <span className="chip chip-err">{MOTIVOS[i.motivo]}</span> : <span className="chip">Sem motivo</span>}
+                    <button className={`chip chip-click${i.motivo ? ' chip-err' : ''}`} onClick={() => setEditar(i.q)} title="Mudar tipo de erro">{nomeMotivo(data, i.motivo) || 'Marcar tipo de erro'}</button>
                     <span className="chip">Errou {i.vezesErrada}×</span>
                     {!i.dominadaEm && <span className="chip">Revisão {i.nivel + 1} de {INTERVALOS.length}</span>}
                   </div>
@@ -130,8 +135,30 @@ export function CadernoPage() {
             )
           })}
         </div>
+        {editar && data.caderno[editar] && (
+          <Sheet title="Tipo de erro" onClose={() => setEditar(null)} footer={<button className="btn btn-primary btn-block" onClick={() => setEditar(null)}>Pronto</button>}>
+            <div style={{ padding: '4px 12px 8px' }}>
+              <ChipsTipoErro valor={data.caderno[editar].motivo} onChange={m => marcarMotivo(editar, m)} />
+              <input className="input mt-16" placeholder="Anotação para a revisão (opcional)" defaultValue={data.caderno[editar].nota || ''} onBlur={e => marcarMotivo(editar, data.caderno[editar].motivo, e.target.value)} />
+            </div>
+          </Sheet>
+        )}
         {vis.length > limite && <div className="row mt-16" style={{ justifyContent: 'center' }}><button className="btn btn-outline" onClick={() => setLimite(l => l + 30)}>Mostrar mais</button></div>}
       </>)}
+      {gerenciar && (
+        <Sheet title="Meus tipos de erro" onClose={() => setGerenciar(false)} footer={<button className="btn btn-primary btn-block" onClick={() => setGerenciar(false)}>Pronto</button>}>
+          <div style={{ padding: '4px 12px 8px' }}>
+            <p className="small muted mb-8">Crie os seus próprios tipos para separar os erros do seu jeito. Os prontos não podem ser apagados.</p>
+            {listaMotivos(data).filter(m => m.proprio).map(m => (
+              <div key={m.id} className="row between" style={{ padding: '8px 0', borderBottom: '1px solid var(--border-soft)' }}>
+                <span style={{ fontWeight: 700 }}>{m.nome}</span>
+                <button className="btn btn-ghost btn-sm" onClick={() => { excluirMotivo(m.id); toast('Tipo apagado; as questões ficaram sem tipo') }}><Icon name="trash" size={14} />Apagar</button>
+              </div>
+            ))}
+            <div className="mt-16"><ChipsTipoErro onChange={() => {}} /></div>
+          </div>
+        </Sheet>
+      )}
     </div>
   )
 }

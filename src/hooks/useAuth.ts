@@ -53,16 +53,22 @@ export function useAuth() {
     return () => subscription.unsubscribe()
   }, [loadProfile])
 
+  // a volta do Google e o link de confirmação caem numa página que espera a sessão
+  const retorno = () => `${window.location.origin}/auth/callback`
+
   const signInWithGoogle = () => supabase.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: window.location.origin }
+    options: { redirectTo: retorno() }
   })
 
   const signInWithEmail = (email: string, password: string) =>
     supabase.auth.signInWithPassword({ email, password })
 
   const signUpWithEmail = (email: string, password: string, displayName: string) =>
-    supabase.auth.signUp({ email, password, options: { data: { display_name: displayName } } })
+    supabase.auth.signUp({ email, password, options: { data: { display_name: displayName }, emailRedirectTo: retorno() } })
+
+  const resendConfirmation = (email: string) =>
+    supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: retorno() } })
 
   const sendPasswordReset = (email: string) =>
     supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` })
@@ -77,6 +83,7 @@ export function useAuth() {
     signInWithGoogle,
     signInWithEmail,
     signUpWithEmail,
+    resendConfirmation,
     sendPasswordReset,
     updatePassword,
     signOut,

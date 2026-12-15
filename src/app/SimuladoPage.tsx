@@ -50,7 +50,7 @@ function Intro({ idx, l }: { idx: QIndex; l: Lista }) {
           <li>O relógio corre desde o início. Quando o tempo acaba, o simulado é entregue com o que estiver marcado.</li>
           <li>Você pode marcar, trocar e deixar questões para depois. A correção só aparece no final.</li>
           <li>Se sair da página, o simulado continua de onde parou.</li>
-          <li>As erradas vão para o caderno de erros quando você finalizar.</li>
+          <li>No resultado, você escolhe quais erradas guardar no caderno de erros.</li>
         </ul>
       </div>
       <div className="card card-pad mb-24">
@@ -167,7 +167,7 @@ function Prova({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Question
 }
 
 function Resultado({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Question> }) {
-  const { data, reiniciarSimulado, criarLista } = useStore()
+  const { data, reiniciarSimulado, criarLista, adicionarAoCaderno } = useStore()
   const navigate = useNavigate()
   const toast = useToast()
   const ex = data.simulados[l.id]
@@ -248,7 +248,12 @@ function Resultado({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Ques
       <div className="row wrap" style={{ gap: 10 }}>
         <button className="btn btn-primary" onClick={() => setRevisar(0)}><Icon name="eye" size={16} />Revisar questões</button>
         {erradasIds.length > 0 && <button className="btn btn-outline" onClick={() => { const n = criarLista({ nome: `${l.nome} · erradas e em branco`.slice(0, 100), pasta: l.pasta, questoes: erradasIds, tipo: 'lista' }); toast('Lista criada'); navigate(`/listas/${n.id}`) }}><Icon name="listas" size={16} />Lista com erradas e em branco</button>}
-        <Link className="btn btn-outline" to="/caderno-de-erros"><Icon name="caderno" size={16} />Caderno de erros</Link>
+        {(() => {
+          const fora = l.questoes.filter(id => ex.respostas[id] && !ok(id) && !(data.caderno[id] && !data.caderno[id].dominadaEm))
+          return fora.length > 0
+            ? <button className="btn btn-outline" onClick={() => { fora.forEach(id => adicionarAoCaderno(id)); toast(`${fora.length} ${fora.length === 1 ? 'questão guardada' : 'questões guardadas'} no caderno de erros`) }}><Icon name="caderno" size={16} />Guardar as {fora.length} erradas no caderno</button>
+            : <Link className="btn btn-outline" to="/caderno-de-erros"><Icon name="caderno" size={16} />Caderno de erros</Link>
+        })()}
         <button className="btn btn-ghost" onClick={() => reiniciarSimulado(l.id)}><Icon name="refresh" size={16} />Refazer</button>
       </div>
     </div>

@@ -106,7 +106,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
         if (q.alternatives.some(a => a.key === key) && !(data.riscadas[qid] || []).includes(key)) set({ ...est, sel: key })
       } else if (q && (e.key === 'Enter' || e.key === ' ') && est.sel && !est.resp) {
         responder(qid, est.sel, est.sel === q.correct_key, origem, lista?.id); set({ ...est, resp: est.sel }); e.preventDefault()
-      } else if (q && k === 's' && (est.resp || est.sol)) set({ ...est, sol: !est.sol })
+      } else if (q && k === 's' && est.resp) set({ ...est, sol: !est.sol })
       else if (e.key === '?') setAtalhos(true)
     }
     window.addEventListener('keydown', h)

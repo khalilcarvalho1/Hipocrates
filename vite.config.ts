@@ -35,10 +35,11 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/assets\//],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
+            // só leituras de dados; login e sessão (/auth/v1) nunca passam pelo cache
+            urlPattern: ({ url, request }) => request.method === 'GET' && /\.supabase\.co$/i.test(url.hostname) && url.pathname.startsWith('/rest/v1/'),
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'supabase-api-cache',
+              cacheName: 'supabase-dados',
               expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
             },

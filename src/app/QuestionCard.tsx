@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Icon } from '@/ui/Icon'
 import { useToast } from '@/ui/kit'
-import { MOTIVOS, Motivo, Origem, useStore } from '@/lib/store'
+import { Origem, useStore } from '@/lib/store'
 import { QIndex, Question, rotuloProva } from '@/lib/qindex'
 import { AddListaDrawer, FlashcardDrawer, HistoricoModal } from './modais'
+import { PainelCaderno } from './TiposErro'
 
 export interface EstadoQ { sel?: string; resp?: string; sol?: boolean }
 
@@ -15,7 +16,7 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
   /** uma questão por vez: o botão Responder fica na barra fixa de baixo */
   respostaNoRodape?: boolean
 }) {
-  const { data, riscar, responder, marcarMotivo, ultima } = useStore()
+  const { data, riscar, responder, ultima } = useStore()
   const toast = useToast()
   const row = idx.byId.get(q.id)
   const [topicos, setTopicos] = useState(false)
@@ -25,7 +26,6 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
   const certa = estado.resp === q.correct_key
   const prova = row ? rotuloProva(idx, row) : { inst: null, ano: null, fin: null }
   const ult = ultima.get(q.id)
-  const item = data.caderno[q.id]
 
   const escolher = (k: string) => {
     if (respondida) return
@@ -100,20 +100,19 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
               <Icon name={certa ? 'check' : 'x'} size={15} stroke={3} />{certa ? 'Resposta certa' : `Resposta errada · gabarito ${q.correct_key.toUpperCase()}`}
             </span>
           )}
-          {(respondida || estado.sol) && q.explanation && (
+          {respondida && q.explanation && (
             <button className="btn btn-outline btn-sm" onClick={() => setEstado({ ...estado, sol: !estado.sol })}>
               <Icon name="eye" size={15} />{estado.sol ? 'Ocultar comentário' : 'Ver comentário'}
             </button>
           )}
           {respondida && <button className="btn btn-ghost btn-sm" onClick={() => setModal('fc')}><Icon name="flashcards" size={15} />Virar flashcard</button>}
           <div style={{ flex: 1 }} />
-          {!respondida && q.explanation && <button className="link small" onClick={() => setEstado({ ...estado, sol: !estado.sol })}>{estado.sol ? 'Ocultar' : 'Ver'} comentário sem responder</button>}
         </div>
       )}
 
-      {respondida && !certa && item && !item.dominadaEm && <Motivos q={q.id} motivo={item.motivo} nota={item.nota} marcar={marcarMotivo} />}
+      {respondida && <PainelCaderno key={q.id} q={q.id} certa={certa} />}
 
-      {estado.sol && q.explanation && !modoProva && (
+      {respondida && estado.sol && q.explanation && !modoProva && (
         <div className="solution">
           <h5>Comentário · gabarito {q.correct_key.toUpperCase()}</h5>
           {q.explanation}
@@ -124,20 +123,5 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
       {modal === 'fc' && <FlashcardDrawer inicial={{ origemQ: q.id, deck: row ? idx.areaOf(row).esp : 'Meus flashcards' }} onClose={() => setModal(null)} />}
       {modal === 'hist' && <HistoricoModal q={q.id} onClose={() => setModal(null)} />}
     </article>
-  )
-}
-
-function Motivos({ q, motivo, nota, marcar }: { q: string; motivo?: Motivo; nota?: string; marcar: (q: string, m?: Motivo, n?: string) => void }) {
-  const [txt, setTxt] = useState(nota || '')
-  return (
-    <div className="motivos">
-      <div className="title">Foi para o caderno de erros. Por que você errou?</div>
-      <div className="row wrap" style={{ gap: 6 }}>
-        {(Object.keys(MOTIVOS) as Motivo[]).map(m => (
-          <button key={m} className={`chip chip-click${motivo === m ? ' on' : ''}`} onClick={() => marcar(q, motivo === m ? undefined : m)}>{MOTIVOS[m]}</button>
-        ))}
-      </div>
-      <input className="input mt-8" placeholder="Anotação para a revisão (opcional)" value={txt} onChange={e => setTxt(e.target.value)} onBlur={() => marcar(q, motivo, txt)} />
-    </div>
   )
 }

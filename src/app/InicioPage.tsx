@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useMemo } from 'react'
 import { Icon } from '@/ui/Icon'
-import { SELO, Stepper, fmt, pct, useIndex } from '@/ui/kit'
+import { SELO, Stepper, fmt, nomeDoAluno, pct, useIndex } from '@/ui/kit'
 import { usePageTitle } from '@/ui/Shell'
 import { errosParaRevisar, hoje, questoesHoje, sequencia, useStore } from '@/lib/store'
 import { useAuthContext } from '@/contexts/AuthContext'
@@ -15,7 +15,7 @@ export function InicioPage() {
   const { user, profile } = useAuthContext()
   const base = useBaseFlashcards()
   const navigate = useNavigate()
-  const nome = profile?.display_name?.split(' ')[0] || (user?.user_metadata as any)?.display_name?.split(' ')[0]
+  const nome = user ? nomeDoAluno(user, profile) : ''
 
   const feitas = questoesHoje(data)
   const meta = data.prefs.metaDiaria

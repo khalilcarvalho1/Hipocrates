@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { Icon } from './Icon'
-import { useEsc } from './kit'
+import { NaFrente, useEsc } from './kit'
 
 /**
  * Tela de navegação em camadas: no celular ocupa a tela toda e entra deslizando
@@ -20,7 +20,7 @@ export function Tela({ title, onBack, onClose, actions, children, footer, sub, v
 }) {
   useEsc(onClose || onBack)
   return (
-    <>
+    <NaFrente>
       <div className="overlay tela-overlay" onClick={onClose || onBack} />
       <section className="tela" role="dialog" aria-modal="true">
         <header className="tela-head">
@@ -35,7 +35,7 @@ export function Tela({ title, onBack, onClose, actions, children, footer, sub, v
         <div className="tela-body">{children}</div>
         {footer && <footer className="tela-foot">{footer}</footer>}
       </section>
-    </>
+    </NaFrente>
   )
 }
 
@@ -43,7 +43,7 @@ export function Tela({ title, onBack, onClose, actions, children, footer, sub, v
 export function Sheet({ title, onClose, children, footer }: { title?: ReactNode; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
   useEsc(onClose)
   return (
-    <>
+    <NaFrente>
       <div className="overlay sheet-overlay" onClick={onClose} />
       <div className="sheet" role="dialog" aria-modal="true">
         <div className="sheet-grip" aria-hidden="true" />
@@ -56,7 +56,7 @@ export function Sheet({ title, onClose, children, footer }: { title?: ReactNode;
         <div className="sheet-body">{children}</div>
         {footer && <div className="sheet-foot">{footer}</div>}
       </div>
-    </>
+    </NaFrente>
   )
 }
 
