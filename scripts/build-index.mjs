@@ -78,27 +78,8 @@ const AREA_MAP = {
 }
 const GA_ORDER = ['Clínica Médica', 'Cirurgia', 'Ginecologia e Obstetrícia', 'Pediatria', 'Medicina Preventiva', 'Outros']
 
-// ── 3. Instituições (lista pública coletada no levantamento) -> UF ────────────
-const instUF = new Map()
-const instCsv = '/mnt/project-files/banco-questoes/analise-estrategia/listas/instituicoes.csv'
-const localInstCsv = path.join(ROOT, 'scripts', 'instituicoes-uf.csv')
-const csvPath = fs.existsSync(localInstCsv) ? localInstCsv : instCsv
-if (fs.existsSync(csvPath)) {
-  const rows = fs.readFileSync(csvPath, 'utf8').replace(/^﻿/, '').split('\n').slice(1)
-  for (const r of rows) {
-    const [uf, , sigla] = r.split(',')
-    if (uf && sigla) instUF.set(sigla.trim().toUpperCase(), uf.trim())
-  }
-}
-// Siglas que aparecem nas questões e não batem 1:1 com a lista
-const UF_EXTRA = {
-  'USP': 'SP', 'USP-RP': 'SP', 'UNICAMP': 'SP', 'UNIFESP': 'SP', 'UNESP': 'SP', 'FAMERP': 'SP', 'FAMEMA': 'SP',
-  'SUS-SP': 'SP', 'IAMSPE': 'SP', 'ABC': 'SP', 'SCM-SP': 'SP', 'HSL-SP': 'SP', 'CASA-SP': 'SP', 'HMA-SP': 'SP',
-  'SCMRP': 'SP', 'FMJ': 'SP', 'UNAERP': 'SP', 'HSJC': 'SP', 'ISCMSC': 'SP', 'SES-DF': 'DF', 'HOB-DF': 'DF',
-  'PSU-GO': 'GO', 'UERJ': 'RJ', 'UEL': 'PR', 'UEPA': 'PA', 'SUS-BA': 'BA', 'UERN': 'RN', 'PUC-RS': 'RS',
-  'ENARE': 'BR', 'INEP': 'BR', 'REVALIDA': 'BR', 'HNJ': 'SP', 'SCML': 'SP', 'ISCMA': 'SP', 'SCMMA': 'SP', 'CMC': 'PR',
-  'FGV': 'BR',
-}
+// ── 3. Instituições -> UF (scripts/uf.mjs, usado também pelo índice do Supabase) ──
+import { ufFor } from './uf.mjs'
 
 const FIN_MAP = [
   [/^R1$/i, 'Residência · Acesso direto'],
@@ -122,10 +103,6 @@ function parseSource(src) {
   return { inst, ano, fin, prova: s }
 }
 
-function ufFor(inst) {
-  const key = inst.toUpperCase().split(' ')[0]
-  return UF_EXTRA[key] || instUF.get(key) || UF_EXTRA[inst.toUpperCase()] || instUF.get(inst.toUpperCase()) || null
-}
 
 // ── 4. Árvore da taxonomia e tabela de correspondência ───────────────────────
 function lerCsv(arquivo) {

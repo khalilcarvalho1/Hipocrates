@@ -1,11 +1,17 @@
 // Índice compacto de todas as questões (public/data/index.json, gerado por
-// scripts/build-index.mjs). Permite filtrar e contar ao vivo no navegador sem
-// baixar os enunciados; o texto completo é buscado por arquivo só na hora de
-// resolver.
+// scripts/build-index.mjs com os arquivos e completado no build por
+// scripts/build-index-db.mjs com as tabelas questoes e provas do Supabase).
+// Permite filtrar e contar ao vivo no navegador sem baixar os enunciados; o texto
+// completo é buscado só na hora de resolver: por arquivo para as questões da LAMMI
+// e no Supabase, só as da página aberta, para as do banco.
+import { supabase } from '@/services/supabaseClient'
 
 export interface QRow {
   id: string
+  /** arquivo em public/data/questions (-1 quando a questão vem do Supabase) */
   file: number
+  /** prova do Supabase (-1 quando vem de arquivo) */
+  prova: number
   subj: number
   inst: number
   ano: number
@@ -39,6 +45,10 @@ export interface QIndex {
   ufs: string[]
   bancas: string[]
   arquivos: string[]
+  /** ids das provas do Supabase */
+  provas: string[]
+  /** id antigo -> id atual (questões oficiais que saíram dos arquivos e vieram do banco) */
+  aliases: Map<string, string>
   flashcardFiles: { f: string; n: number; esp: string }[]
   /** rótulo das grandes áreas e especialidades de uma questão */
   areaOf: (r: QRow) => { ga: string; esp: string; gaI: number; espI: number }
@@ -79,9 +89,22 @@ function build(raw: any): QIndex {
   nomesInst.forEach((n, i) => { const k = chaveInst(n); if (!primeiraInst.has(k)) primeiraInst.set(k, i) })
   const instCanon = nomesInst.map(n => primeiraInst.get(chaveInst(n))!)
   const rows: QRow[] = raw.questoes.map((q: any[]) => ({
-    id: q[0], file: q[1], subj: q[2], inst: instCanon[q[3]] ?? q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10],
+    id: q[0], file: q[1], prova: -1, subj: q[2], inst: instCanon[q[3]] ?? q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10],
   }))
+  // questões do Supabase: [prova, número, assunto, marcas (1 imagem, 2 anulada), id quando foge do padrão]
+  const provasRaw: any[][] = raw.provas || []
+  const provas = provasRaw.map(p => p[0] as string)
+  for (const q of (raw.qdb || []) as any[][]) {
+    const p = provasRaw[q[0]]
+    if (!p) continue
+    rows.push({
+      id: q[4] || `${p[0]}-q${String(q[1]).padStart(3, '0')}`, file: -1, prova: q[0], subj: q[2],
+      inst: instCanon[p[1]] ?? p[1], ano: p[2], fin: p[3], uf: p[4], banca: p[5], dif: 0, img: !!(q[3] & 1), anulada: !!(q[3] & 2),
+    })
+  }
   const byId = new Map(rows.map(r => [r.id, r]))
+  const aliases = new Map<string, string>((raw.aliases || []) as [string, string][])
+  for (const [velho, novo] of aliases) { const r = byId.get(novo); if (r && !byId.has(velho)) byId.set(velho, r) }
   const roots = subjects.filter(s => s.parent < 0).map(s => s.i)
   const areaOf = (r: QRow) => {
     const s = subjects[r.subj]
@@ -93,7 +116,7 @@ function build(raw: any): QIndex {
   return {
     rows, byId, subjects, roots,
     instituicoes: nomesInst, instRepetida: instCanon.map((c, i) => c !== i), finalidades: raw.finalidades, ufs: raw.ufs, bancas: raw.bancas,
-    arquivos: raw.arquivos, flashcardFiles: raw.flashcards || [], areaOf,
+    arquivos: raw.arquivos, provas, aliases, flashcardFiles: raw.flashcards || [], areaOf,
   }
 }
 
@@ -109,6 +132,9 @@ export interface Question {
   difficulty?: string
   source?: string
   image_url?: string
+  /** todas as imagens da questão (questões do banco podem ter mais de uma) */
+  images?: string[]
+  anulada?: boolean
 }
 
 const fileCache = new Map<string, Promise<Map<string, Question>>>()
@@ -124,12 +150,58 @@ function loadFile(path: string) {
   return p
 }
 
+// Questões do Supabase: texto buscado só para os ids pedidos, em lotes, e guardado na memória.
+const dbCache = new Map<string, Promise<Question | undefined>>()
+const LOTE = 50
+function deBanco(q: any): Question {
+  const imgs: string[] = (q.imagens || []).filter(Boolean)
+  return {
+    id: q.id,
+    statement: q.enunciado || '',
+    alternatives: ((q.alternativas || []) as any[]).map(a => ({ key: String(a.letra || '').toLowerCase(), text: a.texto || '' })),
+    correct_key: (q.gabarito || '').trim().toLowerCase(),
+    image_url: imgs[0],
+    images: imgs,
+    anulada: !!q.anulada,
+  }
+}
+function buscarNoBanco(ids: string[]) {
+  const faltam = ids.filter(id => !dbCache.has(id))
+  for (let i = 0; i < faltam.length; i += LOTE) {
+    const lote = faltam.slice(i, i + LOTE)
+    const pedido = Promise.resolve(supabase.from('questoes').select('id,enunciado,alternativas,gabarito,anulada,imagens').in('id', lote)
+      .then(({ data, error }) => {
+        if (error) throw new Error(error.message)
+        return new Map<string, Question>(((data || []) as any[]).map(q => [q.id, deBanco(q)]))
+      }))
+    for (const id of lote) {
+      const p = pedido.then(m => m.get(id))
+      p.catch(() => dbCache.delete(id))
+      dbCache.set(id, p)
+    }
+  }
+  return Promise.all(ids.map(id => dbCache.get(id)!))
+}
+
 export async function getQuestions(idx: QIndex, ids: string[]): Promise<Map<string, Question>> {
   const files = new Set<string>()
-  for (const id of ids) { const r = idx.byId.get(id); if (r) files.add(idx.arquivos[r.file]) }
-  const maps = await Promise.all([...files].map(loadFile))
+  const doBanco: string[] = []
+  for (const id of ids) {
+    const r = idx.byId.get(id)
+    if (!r) continue
+    if (r.file >= 0) files.add(idx.arquivos[r.file])
+    else doBanco.push(r.id)
+  }
+  const [maps, doBancoQs] = await Promise.all([Promise.all([...files].map(loadFile)), buscarNoBanco([...new Set(doBanco)])])
+  const banco = new Map<string, Question>()
+  for (const q of doBancoQs) if (q) banco.set(q.id, q)
   const out = new Map<string, Question>()
-  for (const m of maps) for (const id of ids) { const q = m.get(id); if (q) out.set(id, q) }
+  for (const id of ids) {
+    const atual = idx.byId.get(id)?.id ?? id
+    for (const m of maps) { const q = m.get(id); if (q) out.set(id, q) }
+    const q = banco.get(atual)
+    if (q) out.set(id, id === atual ? q : { ...q, id })
+  }
   return out
 }
 

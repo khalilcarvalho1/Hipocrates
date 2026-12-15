@@ -72,7 +72,9 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
       )}
 
       <div className="qtext">{q.statement}</div>
-      {q.image_url && <img className="qimg" src={q.image_url} alt="Imagem da questão" loading="lazy" />}
+      {(q.images?.length ? q.images : q.image_url ? [q.image_url] : []).map((src, i, todas) => (
+        <img key={src} className="qimg" src={src} alt={todas.length > 1 ? `Imagem ${i + 1} da questão` : 'Imagem da questão'} loading="lazy" />
+      ))}
 
       <div className="alts" role="radiogroup">
         {q.alternatives.map(a => {
@@ -102,7 +104,7 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
             !respostaNoRodape && <button className="btn btn-primary" disabled={!estado.sel} onClick={enviar}>Responder</button>
           ) : (
             <span className={`chip ${certa ? 'chip-ok' : 'chip-err'}`} style={{ fontSize: 14, padding: '8px 14px' }}>
-              <Icon name={certa ? 'check' : 'x'} size={15} stroke={3} />{certa ? 'Resposta certa' : `Resposta errada · gabarito ${q.correct_key.toUpperCase()}`}
+              <Icon name={certa ? 'check' : 'x'} size={15} stroke={3} />{!q.correct_key ? 'Questão anulada pela banca' : certa ? 'Resposta certa' : `Resposta errada · gabarito ${q.correct_key.toUpperCase()}`}
             </span>
           )}
           {respondida && q.explanation && (

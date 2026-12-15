@@ -150,6 +150,29 @@ interface Ctx {
   avaliarFlashcard: (id: string, q: SRSQuality) => void
   apagarHistorico: () => void
   marcarEnviado: (ate: string) => void
+  /** troca ids antigos de questão pelos atuais em tudo que o aluno guardou */
+  trocarIds: (aliases: Map<string, string>) => void
+}
+
+/** Troca ids antigos (ex.: "of-..." das provas oficiais em arquivo) pelos ids do banco. Devolve o mesmo objeto se nada mudou. */
+export function trocarIdsDados(d: UserData, aliases: Map<string, string>): UserData {
+  if (!aliases.size) return d
+  const n = (id: string) => aliases.get(id) ?? id
+  const tem = (id: string) => aliases.has(id)
+  const usa = d.tentativas.some(t => tem(t.q)) || Object.keys(d.caderno).some(tem) || Object.keys(d.riscadas).some(tem) ||
+    d.listas.some(l => l.questoes.some(tem)) || Object.values(d.simulados).some(s => Object.keys(s.respostas).some(tem)) ||
+    d.flashcards.some(f => f.origemQ && tem(f.origemQ))
+  if (!usa) return d
+  const chaves = <T,>(o: Record<string, T>, f?: (v: T) => T) => Object.fromEntries(Object.entries(o).map(([k, v]) => [n(k), f ? f(v) : v]))
+  return {
+    ...d,
+    tentativas: d.tentativas.map(t => (tem(t.q) ? { ...t, q: n(t.q) } : t)),
+    caderno: chaves(d.caderno, it => (tem(it.q) ? { ...it, q: n(it.q) } : it)),
+    riscadas: chaves(d.riscadas),
+    listas: d.listas.map(l => (l.questoes.some(tem) ? { ...l, questoes: l.questoes.map(n) } : l)),
+    simulados: Object.fromEntries(Object.entries(d.simulados).map(([k, s]) => [k, { ...s, respostas: chaves(s.respostas) }])),
+    flashcards: d.flashcards.map(f => (f.origemQ && tem(f.origemQ) ? { ...f, origemQ: n(f.origemQ) } : f)),
+  }
 }
 
 const StoreCtx = createContext<Ctx | null>(null)
@@ -284,6 +307,7 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
     }),
     apagarHistorico: () => up(d => ({ ...d, tentativas: [], caderno: {}, simulados: {}, riscadas: {} })),
     marcarEnviado: ate => up(d => (d.enviadoAte && d.enviadoAte >= ate ? d : { ...d, enviadoAte: ate })),
+    trocarIds: aliases => up(d => trocarIdsDados(d, aliases)),
   }
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
