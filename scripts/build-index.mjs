@@ -67,6 +67,7 @@ const AREA_MAP = {
   'cirurgia-geral':       ['Cirurgia', 'Cirurgia Geral e Trauma'],
   'oftalmologia':         ['Cirurgia', 'Oftalmologia'],
   'ortopedia':            ['Cirurgia', 'Ortopedia e Traumatologia'],
+  'oficiais':             ['Outros', null],
   'otorrinolaringologia': ['Cirurgia', 'Otorrinolaringologia'],
   'urologia':             ['Cirurgia', 'Urologia'],
   'ginecologia':          ['Ginecologia e Obstetrícia', null],
@@ -234,9 +235,18 @@ for (const area of fs.readdirSync(qDir).sort()) {
     const fileI = d('file', `${area}/${file.replace(/\.json$/, '')}`)
     for (const q of qs) {
       const info = themeInfo.get(q.theme)
-      if (!info) unknownThemes.add(q.theme)
-      const sIdx = assuntoDaQuestao(area, info, `${area}/${file.replace(/\.json$/, '')}`, q.theme, q.id)
-      const src = parseSource(q.source)
+      if (!info && !q.taxonomia) unknownThemes.add(q.theme)
+      let sIdx, src
+      if (q.taxonomia) {
+        // questões de provas oficiais: tema já classificado na taxonomia própria
+        validarMapa(`${area}/${file}`, q.taxonomia)
+        const { especialidade: esp, tema } = q.taxonomia
+        sIdx = subjectIdx(tema ? [espDaGa.get(esp), esp, tema] : [espDaGa.get(esp), esp])
+      } else {
+        sIdx = assuntoDaQuestao(area, info, `${area}/${file.replace(/\.json$/, '')}`, q.theme, q.id)
+      }
+      if (q.prova) src = { inst: q.prova.instituicao, ano: q.prova.ano, fin: q.prova.finalidade, uf: q.prova.uf }
+      else src = parseSource(q.source)
       rows.push([
         q.id,
         fileI,
@@ -244,7 +254,7 @@ for (const area of fs.readdirSync(qDir).sort()) {
         d('inst', src.inst),
         src.ano ?? 0,
         d('fin', src.fin),
-        d('uf', src.inst === 'Sem instituição' ? null : ufFor(src.inst)),
+        d('uf', src.inst === 'Sem instituição' ? null : (src.uf || ufFor(src.inst))),
         d('banca', q.banca || null),
         DIF[(q.difficulty || '').toLowerCase()] || 0,
         q.image_url ? 1 : 0,

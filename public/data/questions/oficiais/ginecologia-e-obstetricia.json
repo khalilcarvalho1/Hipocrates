@@ -1,0 +1,1914 @@
+{
+ "questions": [
+  {
+   "id": "of-22-hmasp-r1-acesso-direto-2026-q025",
+   "statement": "O tratamento cirúrgico do Carcinoma Ductal In Situ (CDIS) consiste em:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Mastectomia radical."
+    },
+    {
+     "key": "b",
+     "text": "Quadrantectomia com radioterapia."
+    },
+    {
+     "key": "c",
+     "text": "Cirurgia conservadora sem radioterapia."
+    },
+    {
+     "key": "d",
+     "text": "Linfadenectomia axilar total."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "HMASP R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Mastologia",
+    "tema": "Rastreamento e câncer de mama"
+   },
+   "prova": {
+    "instituicao": "HMASP",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-12-fjg-fundacao-joao-goulart-r-cirurgia-2020-q066",
+   "statement": "A fístula retovaginal baixa em mulheres jovens está relacionada a:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "trauma obstétrico"
+    },
+    {
+     "key": "b",
+     "text": "endometriose"
+    },
+    {
+     "key": "c",
+     "text": "radioterapia"
+    },
+    {
+     "key": "d",
+     "text": "diverticulite"
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "FJG (Fundação João Goulart) R Mais Cirurgia 2020",
+   "taxonomia": {
+    "especialidade": "Uroginecologia",
+    "tema": "Fístulas geniturinárias"
+   },
+   "prova": {
+    "instituicao": "FJG (Fundação João Goulart)",
+    "ano": 2020,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-86-santa-casa-de-misericordia-de-marilia-scm-marilia-r1-acesso-direto-2020-q064",
+   "statement": "Paciente refere que há um dia notou úlcera genital dolorosa, e que hoje apareceram outras lesões também dolorosas. Ao exame observam-se úlceras dolorosas nos lábios, de fundo sujo e bordas sobrelevadas, em espelho. O diagnóstico provável e o tratamento são, respectivamente?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "sífilis primária, penicilina procaína 1.200.000 UI IM."
+    },
+    {
+     "key": "b",
+     "text": "cancro mole, ceftriaxone 250mg IM."
+    },
+    {
+     "key": "c",
+     "text": "herpes genital, aitromicina 1000mg VO."
+    },
+    {
+     "key": "d",
+     "text": "linfogranuloma venéreo, ciprofloxacina 500mg VO."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Santa Casa de Misericórdia de Marília (SCM-Marília) R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Infecções Ginecológicas",
+    "tema": "Úlceras genitais"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de Misericórdia de Marília (SCM-Marília)",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-11-fjg-fundacao-joao-goulart-r1-acesso-direto-2019-1690478157970-q051",
+   "statement": "Alguns especialistas relatam que a vaginose bacteriana (VB) é \"a causa mais frequente dos sintomas vaginais que resultam em consultas médicas\". O diagnóstico dessa patologia é iminentemente clínico, mas nem sempre a descarga vaginal fétida e sem irritação característica está presente. Em 1993, foram propostos por Amsel alguns critérios, que são usados até hoje, para o diagnóstico desta patologia, EXCETO:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Whiff test positivo."
+    },
+    {
+     "key": "b",
+     "text": "Teste com fita de pH vaginal > 4,5."
+    },
+    {
+     "key": "c",
+     "text": "Citologia a fresco com solução salina evidenciando clue-cells."
+    },
+    {
+     "key": "d",
+     "text": "Presença de dois ou mais morfotipos bacilares por campo de grande aumento."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "FJG (Fundação João Goulart) R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Infecções Ginecológicas",
+    "tema": "Vulvovaginites"
+   },
+   "prova": {
+    "instituicao": "FJG (Fundação João Goulart)",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-110-unesp-r1-acesso-direto-2025-q038",
+   "statement": "Paciente de 30 anos, portadora de síndrome dos ovários policísticos (SOP), deseja engravidar. Está em uso de anticoncepcional combinado (ACO) e espironolactona. Quanto às recomendações pré-gestacionais apropriadas a essa paciente, assinale a alternativa correta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A paciente não deve engravidar, pois tem alto risco de complicações gestacionais."
+    },
+    {
+     "key": "b",
+     "text": "Deve-se suspender o ACO, manter a espironolactona e iniciar ácido fólico, apenas."
+    },
+    {
+     "key": "c",
+     "text": "Deve-se suspender o ACO, manter a espironolactona, iniciar ácido fólico e realizar GTT."
+    },
+    {
+     "key": "d",
+     "text": "Deve-se suspender o ACO e a espironolactona, iniciar ácido fólico e realizar GTT."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UNESP R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Síndrome dos ovários policísticos"
+   },
+   "prova": {
+    "instituicao": "UNESP",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-34-hubfs-hujbb-r1-acesso-direto-2024-q076",
+   "statement": "Em pacientes com suspeita de hiperprolactinemia, a avaliação inicial deve ser:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Solicitar ressonância magnética da sela túrcica."
+    },
+    {
+     "key": "b",
+     "text": "Solicitar exames laboratoriais."
+    },
+    {
+     "key": "c",
+     "text": "Descartar causas genéticas."
+    },
+    {
+     "key": "d",
+     "text": "Descartar causas fisiológicas."
+    },
+    {
+     "key": "e",
+     "text": "Solicitar RX da sela túrcica."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "HUBFS-HUJBB R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Hiperprolactinemia"
+   },
+   "prova": {
+    "instituicao": "HUBFS-HUJBB",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-115-scmsp-r1-acesso-direto-2022-q042",
+   "statement": "Em relação à miomectomia laparoscópica, assinale a alternativa CORRETA.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É uma técnica reservada apenas para miomas de pequeno tamanho, devido à eficácia da sutura laparoscópica ser inferior à da sutura aberta."
+    },
+    {
+     "key": "b",
+     "text": "É uma técnica reservada apenas para miomas de pequeno tamanho e em pacientes sem desejo reprodutivo."
+    },
+    {
+     "key": "c",
+     "text": "O uso de técnicas para minimizar o sangramento intraoperatório, como, por exemplo, o uso de vasopressina ou o clampeamento temporário das artérias uterinas, permite realizar cirurgias de miomas maiores em tamanho e número."
+    },
+    {
+     "key": "d",
+     "text": "Essa técnica promove mais aderência que a aberta."
+    },
+    {
+     "key": "e",
+     "text": "Para a extração dos nódulos dos miomas, pode-se realizar o morcelamento sem o uso de safe bag (morcelamento protegido), visto que é uma doença benigna."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SCMSP R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Miomatose uterina"
+   },
+   "prova": {
+    "instituicao": "SCMSP",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-37-hospital-oftalmologico-brasilia-hob-df-r1-acesso-direto-2026-q088",
+   "statement": "O câncer de endométrio é a neoplasia ginecológica mais comum em países desenvolvidos e sua incidência está aumentando. Ele é classicamente dividido em dois tipos (I e II), que possuem características epidemiológicas, patológicas e prognósticas distintas. A descrição CORRETA do câncer de endométrio tipo I é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "É um tumor não relacionado à exposição estrogênica, de histologia serosa ou de células claras, que surge em um endométrio atrófico e possui comportamento agressivo."
+    },
+    {
+     "key": "b",
+     "text": "Seu principal fator de risco é a infecção pelo Papilomavírus Humano (HPV) de alto risco, e sua histologia mais comum é o carcinoma de células escamosas."
+    },
+    {
+     "key": "c",
+     "text": "É um tumor de baixo grau, mas que não tem associação com fatores de risco como obesidade e anovulação crônica, sendo mais comum em mulheres magras e jovens."
+    },
+    {
+     "key": "d",
+     "text": "Corresponde ao tipo mais comum, é estrogênio-dependente, geralmente se origina de uma hiperplasia endometrial com atipias e tende a ser de baixo grau histológico com bom prognóstico."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Hospital Oftalmológico Brasília (HOB-DF) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Oncologia Ginecológica",
+    "tema": "Câncer de endométrio"
+   },
+   "prova": {
+    "instituicao": "Hospital Oftalmológico Brasília (HOB-DF)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "DF",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-116-usp-sp-r1-acesso-direto-2021-q104",
+   "statement": "Paciente de 45 anos de idade apresenta sangramento menstrual excessivo há 3 dias acompanhado de intensa dor em cólica. PA 100/60mmHg, FC 100bpm, FR 12 ipm. Exame especular com sangramento ativo pelo colo uterino. No toque vaginal, o útero é regular, com volume habitual e não doloroso à mobilização. Qual é a conduta?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Histeroscopia diagnóstica."
+    },
+    {
+     "key": "b",
+     "text": "Curetagem uterina."
+    },
+    {
+     "key": "c",
+     "text": "Progesterona dose elevada."
+    },
+    {
+     "key": "d",
+     "text": "Histerectomia."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "USP-SP R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Propedêutica ginecológica"
+   },
+   "prova": {
+    "instituicao": "USP-SP",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-54-psu-al-r1-acesso-direto-2020-q039",
+   "statement": "Mulher, 34 anos de idade, nuligesta, casada, tenta engravidar há 1 ano e 6 meses sem sucesso. Nega comorbidades. Refere ciclos menstruais regulares, durando 5 dias com fluxo normal, porém com dismenorreia leve. Também queixa de dispareunia de profundidade. Nega outros sintomas. Ao exame especular, conteúdo vaginal fisiológico e colo sem alterações. Ao toque vaginal, útero em anteroversoflexão, de volume normal, desconforto à mobilização do colo. Ausência de dor à palpação de anexos. Sobre endometriose em geral, é correto afirmar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Caracteriza-se pela presença de tecido endometrial fora da cavidade uterina e, portanto, está associada ao fluxo menstrual intenso."
+    },
+    {
+     "key": "b",
+     "text": "Tem baixa taxa de recorrência após tratamento cirúrgico e hormonal."
+    },
+    {
+     "key": "c",
+     "text": "É uma causa relevante de obstrução tubária e de infertilidade."
+    },
+    {
+     "key": "d",
+     "text": "O exame especular costuma evidenciar nódulos em região retrouterina, principalmente se há dispareunia."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "PSU-AL R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Endometriose e dor pélvica"
+   },
+   "prova": {
+    "instituicao": "PSU-AL",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-66-scmsjc-r1-acesso-direto-2020-q059",
+   "statement": "Nos casos de amenorreia em que o teste da progesterona é negativo, deve-se investigar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Permeabilidade do trato genital."
+    },
+    {
+     "key": "b",
+     "text": "hipotireoidismo."
+    },
+    {
+     "key": "c",
+     "text": "Elevação do FSH."
+    },
+    {
+     "key": "d",
+     "text": "Anovulação crônica."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "SCMSJC R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Amenorreias"
+   },
+   "prova": {
+    "instituicao": "SCMSJC",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-106-uern-r1-acesso-direto-2023-q088",
+   "statement": "O modelo linear do ciclo da resposta sexual de Masters e Johnson (1960) modificada por Kaplan em 1979 é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Desejo, Excitação, Orgasmo, Resolução"
+    },
+    {
+     "key": "b",
+     "text": "Desejo, estímulo sexual, Excitação, Orgasmo, Resolução"
+    },
+    {
+     "key": "c",
+     "text": "Desejo, Satisfação emocional e física, Orgasmo, Resolução"
+    },
+    {
+     "key": "d",
+     "text": "Desejo, Intimidade Emocional, Estímulo Sexual, Excitação, Orgasmo, Resolução"
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UERN R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Sexualidade feminina e disfunções sexuais"
+   },
+   "prova": {
+    "instituicao": "UERN",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-93-uespi-r1-acesso-direto-2026-q062",
+   "statement": "Mulher de 32 anos, com diagnóstico laparoscópico prévio de endometriose estágio III (ASRM), submetida a tratamento cirúrgico conservador há 8 meses. Evolui com infertilidade persistente. O parceiro apresenta espermograma normal. A melhor conduta reprodutiva para esse casal é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Tratamento clínico hormonal contínuo por 12 meses."
+    },
+    {
+     "key": "b",
+     "text": "Nova laparoscopia diagnóstica antes de qualquer intervenção."
+    },
+    {
+     "key": "c",
+     "text": "Indução da ovulação com coito programado."
+    },
+    {
+     "key": "d",
+     "text": "Fertilização in vitro."
+    },
+    {
+     "key": "e",
+     "text": "Aguardar tentativa espontânea por mais 2 anos."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UESPI R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Infertilidade"
+   },
+   "prova": {
+    "instituicao": "UESPI",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-126-unitau-sp-r1-acesso-direto-2023-q047",
+   "statement": "Paciente, 25 anos, queixa de nódulo mamário esquerdo. Ao exame físico, área nodular em QSE da ME, medindo em torno de 2cm, bem delimitado, móvel e fibro-elástico. Assinale a conduta inicial mais adequada:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Mamografia."
+    },
+    {
+     "key": "b",
+     "text": "US."
+    },
+    {
+     "key": "c",
+     "text": "Agendar a nodulectomia."
+    },
+    {
+     "key": "d",
+     "text": "PAAF."
+    },
+    {
+     "key": "e",
+     "text": "US e mamografia."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "UNITAU-SP R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Mastologia",
+    "tema": "Doenças benignas da mama"
+   },
+   "prova": {
+    "instituicao": "UNITAU-SP",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-52-santa-casa-de-misericordia-de-campo-grande-scmcg-r1-acesso-direto-2022-q055",
+   "statement": "Em relação ao tratamento conservador da Incontinência Urinária, assinale a alternativa que não condiz com a terapia:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Interromper ou diminuir o tabagismo."
+    },
+    {
+     "key": "b",
+     "text": "Perda de peso."
+    },
+    {
+     "key": "c",
+     "text": "Estimular a ingesta de bebidas com cafeína."
+    },
+    {
+     "key": "d",
+     "text": "Urinar em intervalos programados."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Santa Casa de Misericórdia de Campo Grande (SCMCG) R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Uroginecologia",
+    "tema": "Incontinência urinária"
+   },
+   "prova": {
+    "instituicao": "Santa Casa de Misericórdia de Campo Grande (SCMCG)",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-19-enare-r1-acesso-direto-2024-parte-8-q047",
+   "statement": "Assinale a opção que indica a melhor conduta para o tratamento dos grânulos de Fordyce na vulva:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Vulvectomia simples."
+    },
+    {
+     "key": "b",
+     "text": "Vulvectomia com esvaziamento ganglionar."
+    },
+    {
+     "key": "c",
+     "text": "Não há necessidade de tratamento."
+    },
+    {
+     "key": "d",
+     "text": "Radioterapia."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "ENARE R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Oncologia Ginecológica",
+    "tema": "Lesões de vulva"
+   },
+   "prova": {
+    "instituicao": "ENARE",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": "FGV"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-53-iamspe-r1-acesso-direto-2026-q042",
+   "statement": "A portaria conjunta SAES/SECTICS nº 13, de 29 de julho de 2025 aprovou as novas diretrizes brasileiras para o rastreamento do câncer de colo do útero, utilizando testes moleculares para detecção de DNA-HPV oncogênico. Segundo essa atualização, como rastreamento primário, as mulheres consideradas como de risco padrão devem:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Realizar colpocitologia oncótica (exame de Papanicolaou), a partir dos 21 anos, repetir a cada 3 anos. Realizar teste de detecção DNA-HPV oncogênico caso citologia alterada."
+    },
+    {
+     "key": "b",
+     "text": "Realizar teste de detecção DNA-HPV oncogênico a partir dos 21 anos, repetir a cada 5 anos, desde que nenhum tipo oncogênico de DNA-HPV tenha sido detectado."
+    },
+    {
+     "key": "c",
+     "text": "Realizar teste de deteção DNA-HPV oncogênico a partir dos 25 anos, repetir a cada 3 anos, desde que nenhum tipo oncogênico de DNA-HPV tenha sido detectado."
+    },
+    {
+     "key": "d",
+     "text": "Realizar teste de deteção DNA-HPV oncogênico a partir dos 25 anos, repetir a cada 5 anos, desde que nenhum tipo oncogênico de DNA-HPV tenha sido detectado."
+    },
+    {
+     "key": "e",
+     "text": "Realizar colpocitologia oncótica (exame de Papanicolaou) a partir dos 25 anos, repetir a cada 3 anos. Realizar teste de detecção DNA-HPV oncogênico caso citologia alterada."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "IAMSPE R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Oncologia Ginecológica",
+    "tema": "Rastreamento e câncer do colo uterino"
+   },
+   "prova": {
+    "instituicao": "IAMSPE",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-8-hc-go-r1-acesso-direto-2018-q070",
+   "statement": "A síndrome pré-menstrual ocorre com maior frequência em mulheres de 25 a 35 anos, e é caracterizada por:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Predominância de sintomas psíquicos e comportamentais que ocorrem no início da fase lútea."
+    },
+    {
+     "key": "b",
+     "text": "Predominância de sintomas físicos que ocorrem antes e depois da menstruação."
+    },
+    {
+     "key": "c",
+     "text": "Sintomas físicos, psíquicos e comportamentais que se iniciam na fase folicular, continuam na fase lútea e terminam com a menstruação."
+    },
+    {
+     "key": "d",
+     "text": "Sintomas físicos, psíquicos e comportamentais que se iniciam na fase lútea, podem desaparecer com o fluxo menstrual ou continuar até a fase folicular."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "HC-GO R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Dismenorreia e síndrome pré-menstrual"
+   },
+   "prova": {
+    "instituicao": "HC-GO",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "GO",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-21-fundacao-hospitalar-do-estado-de-minas-gerais-fhe-r1-acesso-direto-2021-q091",
+   "statement": "O conhecimento da anatomia pélvica é fundamental para o tratamento cirúrgico dos prolapsos genitais. O trígono urogenital não é delimitado por:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Tuberosidades isquiáticas."
+    },
+    {
+     "key": "b",
+     "text": "Sínfise púbica."
+    },
+    {
+     "key": "c",
+     "text": "Centro tendíneo."
+    },
+    {
+     "key": "d",
+     "text": "Cóccix."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Fundação Hospitalar do Estado de Minas Gerais (FHEMIG) R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Anatomia e malformações müllerianas"
+   },
+   "prova": {
+    "instituicao": "Fundação Hospitalar do Estado de Minas Gerais (FHEMIG)",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-105-uerj-r1-acesso-direto-2023-q045",
+   "statement": "Mulher de 40 anos, com desejo de gestar, apresenta sangramento irregular intermitente e procura unidade básica de saúde com laudo histopatológico, indicando hiperplasia endometrial com atipias. Uma opção terapêutica para esse diagnóstico é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Sistema intrauterino de levonorgestrel."
+    },
+    {
+     "key": "b",
+     "text": "Ablação endometrial histeroscópica."
+    },
+    {
+     "key": "c",
+     "text": "Morcelação uterina laparoscópica."
+    },
+    {
+     "key": "d",
+     "text": "Histerectomia subtotal abdominal."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UERJ R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Oncologia Ginecológica",
+    "tema": "Hiperplasia endometrial"
+   },
+   "prova": {
+    "instituicao": "UERJ",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-87-sao-leopoldo-mandic-slmandic-r1-acesso-direto-2026-q036",
+   "statement": "Algumas situações são consideradas contraindicações absolutas (categoria 4) pela OMS para o uso de DIUS. Considerando as características do DIU de cobre e do DIU hormonal (levonorgestrel), assinale a alternativa verdadeira:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Mulher com câncer de mama atual, candidata ao DIU de cobre."
+    },
+    {
+     "key": "b",
+     "text": "Mulher com câncer de mama atual, candidata ao DIU hormonal (levonorgestrel)."
+    },
+    {
+     "key": "c",
+     "text": "Mulher com mioma submucoso pequeno, candidata a qualquer DIU."
+    },
+    {
+     "key": "d",
+     "text": "Mulher com DIP resolvida há 6 meses, candidata a DIU hormonal."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "São Leopoldo Mandic (SLMANDIC) R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Planejamento familiar e contracepção"
+   },
+   "prova": {
+    "instituicao": "São Leopoldo Mandic (SLMANDIC)",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-24-heda-r1-acesso-direto-2026-q082",
+   "statement": "Mulher de 51 anos, atendida em unidade de Atenção Primária à Saúde, refere ondas de calor recorrentes, sudorese noturna e distúrbios do sono nos últimos meses. Relata que mantém menstruações regulares, embora com fluxo aumentado, e nega outros sintomas ginecológicos relevantes. Considerando as recomendações do Ministério da Saúde para o cuidado à mulher no climatério, qual é a conduta inicial mais adequada nesse contexto?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Solicitar dosagens hormonais (FSH, LH e estradiol) para confirmação diagnóstica antes de qualquer conduta."
+    },
+    {
+     "key": "b",
+     "text": "Iniciar terapia hormonal do climatério com estrogênio e progestagênio para controle dos sintomas vasomotores."
+    },
+    {
+     "key": "c",
+     "text": "Prescrever antidepressivo da classe dos Inibidores seletivos da recaptação de serotonina como primeira linha."
+    },
+    {
+     "key": "d",
+     "text": "Avaliar a intensidade dos sintomas, esclarecer a paciente e orientar medidas não farmacológicas e mudanças no estilo de vida."
+    },
+    {
+     "key": "e",
+     "text": "Encaminhar imediatamente para avaliação especializada em ginecologia para definição terapêutica."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "HEDA R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Climatério"
+   },
+   "prova": {
+    "instituicao": "HEDA",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-18-hospital-angelina-caron-hac-pr-r-clinica-2026-q008",
+   "statement": "O hirsutismo é definido pela presença de pêlos tipo terminais no corpo da mulher em áreas andrógeno- dependentes. Assinale a alternativa INCORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O diagnóstico clínico do hirsutismo é confirmado quando forem verificados graus iguais ou superiores a 9 na avaliação descrita por Ferriman e Gallwey."
+    },
+    {
+     "key": "b",
+     "text": "Antes de iniciar a investigação do hirsutismo é necessário excluir a possibilidade de síndromes hiperandrogênicas como Cushing e as possíveis iatrogenias."
+    },
+    {
+     "key": "c",
+     "text": "As dosagens de gonadotrofinas e estradiol contribuem significativamente para o diagnóstico."
+    },
+    {
+     "key": "d",
+     "text": "O hirsutismo idiopático caracteriza-se pela sua associação a ciclos menstruais regulares e ovulatórios."
+    },
+    {
+     "key": "e",
+     "text": "O tratamento cirúrgico é indicado para pacientes com síndromes virilizantes de origem adrenal ou ovariana. MARCONDES JAM, HAYASHIDA SAY. Hirsutismo. EM: LOPES AC e colaboradores. Diagnóstico e tratamento – Sociedade Brasileira e Clínica Médica. Volume 2. Capítulo 35. Manole. 2006."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "Hospital Angelina Caron (HAC-PR) R Mais Clínica 2026",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Hiperandrogenismo e hirsutismo"
+   },
+   "prova": {
+    "instituicao": "Hospital Angelina Caron (HAC-PR)",
+    "ano": 2026,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "PR",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-68-ufes-r1-acesso-direto-2022-q027",
+   "statement": "O atendimento após a ocorrência de violência sexual é uma urgência, para a qual se deve garantir acesso e acolhimento reconhecendo as especificidades das populações prioritárias. Com relação ao atendimento às vítimas de violência sexual, marque a resposta correta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A profilaxia pós-exposição (PEP) não deve ser administrada em gestantes."
+    },
+    {
+     "key": "b",
+     "text": "A PEP para o HIV consiste no uso de antirretrovirais por um período de 7 dias e deve- se inicia no máximo até 72 h após a exposição."
+    },
+    {
+     "key": "c",
+     "text": "Os adolescentes somente têm direito a PEP na presença de um dos pais ou responsáveis legais."
+    },
+    {
+     "key": "d",
+     "text": "Mulheres lactantes vítimas de violência sexual devem ser orientadas a interrupção temporária da amamentação, reintroduzir a amamentação na 12ª semana após o início da PEP se o seu resultado do anti HIV for não reagente."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "UFES R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Violência e Ética em Ginecologia",
+    "tema": "Violência sexual"
+   },
+   "prova": {
+    "instituicao": "UFES",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0677-00010-cirurgia-basica-cirurgia-geral-gineco-677-cggo-pos-prelo-q029",
+   "statement": "Paciente de 38 anos, gestante de 12 semanas, apresenta massa endurecida palpável em quadrante súperolateral da mama esquerda, com ausência de sinais flogísticos associados. Realizou US das mamas e o resultado foi BIRADS 1, porém a presença da massa persistia à palpação. Considerando o caso acima, assinale a alternativa correta.",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A mamografia está contraindicada devido à idade gestacional."
+    },
+    {
+     "key": "b",
+     "text": "Deve ser realizada biópsia percutânea com agulha grossa, com anestesia local, para diagnóstico."
+    },
+    {
+     "key": "c",
+     "text": "Deve ser realizada biópsia com agulha fina, para evitar uso de anestésico, para diagnóstico."
+    },
+    {
+     "key": "d",
+     "text": "Deve ser realizada conduta expectante, considerando a probabilidade de nódulo benigno na ecografia."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "AMRIGS R Mais Cirurgia 2022",
+   "taxonomia": {
+    "especialidade": "Mastologia",
+    "tema": "Exames de imagem da mama"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2022,
+    "finalidade": "R+ · Cirurgia",
+    "uf": null,
+    "banca": "FUNDATEC"
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-19-sus-sp-r1-acesso-direto-2016-q063",
+   "statement": "Paciente de 30 anos queixa-se de aumento do fluxo menstrual, com sangramento intenso que dura 7 dias, com eliminação de coágulos e cólicas importantes. Essa queixa tem cerca de um ano de duração. Refere ter engravidado uma vez, tendo parto normal, sem intercorrências, há 3 anos. Usa preservativo como método contraceptivo. Ao exame físico, observa-se colo normal, com moderada quantidade de sangue coletado na vagina. O toque bimanual mostra útero aumentado a 10 cm da sínfise púbica, superfície irregular, móvel, discretamente doloroso à palpação. Pensando nas causas de sangramento uterino anormal, a primeira hipótese diagnóstica deve ser de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Mioma uterino subseroso."
+    },
+    {
+     "key": "b",
+     "text": "Mioma uterino intramural."
+    },
+    {
+     "key": "c",
+     "text": "Pólipo endocervical."
+    },
+    {
+     "key": "d",
+     "text": "Endometriose pélvica."
+    },
+    {
+     "key": "e",
+     "text": "Sarcoma uterino."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SUS-SP R1 Acesso Direto 2016",
+   "taxonomia": {
+    "especialidade": "Ginecologia Geral",
+    "tema": "Ciclo menstrual e sangramento uterino anormal"
+   },
+   "prova": {
+    "instituicao": "SUS-SP",
+    "ano": 2016,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-47-surce-r1-acesso-direto-2019-q085",
+   "statement": "Mulher, 77 anos, sem vida sexual, apresenta queixa de bola na vagina. Ao exame: POP-Q — Aa +2; Ba +2; C -6; HG 4; CP 4; CVT 8; Ap -2; Bp -2; D ---. Ao teste de esforço com redução do prolapso observa-se perda urinária, sincrônica à tosse. Estudo urodinâmico com redução do prolapso evidenciou pressão de perda de 120 cm H₂O. Qual a melhor conduta?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Colpocleise e sling retropúbico."
+    },
+    {
+     "key": "b",
+     "text": "Colpoplastia anterior e sling transobturatório."
+    },
+    {
+     "key": "c",
+     "text": "Reeducação miccional e fisioterapia do assoalho pélvico."
+    },
+    {
+     "key": "d",
+     "text": "Colpoplastia anterior e fixação de cúpula em ligamento sacroespinhal."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SURCE R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Uroginecologia",
+    "tema": "Prolapso genital"
+   },
+   "prova": {
+    "instituicao": "SURCE",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-36-hospital-estadual-do-acre-hea-r1-acesso-direto-2023-q016",
+   "statement": "Tanto para o tratamento ambulatorial como para o tratamento clínico hospitalar da DIP observa-se a seguinte recomendação:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Usar monoquimioterapia."
+    },
+    {
+     "key": "b",
+     "text": "Usar sempre tiafenicol."
+    },
+    {
+     "key": "c",
+     "text": "Usar sempre penicilina cristalina."
+    },
+    {
+     "key": "d",
+     "text": "Usar poliquimioterapia."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Hospital Estadual do Acre (HEA) R1 Acesso Direto 2023",
+   "taxonomia": {
+    "especialidade": "Infecções Ginecológicas",
+    "tema": "Doença inflamatória pélvica"
+   },
+   "prova": {
+    "instituicao": "Hospital Estadual do Acre (HEA)",
+    "ano": 2023,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "AC",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-118-unitau-sp-r1-acesso-direto-2025-q037",
+   "statement": "AJP, feminino, 20 anos, compareceu ao ginecologista apresentando úlcera genital há aproximadamente uma semana. O exame ginecológico evidenciou úlcera única, localizada em grande lábio direito, indolor, com bordos regulares e bem delimitados. De acordo com as informações, qual o principal diagnóstico e seu respectivo tratamento?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Herpes genital/ Aciclovir 400 mg de 8/8 horas por 5 dias."
+    },
+    {
+     "key": "b",
+     "text": "Cancro mole/ Ciprofloxacin 500 mg de 12/12 hs por 7 dias."
+    },
+    {
+     "key": "c",
+     "text": "Cancro duro/ Penicilina benzatina 2.400.000 UI 1x/sem por 3 semanas."
+    },
+    {
+     "key": "d",
+     "text": "Linfogranuloma venéreo/ Ciprofloxacin 500 mg de 12/12 hs por 7 dias."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UNITAU-SP R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Infecções Ginecológicas",
+    "tema": "Úlceras genitais"
+   },
+   "prova": {
+    "instituicao": "UNITAU-SP",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-15-famema-r1-acesso-direto-2020-q034",
+   "statement": "Mulher de 22 anos de idade, solteira, sexualmente ativa, apresenta corrimento vaginal amarelado há 4 dias. Exame físico: sinais vitais normais. Exame ginecológico: aparência normal de área vulvar e de mucosa vaginal; colo uterino inflamado e friável; secreção cervical mucopurulenta; não há dor à movimentação cervical, uterina ou de anexos. Exame da secreção vaginal: numerosos leucócitos; pH = 5,0; teste das aminas negativo; não são observados elementos fúngicos. O tratamento inicial correto é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Ampicilina e metronidazol."
+    },
+    {
+     "key": "b",
+     "text": "Cefoxitina e cetoconazol."
+    },
+    {
+     "key": "c",
+     "text": "Ceftriaxona e azitromicina."
+    },
+    {
+     "key": "d",
+     "text": "Fluconazol e tinidazol."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "FAMEMA R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Infecções Ginecológicas",
+    "tema": "Vulvovaginites"
+   },
+   "prova": {
+    "instituicao": "FAMEMA",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-44-sus-sp-r-clinica-2020-q042",
+   "statement": "O tratamento de hipertensão em lactante, no puerpério, será MENOS seguro para o lactente, com o uso de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Hidroclorotiazida."
+    },
+    {
+     "key": "b",
+     "text": "Nifedipina."
+    },
+    {
+     "key": "c",
+     "text": "Alfametildopa."
+    },
+    {
+     "key": "d",
+     "text": "Captopril."
+    },
+    {
+     "key": "e",
+     "text": "Valsartana."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "SUS-SP R Mais Clínica 2020",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Puerpério"
+   },
+   "prova": {
+    "instituicao": "SUS-SP",
+    "ano": 2020,
+    "finalidade": "R+ · Clínica Médica",
+    "uf": "SP",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-59-ipsemg-r1-acesso-direto-2025-q046",
+   "statement": "Na hemorragia pós-parto (HPP), quais são as quatro principais causas, conhecidas como os \"4 Ts\", e como cada uma contribui para a condição?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Tecido, Tônus, Trombina e Trauma; cada uma representa um fator que pode contribuir para a perda excessiva de sangue."
+    },
+    {
+     "key": "b",
+     "text": "Tônus, Trombina, Trauma e Transfusão; todos os fatores estão relacionados à coagulação."
+    },
+    {
+     "key": "c",
+     "text": "Trauma, Trombina, Tecido e Transfusão; indicam a necessidade de intervenção cirúrgica imediata."
+    },
+    {
+     "key": "d",
+     "text": "Tônus, Tecido, Trombo e Tireoide; cada fator está relacionado a complicações hormonais."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "IPSEMG R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Hemorragia pós-parto"
+   },
+   "prova": {
+    "instituicao": "IPSEMG",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-22-grupo-med-imagem-r1-acesso-direto-2025-q077",
+   "statement": "A Gravidez Ectópica (GE) acontece quando a implantação e o desenvolvimento do blastocisto ocorrem fora da grande cavidade do útero. A localização mais comum é a gestação tubária. Sobre os métodos terapêuticos para GE, é CORRETO afirmar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "O protocolo de dose única de metotrexato é preferível mesmo em casos de gravidez ectópica com embrião vivo e beta-hCG acima de 5.000 mUI/mL."
+    },
+    {
+     "key": "b",
+     "text": "A conduta expectante é recomendada mesmo para pacientes com hemoperitônio e instabilidade hemodinâmica."
+    },
+    {
+     "key": "c",
+     "text": "O tratamento cirúrgico conservador é a melhor escolha em todos os casos de gravidez ectópica, independentemente da estabilidade hemodinâmica."
+    },
+    {
+     "key": "d",
+     "text": "O tratamento medicamentoso com metotrexato é indicado para pacientes com beta-hCG inicial inferior a 5.000 mUI/mL e massa anexial menor ou igual a 3,5 cm."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "Grupo Med Imagem R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Gravidez ectópica"
+   },
+   "prova": {
+    "instituicao": "Grupo Med Imagem",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-44-instituto-de-olhos-de-goiania-iog-r1-acesso-direto-2022-q028",
+   "statement": "Faz-se diagnóstico de neoplasia trofoblástica gestacional quando, após esvaziamentouterino por mola hidatiforme, ocorre:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Elevação aguda do bhCG no 10° mês, após estar negativo desde o 6º mês."
+    },
+    {
+     "key": "b",
+     "text": "bhCG detectável após 3 meses (dois valores)."
+    },
+    {
+     "key": "c",
+     "text": "Elevação aguda do bhCG no primeiro mês."
+    },
+    {
+     "key": "d",
+     "text": "bhCG em títulos maiores que 1.000 mUI/mL na primeira semana."
+    },
+    {
+     "key": "e",
+     "text": "Manutenção de bhCG por três semanas consecutivas (quatro valores)."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Instituto de Olhos de Goiânia IOG R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Doença trofoblástica gestacional"
+   },
+   "prova": {
+    "instituicao": "Instituto de Olhos de Goiânia IOG",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-10-instituto-benjamin-constant-ibc-r1-acesso-direto-2015-q055",
+   "statement": "Em relação aos casos de mastite puerperal, é correto afirmar que",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "o emprego de antibióticos (aminoglicosídeos) é indicado para evitar a formação de abscessos."
+    },
+    {
+     "key": "b",
+     "text": "diante do diagnóstico de mastite a interrupção da lactação é mandatória."
+    },
+    {
+     "key": "c",
+     "text": "50% dos casos é causado pelo Streptococcus agalactiae."
+    },
+    {
+     "key": "d",
+     "text": "cuidados de higiene e prevenção das fissuras mamilares não diminuem a ocorrência das mastites puerperais."
+    },
+    {
+     "key": "e",
+     "text": "os canais galactóforos e as fissuras mamilares são vias de penetração de organismos patogênicos causadores de mastite."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Instituto Benjamin Constant (IBC) R1 Acesso Direto 2015",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Mastite puerperal"
+   },
+   "prova": {
+    "instituicao": "Instituto Benjamin Constant (IBC)",
+    "ano": 2015,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-57-scmsjc-r1-acesso-direto-2022-q048",
+   "statement": "No mecanismo de parto em apresentação cefálica, assinale a definição correta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Descida: Passagem da cabeça fetal pelo estreito inferior."
+    },
+    {
+     "key": "b",
+     "text": "Rotação posterior: Momento em que o lambda fica voltado para a pube."
+    },
+    {
+     "key": "c",
+     "text": "Rotação externa: Momento em que a cabeça fetal roda para iniciar o desprendimento cefálico."
+    },
+    {
+     "key": "d",
+     "text": "Insinuação: A passagem do diâmetro biparietal pelo estreito superior."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "SCMSJC R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Estática fetal"
+   },
+   "prova": {
+    "instituicao": "SCMSJC",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-64-rede-idor-r1-acesso-direto-2021-parte-2-q021",
+   "statement": "Gestante vai à consulta ambulatorial de rotina. Ao exame físico apresenta colo uterino fechado com sangramento discreto pelo óstio e no exame de sangue nível sérico de beta HCG em torno de 300mUI/ ml. A conduta mais apropriada é realizar:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Medidas seriadas de beta HCG."
+    },
+    {
+     "key": "b",
+     "text": "USG transvaginal, se não identificar o saco gestacional tratar como gestação ectópica."
+    },
+    {
+     "key": "c",
+     "text": "Considerar como abortamento inevitável, internar para curetagem."
+    },
+    {
+     "key": "d",
+     "text": "Conduta conservadora. Orientar a paciente a retornar em trinta dias para reavaliação."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "Rede IDOR R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Diagnóstico de gravidez e modificações gravídicas"
+   },
+   "prova": {
+    "instituicao": "Rede IDOR",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-0573-00015-pre-requisito-ginecologia-e-obstetricia-pos-prelo-q003-dup2",
+   "statement": "São consideradas condições de aplicabilidade do fórcipe, EXCETO:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Dilatação completa."
+    },
+    {
+     "key": "b",
+     "text": "Cabeça encaixada e em plano +2 de De Lee ou acima dele."
+    },
+    {
+     "key": "c",
+     "text": "Membranas amnióticas rotas."
+    },
+    {
+     "key": "d",
+     "text": "Possibilidade de realizar o diagnóstico correto da variedade de posição."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "AMRIGS R Mais Ginecologia e Obstetrícia 2020",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Distocias e parto operatório"
+   },
+   "prova": {
+    "instituicao": "AMRIGS",
+    "ano": 2020,
+    "finalidade": "R+ · Ginecologia e Obstetrícia",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-10-cvv-francisca-julia-r1-acesso-direto-2021-q037",
+   "statement": "Durante exame ginecológico, observa-se rotura perineal de 2º grau. Pode-se afirmar que as estruturas lesadas são pele, mucosa vaginal e:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Esfíncter interno do ânus."
+    },
+    {
+     "key": "b",
+     "text": "Parede retal."
+    },
+    {
+     "key": "c",
+     "text": "Músculo levantador do ânus."
+    },
+    {
+     "key": "d",
+     "text": "Músculos e fáscias perineais."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "CVV-Francisca Júlia R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Episiotomia e lacerações perineais"
+   },
+   "prova": {
+    "instituicao": "CVV-Francisca Júlia",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-47-unicamp-r1-acesso-direto-2018-1742323780363-q062",
+   "statement": "Mulher, 31a, G3P2, encaminhada ao pré-natal de alto risco com 19 semanas. Antecedente pessoal: 2 partos pré-termo com 24 e 27 semanas de gestação. Ultrassonografia obstétrica: colo uterino de 15 mm. O diagnóstico e conduta são:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Insuficiência istmo cervical, cerclagem."
+    },
+    {
+     "key": "b",
+     "text": "Insuficiência istmo cervical, pessário."
+    },
+    {
+     "key": "c",
+     "text": "Trabalho de parto prematuro, cerclagem de urgência."
+    },
+    {
+     "key": "d",
+     "text": "Trabalho de parto prematuro, pessário."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "UNICAMP R1 Acesso Direto 2018",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Ultrassonografia obstétrica"
+   },
+   "prova": {
+    "instituicao": "UNICAMP",
+    "ano": 2018,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-19-famerp-r1-acesso-direto-2025-q023",
+   "statement": "Paciente com 34 semanas de gestação, G3, P2, A0, tabagista, em acompanhamento de prénatal em Unidade Básica de Saúde (UBS). Foi feita a hipótese diagnóstica de Restrição de Comprimento Fetal (RCF), sendo então encaminhada ao pré-natal de alto risco para confirmação do diagnóstico acompanhamento. De acordo com estes dados, assinale a alternativa correta:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A Circunferência Abdominal (CA) é menor na presença de RCF, em virtude da diminuição do tamanho do fígado, da diminuição do glicogênio acumulado e da depleção do tecido adiposo da região abdominal. Isoladamente, a CA não é a medida de maior sensibilidade para detecção da RCF."
+    },
+    {
+     "key": "b",
+     "text": "A redistribuição do fluxo sanguíneo para territórios nobres (centralização), decorrente da hipoxemia, tem como consequência a vasoconstrição cerebral, o que pode ser verificado pela dopplervelocimetria da Artéria Uterina (AU). A dopplervelocimetria da veia umbilical faz."
+    },
+    {
+     "key": "c",
+     "text": "A dopplervelocimetria da veia umbilical faz o diagnóstico do grau de insuficiência placentária e diferencia fetos pequenos constitucionalmente dos fetos com restrição de crescimento, além de avaliar a resposta fetal à hipoxemia."
+    },
+    {
+     "key": "d",
+     "text": "O Doppler do ducto venoso alterado é considerado o parâmetro isolado com maior capacidade em predizer óbito fetal, em curto prazo, na presença de RCF. O achado de onda A zero ou reversa no Doppler do ducto venoso está associado a maiores taxas de mortalidade perinatal, independentemente da idade gestacional."
+    }
+   ],
+   "correct_key": "d",
+   "explanation": "",
+   "source": "FAMERP R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Restrição de crescimento fetal"
+   },
+   "prova": {
+    "instituicao": "FAMERP",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-39-scmrp-r1-acesso-direto-2019-q057",
+   "statement": "É imprescindível pesquisar insuficiência istmocervical em pacientes com antecedente de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Abortamento de repetição."
+    },
+    {
+     "key": "b",
+     "text": "Partos prematuros no 2º trimestre."
+    },
+    {
+     "key": "c",
+     "text": "Infertilidade por mais de 3 anos."
+    },
+    {
+     "key": "d",
+     "text": "Sangramento do primeiro trimestre."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "SCMRP R1 Acesso Direto 2019",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Abortamento de repetição e insuficiência istmocervical"
+   },
+   "prova": {
+    "instituicao": "SCMRP",
+    "ano": 2019,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-59-iamspe-r1-acesso-direto-2024-q052",
+   "statement": "Considerando o manejo da doença hemolítica perinatal (DHP), é correto afirmar que:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Na DHP grave, os níveis elevados de bilirrubina indireta no sangue fetal comprometem o desenvolvimento neurológico / intrauterino."
+    },
+    {
+     "key": "b",
+     "text": "Valores de pico de velocidade sistólica na dopplervelocimetria da artéria cerebral média (PVS ACM) acima de 1,5 múltiplo da mediana (MoM) para a idade gestacional evidenciam anemia fetal moderada ou grave, com sensibilidade baixa sensibilidade (36%) e alta especificidade (91%)."
+    },
+    {
+     "key": "c",
+     "text": "Para transfusão intrauterina, utiliza-se sangue do tipo O Rh negativo, com hematócrito entre 65% e 85% e submetido à irradiação, que promove menor reação enxerto-hospedeiro."
+    },
+    {
+     "key": "d",
+     "text": "O teste de coombs direto deve ser preconizado a gestantes Rh negativo (D variante negativo), parceiro Rh positivo, na primeira visita pré-natal e nos trimestres subsequentes."
+    },
+    {
+     "key": "e",
+     "text": "A avaliação do PVS-ACM fetal deve ser realizada de rotina nas gestantes Rh negativo com Cl positivo, independente dos valores de titulação."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "IAMSPE R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Aloimunização materno-fetal"
+   },
+   "prova": {
+    "instituicao": "IAMSPE",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-111-universidade-federal-de-campina-grande-ufcg-r1-acesso-direto-2020-q050",
+   "statement": "MMCL, 19 anos, está em trabalho de parto há 10 horas e vem evoluindo a contento. Durante o toque vaginal, você encontra algo “diferente”. Por isso, chama o médico mais experiente do serviço que realiza o toque e afirma que tocou a glabela. A conduta correta é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Fórcipe de alívio."
+    },
+    {
+     "key": "b",
+     "text": "Fórcipe de rotação."
+    },
+    {
+     "key": "c",
+     "text": "Versão externa."
+    },
+    {
+     "key": "d",
+     "text": "Versão interna."
+    },
+    {
+     "key": "e",
+     "text": "Cesariana."
+    }
+   ],
+   "correct_key": "e",
+   "explanation": "",
+   "source": "Universidade Federal de Campina Grande (UFCG) R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Assistência ao parto"
+   },
+   "prova": {
+    "instituicao": "Universidade Federal de Campina Grande (UFCG)",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-21-hbm-hospital-dr-adolfo-bezerra-de-menezes-r1-acesso-direto-2025-q059",
+   "statement": "Se após 24 horas da realização de curetagem uterina para abortamento retido ocorre sangramento via vaginal moderado a grave, a conduta é:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Ultrassom transvaginal e repetir procedimento."
+    },
+    {
+     "key": "b",
+     "text": "Ocitocina e conduta expectante."
+    },
+    {
+     "key": "c",
+     "text": "Misoprostol e conduta expectante."
+    },
+    {
+     "key": "d",
+     "text": "Conduta expectante."
+    }
+   ],
+   "correct_key": "a",
+   "explanation": "",
+   "source": "HBM Hospital Dr Adolfo Bezerra de Menezes R1 Acesso Direto 2025",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Sangramentos da primeira metade"
+   },
+   "prova": {
+    "instituicao": "HBM Hospital Dr Adolfo Bezerra de Menezes",
+    "ano": 2025,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-3-ams-apucarana-r1-acesso-direto-2024-q068",
+   "statement": "A colestase intra hepática da gestação é uma forma reversível de colestase que pode surgir durante a gravidez, notadamente no terceiro trimestre, e consiste na doença hepática mais comum na gravidez. Acerca de tal condição clínica, assinale a alternativa CORRETA:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Trata-se de condição eminentemente benigna, que tem como consequência essencial o prurido materno, mas que não representa risco ao concepto."
+    },
+    {
+     "key": "b",
+     "text": "O sintoma cardinal é o prurido, com até cerca de 50% das gestantes desenvolvendo icterícia clinicamente detectável; a confirmação diangóstica geralmente se dá pelo aumento de bilirrubinas séricas, que é o marcador laboratorial mais sensível."
+    },
+    {
+     "key": "c",
+     "text": "A dosagem de ácidos biliares pode ser o único marcador laboratorial detectável, e a concentração de ácidos biliares tem valor prognóstico em relação a potencial de acometimento fetal."
+    },
+    {
+     "key": "d",
+     "text": "A classe de drogas de escolha para o alívio dos sintomas relacionados à colestase gestacional é a dos anti-histamínicos, podendo inclusive contribuir para o controle da progressão da doença."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "AMS Apucarana R1 Acesso Direto 2024",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Colestase e doenças hepáticas da gestação"
+   },
+   "prova": {
+    "instituicao": "AMS Apucarana",
+    "ano": 2024,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-86-famema-r1-acesso-direto-2022-q044",
+   "statement": "Em relação à parada secundária de descida em um trabalho de parto com dilatação total do colo uterino, identificada por meio do toque vaginal e interpretação do partograma, assinale a alternativa contendo o diagnóstico correto:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "A apresentação mantém-se sempre no plano zero de De Lee."
+    },
+    {
+     "key": "b",
+     "text": "Deve-se avaliar se não há desproporção cefalopélvica."
+    },
+    {
+     "key": "c",
+     "text": "Ocorre parada de descida por 30 minutos."
+    },
+    {
+     "key": "d",
+     "text": "A principal causa é a distocia funcional."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "FAMEMA R1 Acesso Direto 2022",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Partograma"
+   },
+   "prova": {
+    "instituicao": "FAMEMA",
+    "ano": 2022,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-39-hospital-municipal-dr-mario-gatti-r1-acesso-direto-2021-q055",
+   "statement": "O polidrâmnio é resultante ou do aumento da produção do líquido amniótico ou da diminuição do seu consumo. O aumento da sua produção é observado, mais comumente, em casos de:",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Anemia fetal."
+    },
+    {
+     "key": "b",
+     "text": "Diabetes mellitus materno."
+    },
+    {
+     "key": "c",
+     "text": "Tumores fetoplacentários."
+    },
+    {
+     "key": "d",
+     "text": "Transfusão fetofetal."
+    }
+   ],
+   "correct_key": "b",
+   "explanation": "",
+   "source": "Hospital Municipal Dr Mário Gatti R1 Acesso Direto 2021",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Alterações do líquido amniótico"
+   },
+   "prova": {
+    "instituicao": "Hospital Municipal Dr Mário Gatti",
+    "ano": 2021,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-76-ses-pe-r1-acesso-direto-2026-q070",
+   "statement": "Lactante de 25 anos busca atendimento em Unidade Básica de Saúde, com queixa de febre, mal-estar e dor em mama direita há cerca de 18 horas para orientação. Relata que está no 15º dia pós-parto cesariano, e seu filho encontra-se em aleitamento materno exclusivo. Ao exame físico: mama direita com área hiperemiada e edemaciada em quadrantes superiores, com dor ao toque, sem área de flutuação à palpação, ausência de fissura mamilar; mama esquerda túrgida e sem outras alterações. Tendo em vista a principal hipótese diagnóstica para esse caso, qual o manejo inicial mais adequado?",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "Antibioticoterapia oral, paracetamol e suspensão temporária da amamentação."
+    },
+    {
+     "key": "b",
+     "text": "Ibuprofeno, uso de bomba extratora de horário e massagem vigorosa antes da mamada."
+    },
+    {
+     "key": "c",
+     "text": "Compressa morna antes da mamada, uso de sutiã com alça firme e larga e ibuprofeno."
+    },
+    {
+     "key": "d",
+     "text": "Paracetamol, antibioticoterapia parenteral e compressa fria antes das mamadas."
+    },
+    {
+     "key": "e",
+     "text": "Iniciar a mamada pela mama sadia, antibioticoterapia tópica e ibuprofeno."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "SES-PE R1 Acesso Direto 2026",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Fisiológica",
+    "tema": "Lactação"
+   },
+   "prova": {
+    "instituicao": "SES-PE",
+    "ano": 2026,
+    "finalidade": "Residência · Acesso direto",
+    "uf": "PE",
+    "banca": null
+   },
+   "origem": "prova oficial"
+  },
+  {
+   "id": "of-93-ufpb-r1-acesso-direto-2020-q042",
+   "statement": "Na assistência ao parto pélvico, considere os itens: a. A manobra de Mauriceau está indicada para o despreendimento do polo cefálico. b. Existem três formas de apresentação pélvica: forma completa, modo de nádegas e a forma incompleta, sendo a mais frequente a forma de nádegas. c. São condições predisponentes: polidrâmnia, prematuridade e óbito fetal. É(são) correto(s) o(s) item(ns):",
+   "alternatives": [
+    {
+     "key": "a",
+     "text": "a, b e c."
+    },
+    {
+     "key": "b",
+     "text": "Apenas b e c."
+    },
+    {
+     "key": "c",
+     "text": "Apenas a e c."
+    },
+    {
+     "key": "d",
+     "text": "Apenas a e b."
+    },
+    {
+     "key": "e",
+     "text": "Apenas a."
+    }
+   ],
+   "correct_key": "c",
+   "explanation": "",
+   "source": "UFPB R1 Acesso Direto 2020",
+   "taxonomia": {
+    "especialidade": "Obstetrícia Patológica",
+    "tema": "Parto pélvico"
+   },
+   "prova": {
+    "instituicao": "UFPB",
+    "ano": 2020,
+    "finalidade": "Residência · Acesso direto",
+    "uf": null,
+    "banca": null
+   },
+   "origem": "prova oficial"
+  }
+ ]
+}
