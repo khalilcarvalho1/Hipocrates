@@ -1,0 +1,2844 @@
+{
+  "questions": [
+    {
+      "id": "exant_001",
+      "statement": "Um paciente de 6 anos de idade está com febre, inapetência, lesões polimórficas, centrípetas e pruriginosas por todo o corpo, além de lesões orais. O estado vacinal dele é desconhecido. Nesse caso clínico, o diagnóstico mais provável é de",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "impetigo."
+        },
+        {
+          "key": "b",
+          "text": "rubéola."
+        },
+        {
+          "key": "c",
+          "text": "varicela."
+        },
+        {
+          "key": "d",
+          "text": "prurigo estrófulo."
+        },
+        {
+          "key": "e",
+          "text": "eritema infeccioso."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Lesões polimórficas (coexistindo em diferentes estágios: máculas, pápulas, vesículas, crostas), de distribuição centrípeta e pruriginosas, com lesões orais associadas, são o quadro clássico de varicela.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_002",
+      "statement": "Em relação às doenças exantemáticas, numerar a 2ª coluna de acordo com a 1ª e, após, assinalar a alternativa que apresenta a sequência CORRETA: (1) Rubéola. (2) Eritema infeccioso. (3) Exantema súbito. (4) Varicela. (_) A complicação mais frequente é relacionada à infecção bacteriana secundária. (_) Alto risco de infecção vertical no 1º trimestre de gestação. (_) Risco de anemia grave nos indivíduos com hemoglobinopatias. (_) Após a defervescência da febre, surge o exantema maculopapular, que se inicia no tronco e se dissemina para as extremidades, acometendo palmas e plantas.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "4 - 2 - 3 - 1."
+        },
+        {
+          "key": "b",
+          "text": "2 - 3 - 4 - 1."
+        },
+        {
+          "key": "c",
+          "text": "4 - 1 - 2 - 3."
+        },
+        {
+          "key": "d",
+          "text": "3 - 2 - 1 - 4."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Sequência correta: (4) Varicela — complicação mais frequente é infecção bacteriana secundária das lesões; (1) Rubéola — alto risco de síndrome da rubéola congênita se infecção no 1º trimestre; (2) Eritema infeccioso — risco de crise aplásica grave em hemoglobinopatias (parvovírus B19 suprime a eritropoiese); (3) Exantema súbito — exantema surge após a queda da febre, iniciando no tronco.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_003",
+      "statement": "O conhecimento dos períodos de incubação e de transmissibilidade de uma doença infecciosa é essencial para o médico orientar adequadamente a conduta frente às situações em que ocorre contato entre um indivíduo infectado e outras pessoas da população. Para o sarampo, os períodos de incubação e de transmissibilidade são, respectivamente, de 7 a 18 dias até o aparecimento da febre, e de quatro dias antes a quatro dias após o surgimento do exantema. Suponha que a criança A tenha regressado recentemente de um país europeu e que no dia 1º/10/2022 apresentou sinais e sintomas de sarampo com surgimento de exantema. No dia 30/9/2022, havia tido contato com a criança B, nunca vacinada contra sarampo. Frente a essa situação, você indicaria:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Quarentena até 7/10 para A e isolamento até 6/10 para B."
+        },
+        {
+          "key": "b",
+          "text": "Quarentena até 6/10 para A e isolamento até 15/10 para B."
+        },
+        {
+          "key": "c",
+          "text": "Isolamento até 5/10 para A e quarentena até 18/10 para B."
+        },
+        {
+          "key": "d",
+          "text": "Isolamento até 9/10 para A e quarentena até 14/10 para B."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "A criança A (caso índice, exantema em 1/10) permanece transmissível até 4 dias após o exantema, ou seja, isolamento até 5/10. A criança B, contato não vacinado em 30/9, pode desenvolver a doença após período de incubação de 7 a 18 dias a partir do contato, ou seja, quarentena até 18/10 (30/9 + 18 dias).",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_004",
+      "statement": "Leia o caso clínico. Menina, cinco anos, evoluindo há quatro dias com surgimento de manchas eritematosas nas regiões malares, poupando a região perioral, e rash de aspecto reticulado no tronco e na parte proximal das extremidades, poupando as palmas e as plantas. Apresentava ainda astenia e febre baixa. Sobre o caso acima, o diagnóstico da paciente é",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "exantema súbito."
+        },
+        {
+          "key": "b",
+          "text": "eritema infeccioso."
+        },
+        {
+          "key": "c",
+          "text": "doença mão-pé-boca."
+        },
+        {
+          "key": "d",
+          "text": "rubéola."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Eritema malar bilateral poupando a região perioral (\"face esbofeteada\"), seguido de exantema reticulado/rendilhado no tronco e extremidades proximais poupando palmas e plantas, é o quadro clássico do eritema infeccioso (parvovírus B19).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_005",
+      "statement": "Criança de 2 anos de idade, feminina, apresenta febre de 38,5ºC há 1 dia, tosse, coriza, conjuntivite, com exantema que surgiu atrás das orelhas, no rosto e se espalhou pelo corpo. Foi a Unidade de Pronto Atendimento (UPA) onde foi feita a suspeita de sarampo. Frequentou a Creche Municipal até o dia anterior ao início dos sintomas. Esta creche atende crianças de 6 meses a 5 anos de idade. Qual a medida de controle recomendada para interromper a cadeia de transmissão do sarampo na Creche e no domicílio desta criança?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "A medida recomendada é o bloqueio vacinal seletivo, para vacinar os não vacinados, após o contato com o caso suspeito. Deve ser realizado a partir dos 6 meses de idade, no menor tempo possível (prazo máximo de até 72 horas) com a vacina tríplice viral ou tetraviral."
+        },
+        {
+          "key": "b",
+          "text": "A medida recomendada é a convocação de faltosos no município onde ocorreu o caso, para vacinar os não vacinados. Deve ser realizado a partir dos 24 meses de idade, prazo máximo de até 7 dias, com a vacina tríplice viral ou tetraviral."
+        },
+        {
+          "key": "c",
+          "text": "A medida recomendada é varredura indiscriminada, para vacinar todos os contatos (vacinados ou não), após o contato com o caso suspeito. Deve ser realizado a partir do 3 meses de idade, prazo máximo de até 10 dias, com a vacina tríplice viral ou tetraviral."
+        },
+        {
+          "key": "d",
+          "text": "A medida recomendada é a convocação de faltosos para vacinar com a Vacina Tríplice Viral (SCR), preferencialmente no prazo máximo de até 48 horas, para as crianças menores de 6 meses que não receberam nenhuma dose da tríplice viral."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "O bloqueio vacinal seletivo, vacinando os contatos suscetíveis não vacinados a partir dos 6 meses de idade, no menor tempo possível (até 72 horas do contato), é a medida padrão para interromper a cadeia de transmissão do sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_006",
+      "statement": "Menino, 8 anos de idade, é trazido pela genitora ao ambulatório com queixa de lesões de pele e dor leve em articulações. Relata que, há aproximadamente uma semana, apresentou febre, cefaleia, coriza e adinamia. As lesões de pele, por vezes clareiam e retomam; e são pouco pruriginosas. A genitora informa que o menor é falcêmico. Ao exame, está hipoativo, afebril, hipocorado ++/IV. Observa-se rubor facial concentrado nas bochechas e exantema macular, de aspecto rendilhado, em membros, poupando regiões plantares e palmares. Diante do caso, indique a possível complicação decorrente dessa doença.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Febre reumática."
+        },
+        {
+          "key": "b",
+          "text": "Aplasia medular."
+        },
+        {
+          "key": "c",
+          "text": "Encefalite."
+        },
+        {
+          "key": "d",
+          "text": "Mielite."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "O quadro é de eritema infeccioso (parvovírus B19) — rubor facial e exantema rendilhado. Em pacientes com hemoglobinopatias (como o falcêmico do caso), o parvovírus B19 pode suprimir transitoriamente a eritropoiese, causando crise aplásica (aplasia medular transitória), explicando a piora da anemia observada.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_007",
+      "statement": "Menino, 8 anos de idade, é trazido pela genitora ao ambulatório com queixa de lesões de pele e dor leve em articulações. Relata que, há aproximadamente uma semana, apresentou febre, cefaleia, coriza e adinamia. As lesões de pele, por vezes clareiam e retomam; e são pouco pruriginosas. A genitora informa que o menor é falcêmico. Ao exame, está hipoativo, afebril, hipocorado ++/IV. Observa-se rubor facial concentrado nas bochechas e exantema macular, de aspecto rendilhado, em membros, poupando regiões plantares e palmares. Com base nas informações apresentadas, indique o diagnóstico para essa criança.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Sarampo."
+        },
+        {
+          "key": "b",
+          "text": "Rubéola."
+        },
+        {
+          "key": "c",
+          "text": "Eritema infeccioso."
+        },
+        {
+          "key": "d",
+          "text": "Artrite reumatoide juvenil."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Rubor facial concentrado nas bochechas (\"face esbofeteada\") com exantema rendilhado em membros, poupando palmas e plantas, associado a artralgia leve, é o quadro clássico de eritema infeccioso (parvovírus B19).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_008",
+      "statement": "Lactente de 10 meses com história de febre alta nos últimos três dias (3 episódios ao dia), com irritabilidade e discreta diminuição do apetite. Logo após o desaparecimento do último pico febril, passou a apresentar rash maculopapular, que começou no tronco e evoluiu para cabeça e membros. A principal hipótese diagnóstica é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Exantema súbito por Parvovírus B-19."
+        },
+        {
+          "key": "b",
+          "text": "Roseola infantum por Varicela Zoster."
+        },
+        {
+          "key": "c",
+          "text": "Escarlatina por Streptococcus beta hemolítico do grupo A."
+        },
+        {
+          "key": "d",
+          "text": "Exantema súbito por Herpes 6 e 7"
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Febre alta por 3 dias em lactente sem toxemia, com rash maculopapular surgindo logo após a queda da febre e iniciando no tronco, é o quadro clássico de exantema súbito (roséola), causado pelo herpes-vírus humano 6 (e ocasionalmente 7).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_009",
+      "statement": "Adolescente, 17 anos, que desconhece o seu estado vacinal, é admitido com história de febre alta, cefaleia, tosse e conjuntivite há 10 dias, além de apresentar exantema macular, confluente no tronco e face, nos últimos 7 dias. Suspeita-se de sarampo. Neste contexto, pode-se afirmar que:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "a complicação mais comum é meningoencefalite viral"
+        },
+        {
+          "key": "b",
+          "text": "o exame da orofaringe revelará manchas de Koplik"
+        },
+        {
+          "key": "c",
+          "text": "deve-se recomendar a administração de vitamina A"
+        },
+        {
+          "key": "d",
+          "text": "o uso de corticoide sistêmico é recomendável para evitarem-se complicações"
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "A suplementação de vitamina A é recomendada em todos os casos de sarampo (especialmente em crianças e em áreas com risco de deficiência), pois reduz a gravidade e a mortalidade da doença. As demais alternativas estão incorretas: a complicação mais comum não é a meningoencefalite (mas sim otite/pneumonia); as manchas de Koplik já teriam desaparecido nesse estágio tardio da doença; e corticoide sistêmico não é recomendado rotineiramente no sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_010",
+      "statement": "Paciente de 6 anos de idade, com quadro de febre baixa, mal-estar e dor de garganta há 2 dias, vem à Unidade Básica de Saúde apresentando lesões ulceradas, doloridas, na cavidade oral, sobretudo em língua e palato. Também refere o aparecimento de lesões nas laterais dos dedos e na superfície dorsal de mãos e pés. Considerando que a principal suspeita seja a síndrome mão-pé-boca, qual é o provável germe causador?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Epstein-Barr Virus."
+        },
+        {
+          "key": "b",
+          "text": "Morbillivírus."
+        },
+        {
+          "key": "c",
+          "text": "Coxsackie vírus."
+        },
+        {
+          "key": "d",
+          "text": "Paramixovirus."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "A doença mão-pé-boca é classicamente causada por enterovírus, especialmente o Coxsackievírus A16 (e mais recentemente enterovírus 71), causando úlceras orais dolorosas e lesões vesiculares em mãos e pés.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_011",
+      "statement": "Lactente de 10 meses é trazido à consulta com história de febre há 3 dias, em uso de amoxicilina desde a noite anterior. A mãe refere o surgimento de manchas no corpo que atribuiu à provável alergia ao antimicrobiano, já que a febre desapareceu na primeira administração do medicamento. Ao exame físico, se encontra em bom estado geral e ativo, sendo os únicos achados alterados orofaringe hiperemiada, e presença de lesões maculares sem relevo em tronco. Qual hipótese diagnóstica mais provável e conduta pertinente para o caso?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Reação alérgica ao antimicrobiano, trocar para Azitromicina e revisar em 48 horas."
+        },
+        {
+          "key": "b",
+          "text": "Reação alérgica ao antimicrobiano, iniciar anti-histamínico, manter Amoxicilina e revisar em 24 horas."
+        },
+        {
+          "key": "c",
+          "text": "Exantema súbito (roséola), manter antimicrobiano, solicitar hemograma e revisar com resultado."
+        },
+        {
+          "key": "d",
+          "text": "Exantema viral (roséola), suspender antimicrobiano, manter observação domiciliar, revisar se retornar febre ou alteração do quadro clínico."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "O surgimento de rash logo após a queda da febre (coincidência temporal com a melhora, não com a introdução do antibiótico) é o padrão clássico do exantema súbito/roséola — a associação temporal com o antibiótico é confundidora, mas não causal. A conduta correta é suspender o antimicrobiano desnecessário (quadro viral) e manter observação clínica.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_012",
+      "statement": "MP, sexo feminino, 7 anos de idade, com queixa de dor de garganta e febre de 38,9 °C há 3 dias, lesões na pele há 1 dia e dor abdominal difusa hoje. Nega tosse, coriza e alteração do hábito intestinal. Apresenta, ao exame físico, exantema cutâneo micropapular áspero generalizado, com palidez perioral e hiperemia em dobras cutâneas. Linfonodos palpáveis menores do que 1 cm em cadeia cervical e submandibulares bilateralmente. Orofaringe hiperemiada com petéquias em palato e língua em framboesa. Ausculta cardiopulmonar sem alteração. Abdome flácido sem visceromegalias, com descompressão brusca negativa. Entre as seguintes propostas terapêuticas, a mais adequada para este paciente é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Paracetamol, Ibuprofeno e Hidroxizine."
+        },
+        {
+          "key": "b",
+          "text": "Paracetamol e Ibuprofeno."
+        },
+        {
+          "key": "c",
+          "text": "Azitromicina, Hidroxizine e Dipirona."
+        },
+        {
+          "key": "d",
+          "text": "Dipirona e Amoxicilina."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Exantema micropapular áspero, palidez perioral, hiperemia em dobras (sinal de Pastia), petéquias no palato e língua em framboesa compõem o quadro clássico de escarlatina (Streptococcus pyogenes). O tratamento exige antibioticoterapia (amoxicilina/penicilina) associada a analgésico/antitérmico (dipirona).",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_013",
+      "statement": "Lactente de 8 meses, previamente hígido, apresenta história de febre diária de 38,5° a 39 °C há 5 dias e irritabilidade. Há um dia apresenta manchas rosadas em tronco que se espalharam para os membros. Não apresentou tosse, coriza ou diarreia. Está se alimentando normalmente e afebril desde ontem. Ao exame físico apresenta bom estado geral, otoscopia com leve hiperemia bilateral, orofaringe sem alteração e exantema maculopapular, não coalescente e sem descamação, localizado em tronco, raiz dos membros e discreto em face. Restante do exame físico sem alteração. Dentre os agentes etiológicos abaixo, o mais provável neste caso é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Parvovírus humano B19."
+        },
+        {
+          "key": "b",
+          "text": "Herpes vírus 6."
+        },
+        {
+          "key": "c",
+          "text": "Coxsackie vírus."
+        },
+        {
+          "key": "d",
+          "text": "Epstein-Barr vírus."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Febre alta isolada por vários dias em lactente bem-aparente, seguida de exantema maculopapular não coalescente após a queda da febre, é o quadro clássico de exantema súbito, causado pelo herpes-vírus humano 6.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_014",
+      "statement": "Mãe trouxe para avaliação no posto de saúde um lactente com 6 meses de idade, que apresentava, há 3 dias, febre, tosse seca, prostração intensa. Evoluiu com exantema inicialmente na face que se estendeu pelo tronco e membros, coriza abundante e hialina e os olhos hiperemiados. Na orofaringe apresentava-se hiperemiada com manchas branco-azuladas e pequenas. Mãe relata que um tio havia chegado de viagem e estava com sintomas semelhantes com suspeita de Sarampo. Como devemos proceder quanto ao bloqueio vacinal?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Caracterizando situação de surto, os contactantes gestantes e crianças abaixo dos 6 meses de idade também devem ser vacinados."
+        },
+        {
+          "key": "b",
+          "text": "A aplicação da vacina deve ser realizada no prazo máximo de 5 dias, nos contactantes, apenas no caso confirmado de sarampo."
+        },
+        {
+          "key": "c",
+          "text": "Contatos com idade a partir dos 3 meses até 11 meses e 29 dias devem receber uma dose da vacina tríplice viral válida para a rotina de vacinação."
+        },
+        {
+          "key": "d",
+          "text": "A vacinação de bloqueio deve ser realizada no prazo máximo de até 72 horas após o contato com o caso suspeito ou confirmado de sarampo."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "A vacinação de bloqueio para sarampo deve ser realizada no menor tempo possível, com prazo máximo de até 72 horas após o contato com caso suspeito ou confirmado, para maximizar a eficácia em prevenir a doença nos contatos suscetíveis.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_015",
+      "statement": "Lactente, sexo masculino, 10 meses, procedente de viagem recente para Belém, apresenta história de febre por cerca de 72 horas (3 episódios ao dia de 38 a 38,5 graus), com irritabilidade. Mantém boa aceitação hídrica. Após cessar do último pico febril (há cerca de 24 horas), apresentou exantema maculopapular, que começou no tronco e evoluiu para cabeça e membros. Qual a principal hipótese diagnóstica e o respectivo agente etiológico?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Eritema infeccioso por parvovírus B-19."
+        },
+        {
+          "key": "b",
+          "text": "Roseola infantum por vírus varicela-zóster."
+        },
+        {
+          "key": "c",
+          "text": "Dengue leve, por um dos quatro tipos de vírus da dengue."
+        },
+        {
+          "key": "d",
+          "text": "Exantema súbito por herpesvírus 6."
+        },
+        {
+          "key": "e",
+          "text": "Sarampo por morbilivírus."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Febre alta por 3 dias sem outros sintomas, seguida de exantema maculopapular iniciando no tronco após a queda da febre, é o quadro clássico de exantema súbito por herpesvírus humano 6.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_016",
+      "statement": "Lactente de um ano, nascido a termo, iniciou há três dias febre alta, persistente, sem sintomas associados, sem toxemia. Hoje não apresentou mais nenhum pico febril, porém pais observaram o aparecimento de \"lesões na pele\", inicialmente no tronco e depois se espalhando para membros e cabeça. Negam antecedentes relevantes. Calendário vacinal atualizado. Trazem criança à unidade de saúde para avaliação médica. Ao exame clínico: lactente ativo, afebril, normocorado, hidratado, sinais vitais normais. Ausculta cardiopulmonar e exame abdominal sem alterações. Exantema maculopapular difuso, poupando regiões palmares e plantares. Indique o diagnóstico e o agente etiológico compatíveis com o quadro:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Exantema súbito; herpes-vírus humano 6."
+        },
+        {
+          "key": "b",
+          "text": "Exantema súbito; parvovírus B19."
+        },
+        {
+          "key": "c",
+          "text": "Eritema infeccioso; parvovírus B19."
+        },
+        {
+          "key": "d",
+          "text": "Eritema infeccioso; herpes-vírus humano 6."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Febre alta isolada por 3 dias sem toxemia, seguida de exantema maculopapular iniciando no tronco após a defervescência, em lactente bem-aparente, é o quadro clássico de exantema súbito por herpes-vírus humano 6.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_017",
+      "statement": "Menino com 8 anos de idade, morador em região ribeirinha do Acre, não possui caderneta de imunização. A mãe informa que até o momento a criança só recebeu 2 vacinas, ao nascer e outra aos 2 meses de idade. Apresenta febre alta há 4 dias, coriza purulenta, tosse, hiperemia de conjuntivas, fotofobia, lacrimejamento, hiperemia de orofaringe hiperemiada e com manchas branco-azuladas. A hipótese diagnóstica mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "rubéola"
+        },
+        {
+          "key": "b",
+          "text": "sarampo"
+        },
+        {
+          "key": "c",
+          "text": "eritema infeccioso"
+        },
+        {
+          "key": "d",
+          "text": "mononucleose infecciosa"
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Criança não vacinada, com febre alta, tosse, coriza, conjuntivite (a tríade catarral) e manchas de Koplik (manchas branco-azuladas na orofaringe) é o quadro clássico de sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_018",
+      "statement": "Menina de 10 anos estava hígida até há 1 dia, quando iniciou com exantema na face tipo máculo-pápulas que confluem, tornando-se uma placa vermelho-rubra, concentrada principalmente na região das bochechas, poupando a região perioral, conferindo um aspecto de \"asa de borboleta\". No terceiro dia, o exantema evoluiu, acometendo os membros superiores e inferiores com aspecto rendilhado. Exacerba-se quando exposto ao sol ou quando a criança faz exercício. Qual é o agente dessa doença?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Togavírus."
+        },
+        {
+          "key": "b",
+          "text": "Parvovírus humano B19."
+        },
+        {
+          "key": "c",
+          "text": "Herpes-vírus humano 6."
+        },
+        {
+          "key": "d",
+          "text": "Vírus Epstein-Barr."
+        },
+        {
+          "key": "e",
+          "text": "Rhinovírus."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Placa eritematosa malar confluente poupando a região perioral (\"face esbofeteada\"/\"asa de borboleta\"), com exantema rendilhado subsequente que piora com sol/exercício, é o quadro clássico de eritema infeccioso, causado pelo parvovírus humano B19.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_019",
+      "statement": "E.J.F, 8 anos, sexo masculino, apresenta manchas no corpo há 5 dias. O exantema teve início em face e, no segundo dia, progrediu para tronco e membros. Apresentou um pico febril no início do quadro. Relata ainda dor em articulações dos punhos e joelhos. Ao exame, observa-se exantema maculopapular, que é mais intenso e confluente nas bochechas, enquanto no restante do corpo, tem aspecto rendilhado. Articulações de punhos e joelhos com dor à mobilização, sem calor, edema ou rubor. Restante do exame físico é completamente normal. Qual o agente etiológico mais provável para esse caso?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Herpes-vírus humanos 6 e 7"
+        },
+        {
+          "key": "b",
+          "text": "Parvovírus B19"
+        },
+        {
+          "key": "c",
+          "text": "Vírus Epstein-Barr"
+        },
+        {
+          "key": "d",
+          "text": "Vírus Coxsackie"
+        },
+        {
+          "key": "e",
+          "text": "Streptococcus beta-hemolítico do grupo A de Lancefield"
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Eritema malar confluente com exantema rendilhado no restante do corpo, associado a artralgia (achado comum em crianças maiores e adolescentes com eritema infeccioso), é causado pelo parvovírus B19.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_020",
+      "statement": "Considerando a doença de escarlatina:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Escarlatina é uma doença infectocontagiosa aguda, provocada pela bactéria Propionibacterium beta-hemolítico do grupo A, que acomete especialmente as crianças em idade escolar (de 2 a 10 anos)."
+        },
+        {
+          "key": "b",
+          "text": "Escarlatina é uma doença infectocontagiosa aguda, provocada pela bactéria Staphylococcus que acomete especialmente as crianças em idade escolar (de 2 a 10 anos)."
+        },
+        {
+          "key": "c",
+          "text": "Escarlatina é uma doença infectocontagiosa aguda, provocada pela bactéria Estreptococo beta-hemolítico do grupo A, que acomete especialmente as crianças em idade escolar (de 2 a 10 anos)."
+        },
+        {
+          "key": "d",
+          "text": "Escarlatina é uma doença infectocontagiosa aguda, provocada pela bactéria Estreptococo beta-hemolítico do grupo B, que acomete especialmente as crianças em idade escolar (de 2 a 10 anos)."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "A escarlatina é causada pelo Streptococcus pyogenes (estreptococo beta-hemolítico do grupo A), produtor de exotoxinas pirogênicas, acometendo predominantemente crianças em idade escolar (2 a 10 anos).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_021",
+      "statement": "Menina, 7 meses, comparece hoje no pronto-socorro com tosse, coriza e manchas vermelhas pelo corpo há dois dias. Nega comorbidades e contactantes com sintomas semelhantes. Exame físico: bom estado geral, corada, anictérica, FR= 28 irpm, hiperemia conjuntival bilateral, coriza e obstrução nasal, linfonodos fibroelásticos móveis e indolores de até um centímetro em cadeias cervicais, Pulmões: murmúrio vesicular presente bilateralmente com roncos de transmissão; Pele: exantema macular em face e tronco. A carteira de vacina inclui as doses de rotina até o momento. A CONDUTA É:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Hidratação, higiene nasal com soro fisiológico e reavaliação em 48 horas."
+        },
+        {
+          "key": "b",
+          "text": "Notificação de evento adverso à vacina e contraindicar doses subsequentes."
+        },
+        {
+          "key": "c",
+          "text": "Internação para administração de imunoglobulina."
+        },
+        {
+          "key": "d",
+          "text": "Coleta de sorologia e RT-PCR para o vírus do sarampo."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Quadro catarral (tosse, coriza, conjuntivite) com exantema macular em face/tronco em lactente é suspeita de sarampo, exigindo investigação laboratorial (sorologia e RT-PCR) e notificação, independentemente do estado vacinal.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_022",
+      "statement": "Menina de 9 meses foi levada ao pronto-socorro com história de febre alta (39ºC), inapetência e irritabilidade, sem outras queixas. Como estava em bom estado geral, com exame físico normal e hemograma sem alterações, foi orientado uso de antitérmico e retorno no caso de haver sinais de alerta. Retorna após 4 dias devido aparecimento de lesões avermelhadas pelo corpo, apesar de ter ficado afebril nas últimas 24 horas. O exame físico atual revela exantema maculopapular róseo em tronco, pescoço e braços, sem outras alterações. A principal hipótese diagnóstica é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "farmacodermia devido ao uso do antitérmico."
+        },
+        {
+          "key": "b",
+          "text": "sarampo."
+        },
+        {
+          "key": "c",
+          "text": "rubéola."
+        },
+        {
+          "key": "d",
+          "text": "escarlatina."
+        },
+        {
+          "key": "e",
+          "text": "exantema súbito."
+        }
+      ],
+      "correct_key": "e",
+      "explanation": "Febre alta isolada por vários dias em lactente bem-aparente, com exantema maculopapular róseo surgindo após a queda da febre, é o quadro clássico de exantema súbito (roséola).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_023",
+      "statement": "Paciente de 1 ano, com febre alta há 3 dias, evoluiu, no quarto dia, com exantema macular e crânio caudal. Mãe nega sinais catarrais na criança além de referir que esta não apresentou mais febre após o surgimento do exantema e mantém o apetite. O cartão de vacinas está atualizado. Ao realizar exame físico, apresenta estado geral preservado, e o hemograma solicitado está sem alterações. Diante desse quadro, a doença exantemática mais provável é",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "escarlatina."
+        },
+        {
+          "key": "b",
+          "text": "sarampo."
+        },
+        {
+          "key": "c",
+          "text": "exantema súbito."
+        },
+        {
+          "key": "d",
+          "text": "eritema infeccioso."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Febre alta isolada por 3 dias sem sinais catarrais, com exantema surgindo após a defervescência e sem toxemia, é o quadro clássico de exantema súbito.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_024",
+      "statement": "José, 6 meses, apresenta quadro de febre até 39ºC há três dias, leve prostração e irritabilidade, sem outras queixas. Realizado hemograma e urina 1 sem alterações. Mãe orientada a retornar em 24 horas para reavaliação. No retorno, paciente encontra-se melhor da prostração, ainda irritado e com exantema maculopapular por todo o corpo. O agente etiológico responsável pelo diagnóstico mais provável desta criança é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "vírus da rubéola."
+        },
+        {
+          "key": "b",
+          "text": "parvovírus b19."
+        },
+        {
+          "key": "c",
+          "text": "herpes vírus humano tipo 6."
+        },
+        {
+          "key": "d",
+          "text": "zika vírus."
+        },
+        {
+          "key": "e",
+          "text": "Treponema pallidum."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Febre alta isolada em lactente pequeno, seguida de exantema maculopapular difuso, é o quadro clássico de exantema súbito, causado pelo herpes-vírus humano 6.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_025",
+      "statement": "Correlacione as colunas: COLUNA 1: 1. Sinal de Koplik. 2. Linfonodomegalia occipital e cervical posterior. 3. Crise aplásica. 4. Febre alta que some em crise. 5. Sinais de Pastia e Filatov. 6. Polimorfismo regional. COLUNA 2: [ ] Varicela. [ ] Sarampo. [ ] Escarlatina. [ ] Exantema súbito. [ ] Eritema infeccioso. [ ] Rubéola.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "5, 6, 4, 2, 3, 1."
+        },
+        {
+          "key": "b",
+          "text": "6, 1, 5, 4, 3, 2."
+        },
+        {
+          "key": "c",
+          "text": "6, 5, 3, 4, 1, 2."
+        },
+        {
+          "key": "d",
+          "text": "5, 6, 4, 3, 1, 2."
+        },
+        {
+          "key": "e",
+          "text": "6, 1, 4, 5, 3, 2."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Correlação correta: Varicela (6, polimorfismo regional das lesões); Sarampo (1, sinal de Koplik); Escarlatina (5, sinais de Pastia e Filatov); Exantema súbito (4, febre que cessa em crise seguida do exantema); Eritema infeccioso (3, risco de crise aplásica); Rubéola (2, linfonodomegalia occipital/cervical posterior).",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_026",
+      "statement": "Paciente, sexo feminino, 3 anos de idade, é levada ao pediatra com história de manchas avermelhadas em face e posteriormente em tronco e extremidades. Negava febre e anorexia. Ao exame físico encontrava-se em bom estado geral e afebril com presença de eritema malar bilateral e exantema máculo-papular de aspecto rendilhado em tronco e extremidades proximais, poupando a palma das mãos e a planta dos pés. O agente etiológico mais provável deste quadro clínico, dentre os abaixo, é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Parvovírus B19."
+        },
+        {
+          "key": "b",
+          "text": "Citomegalovírus."
+        },
+        {
+          "key": "c",
+          "text": "Paramixovírus."
+        },
+        {
+          "key": "d",
+          "text": "Epstein-Barr vírus."
+        },
+        {
+          "key": "e",
+          "text": "Adenovírus."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Eritema malar bilateral com exantema rendilhado em tronco/extremidades proximais, poupando palmas e plantas, sem febre significativa, é o quadro clássico de eritema infeccioso, causado pelo parvovírus B19.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_027",
+      "statement": "Uma criança do sexo masculino, 3 anos de idade, apresenta quadro clínico compatível com sarampo. A complicação, dentre as abaixo, que tem maior probabilidade de ocorrer como complicação nessa criança é",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "encefalite aguda."
+        },
+        {
+          "key": "b",
+          "text": "orquiepididimite."
+        },
+        {
+          "key": "c",
+          "text": "intussuscepção."
+        },
+        {
+          "key": "d",
+          "text": "pneumonia."
+        },
+        {
+          "key": "e",
+          "text": "panencefalite esclerosante."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "A pneumonia (viral ou por infecção bacteriana secundária) é a complicação mais frequente do sarampo e a principal causa de morte associada à doença em crianças, sendo mais comum que encefalite, panencefalite esclerosante subaguda ou orquiepididimite.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_028",
+      "statement": "Uma criança de 1 ano e 4 meses de idade, com histórico de aleitamento materno exclusivo até os 6 meses, é levada a atendimento pela mãe que referiu tosse, febre, hiperemia ocular e aparecimento de \"manchas\" brancas em mucosa oral, com posterior aparecimento de \"manchas\" vermelhas no corpo. Ao exame, apresenta temperatura axilar de 38 °C e exantema maculopapular avermelhado, de progressão craniocaudal. Com base nesse caso clínico e nos conhecimentos médicos correlatos, julgue o item a seguir. A transmissão dessa doença dá-se por meio de aerossol e gotículas de secreção respiratória.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Certo."
+        },
+        {
+          "key": "b",
+          "text": "Errado."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "O quadro descrito é de sarampo (manchas de Koplik seguidas de exantema craniocaudal). O sarampo é transmitido por via respiratória, através de aerossóis e gotículas, sendo uma das doenças mais transmissíveis conhecidas.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_029",
+      "statement": "Uma criança de 1 ano e 4 meses de idade, com histórico de aleitamento materno exclusivo até os 6 meses, é levada a atendimento pela mãe que referiu tosse, febre, hiperemia ocular e aparecimento de \"manchas\" brancas em mucosa oral, com posterior aparecimento de \"manchas\" vermelhas no corpo. Ao exame, apresenta temperatura axilar de 38 °C e exantema maculopapular avermelhado, de progressão craniocaudal. Com base nesse caso clínico e nos conhecimentos médicos correlatos, julgue o item a seguir. A presença de pequenos pontos brancos em mucosa oral antecedendo o exantema é um sinal patognomônico dessa doença.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Certo."
+        },
+        {
+          "key": "b",
+          "text": "Errado."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "As manchas de Koplik (pequenos pontos brancacentos sobre base eritematosa na mucosa jugal, opostos aos molares) que antecedem o exantema são consideradas patognomônicas do sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_030",
+      "statement": "Uma criança de 1 ano e 4 meses de idade, com histórico de aleitamento materno exclusivo até os 6 meses, é levada a atendimento pela mãe que referiu tosse, febre, hiperemia ocular e aparecimento de \"manchas\" brancas em mucosa oral, com posterior aparecimento de \"manchas\" vermelhas no corpo. Ao exame, apresenta temperatura axilar de 38 °C e exantema maculopapular avermelhado, de progressão craniocaudal. Com base nesse caso clínico e nos conhecimentos médicos correlatos, julgue o item a seguir. A vacina que contempla essa doença é realizada aos 12, aos 15 e aos 24 meses de vida.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Certo."
+        },
+        {
+          "key": "b",
+          "text": "Errado."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "No calendário vacinal brasileiro, a proteção contra o sarampo é dada pela vacina tríplice viral (SCR) aos 12 meses e pela tetraviral (SCRV) aos 15 meses — não há uma terceira dose de rotina aos 24 meses, tornando a afirmativa incorreta.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_031",
+      "statement": "Uma criança de 1 ano e 4 meses de idade, com histórico de aleitamento materno exclusivo até os 6 meses, é levada a atendimento pela mãe que referiu tosse, febre, hiperemia ocular e aparecimento de \"manchas\" brancas em mucosa oral, com posterior aparecimento de \"manchas\" vermelhas no corpo. Ao exame, apresenta temperatura axilar de 38 °C e exantema maculopapular avermelhado, de progressão craniocaudal. Com base nesse caso clínico e nos conhecimentos médicos correlatos, julgue o item a seguir. Trata-se de uma doença de notificação compulsória imediata.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Certo."
+        },
+        {
+          "key": "b",
+          "text": "Errado."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "O sarampo é doença de notificação compulsória imediata (até 24 horas) no Brasil, dado seu alto potencial de disseminação e a importância da resposta rápida de vigilância epidemiológica.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_032",
+      "statement": "Assinale a alternativa que contenha dados que, segundo o Ministério da Saúde, corroborem a suspeita de sarampo numa criança com febre e exantema maculopapular:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Tosse, coriza e conjuntivite"
+        },
+        {
+          "key": "b",
+          "text": "Diarreia e prurido"
+        },
+        {
+          "key": "c",
+          "text": "Artralgia e mialgia"
+        },
+        {
+          "key": "d",
+          "text": "Edema palpebral e odinofagia"
+        },
+        {
+          "key": "e",
+          "text": "Prurido e sudorese noturna"
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "A tríade catarral clássica do sarampo — tosse, coriza e conjuntivite — associada a febre e exantema maculopapular, é o critério clínico do Ministério da Saúde que reforça a suspeita diagnóstica de sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_033",
+      "statement": "Lactante de 9 meses de idade, desnutrido, é levado para consulta na UBS devido quadro de febre (39ºC), tosse, conjuntivite e coriza nasal iniciados há 2 dias. No 3º dia houve piora da febre e aparecimento de rash cutâneo eritematoso morbiliforme com acometimento inicial da face, e posteriormente, pescoço e tronco. Qual o diagnóstico e qual conduta a ser adotada?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Varicela e Aciclovir."
+        },
+        {
+          "key": "b",
+          "text": "Rubéola e Sintomáticos."
+        },
+        {
+          "key": "c",
+          "text": "Sarampo e Vitamina A."
+        },
+        {
+          "key": "d",
+          "text": "Exantema súbito e Sintomáticos."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Quadro catarral (tosse, coriza, conjuntivite) com exantema morbiliforme de início na face e progressão craniocaudal, em criança desnutrida (fator de risco para complicações), é sarampo; a suplementação de vitamina A é recomendada, especialmente nesse grupo de risco.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_034",
+      "statement": "Paciente com 10 meses apresenta febre de 39°C há 24 horas, acompanhada de náuseas e recusa alimentar. Na consulta do pronto atendimento, verifica-se que seus sinais vitais estão normais, com saturação de oxigênio de 97% em ar ambiente. Ao exame físico, está com conjuntivas levemente hiperemiadas, coriza hialina e várias úlceras e erosões em mucosa oral. No tórax, abdome e nas mãos, há algumas lesões papulares e eritematosas. A conduta indicada para esse paciente é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Solicitar hemograma, hemocultura e provas virais e deixá-lo em sala de observação."
+        },
+        {
+          "key": "b",
+          "text": "Prescrever antitérmicos por via oral e orientar familiares para cuidados domiciliares."
+        },
+        {
+          "key": "c",
+          "text": "Iniciar com antibioticoterapia, via intravenosa, na primeira hora de observação."
+        },
+        {
+          "key": "d",
+          "text": "Administrar infusão em push de solução fisiológica por via intravenosa."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "O quadro (úlceras orais + lesões papulares em tronco/mãos, febre baixa a moderada, bom estado geral) sugere doença viral autolimitada do espectro mão-pé-boca/herpangina — a conduta é sintomática, com cuidados domiciliares, sem necessidade de exames invasivos ou antibioticoterapia.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_035",
+      "statement": "Criança, 4a, é trazida a Unidade de Emergência com queixa de tosse, coriza nasal e manchas vermelhas pelo corpo. As manchas começaram há 3 dias no rosto, na região das bochechas, confluentes, progredindo para o tronco e membros. Pioram com o calor. Relata vacinação em dia. Exame físico: T= 36,6°C, FC= 98 bpm, FR= 22 irpm, Pele: exantema maculopapular em tronco e membros superiores, mais intenso em áreas descobertas e face extensora dos braços. Rosto com eritema intenso nas bochechas, poupando região perioral, nariz e testa. O AGENTE ETIOLÓGICO É:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Streptococcus pyogenes."
+        },
+        {
+          "key": "b",
+          "text": "Paramyxoviridae."
+        },
+        {
+          "key": "c",
+          "text": "Parvovírus B19."
+        },
+        {
+          "key": "d",
+          "text": "Herpesvírus grupo 6."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Eritema malar intenso poupando região perioral (\"face esbofeteada\"), com exantema que piora com o calor/exposição, é o quadro clássico de eritema infeccioso, causado pelo parvovírus B19.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_036",
+      "statement": "Lactente, 10 meses, sexo masculino, é levado à emergência por sua mãe com quadro de tosse seca, febre alta e coriza há 5 dias. Relata que há 48 horas apareceram \"manchas vermelhas em todo o corpo\" e conjuntivite bilateral. Cartão vacinal atualizado até 6 meses de idade. Irmã de 7 anos apresentou quadro clínico semelhante há 2 semanas. Ao exame físico: estado geral regular, irritado, febril, eupneico, hidratado. Ausência de sinais meníngeos. Ausculta pulmonar e cardiovascular normais. Abdome sem alterações. Rash maculopapular generalizado, confluente em face e tronco, com enantema difuso de mucosa oral. Diante do quadro clínico apresentado, qual o diagnóstico mais provável?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Rubéola."
+        },
+        {
+          "key": "b",
+          "text": "Sarampo."
+        },
+        {
+          "key": "c",
+          "text": "Exantema súbito."
+        },
+        {
+          "key": "d",
+          "text": "Doença de Kawasaki."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Quadro catarral (tosse, coriza, conjuntivite) com rash maculopapular confluente e enantema oral difuso, em lactente com vacinação incompleta e contato domiciliar recente com quadro semelhante (irmã), é sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_037",
+      "statement": "Adolescente de 17 anos dá entrada na UPA com queixa de febre alta há 3 dias, associada a rinorreia e tosse. Hoje, notou surgimento de manchas vermelhas no corpo. Ao exame, exantema maculopapular em pescoço, face e tronco. A suspeita diagnóstica e a conduta são:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "dengue; fazer prova do laço."
+        },
+        {
+          "key": "b",
+          "text": "enterovirose; prescrever plano A."
+        },
+        {
+          "key": "c",
+          "text": "escarlatina; prescrever penicilina benzatina."
+        },
+        {
+          "key": "d",
+          "text": "sarampo; notificar e investigar o caso."
+        },
+        {
+          "key": "e",
+          "text": "urticária; prescrever corticoide oral."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Febre alta com rinorreia, tosse e exantema maculopapular em face/pescoço/tronco em adolescente é suspeita de sarampo, que exige notificação compulsória imediata e investigação laboratorial.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_038",
+      "statement": "Escolar, 7 anos, iniciou com quadro de cefaleia, vômitos e febre alta há 30 horas. Ao exame físico: presença de exantema micropapular difuso, mais intenso em dobras e presença de palidez perioral. Na oroscopia, você nota a presença de enantema da mucosa oral. Qual é o agente etiológico?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Herpes vírus do tipo 6."
+        },
+        {
+          "key": "b",
+          "text": "Streptococcus pyogenes do grupo A."
+        },
+        {
+          "key": "c",
+          "text": "Parvovírus B19."
+        },
+        {
+          "key": "d",
+          "text": "Coxsackie vírus."
+        },
+        {
+          "key": "e",
+          "text": "Togavírus."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Exantema micropapular mais intenso em dobras cutâneas, palidez perioral e enantema oral são o quadro clássico de escarlatina, causada pelo Streptococcus pyogenes (grupo A).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_039",
+      "statement": "Criança de 8 meses é trazida à emergência por febre alta há 3 dias, cerca de 5 picos por dia, associada a irritabilidade e hiporexia. Hoje, apesar de estar afebril, pais relatam surgimento de manchas vermelhas na pele, que eles associam com uso de amoxacilina, em uso desde ontem à noite. Ao exame, exantema maculopapular róseo em tronco, linfadenomegalia cervical e occipital, sem outras alterações. Sobre esse caso, assinale a opção correta.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "A evolução com exantema, após o uso do antibiótico, ocorre em quase 100% dos casos."
+        },
+        {
+          "key": "b",
+          "text": "Convulsões febris podem ocorrer mesmo na ausência de sintomas neurológicos prévios."
+        },
+        {
+          "key": "c",
+          "text": "É necessário manter o antibiótico para evitar complicações."
+        },
+        {
+          "key": "d",
+          "text": "Lesões de mucosa oral, mãos e pés costumam estar presentes."
+        },
+        {
+          "key": "e",
+          "text": "A faixa etária da criança é raramente acometida pela doença em questão."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "O quadro é de exantema súbito (roséola), causa clássica de convulsão febril mesmo em crianças previamente hígidas e sem antecedentes neurológicos, pela elevação rápida e intensa da temperatura característica dessa doença.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_040",
+      "statement": "Mãe relata que seu filho de sete anos apresentou febre alta, calafrios, cefaleia, adinamia e dor de garganta. Dois dias depois, surgiu exantema formado por pápulas eritematosas puntiformes próximas umas das outras, mais intenso em dobras/pregas cutâneas. Percebe-se também um discreto rubor facial, exceto por uma nítida palidez peribucal. Considerando esse quadro, o diagnóstico mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Eritema infeccioso."
+        },
+        {
+          "key": "b",
+          "text": "Mononucleose."
+        },
+        {
+          "key": "c",
+          "text": "Escarlatina."
+        },
+        {
+          "key": "d",
+          "text": "Rubéola."
+        },
+        {
+          "key": "e",
+          "text": "Nenhuma das anteriores."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Febre, dor de garganta, exantema micropapular puntiforme mais intenso em dobras e palidez perioral são o quadro clássico de escarlatina.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_041",
+      "statement": "\"No período de 22/09/2019 a 14/12/2019 (SE 39-50), foram notificados 19.090 casos suspeitos de sarampo, destes, 2.710 (14,2%) foram confirmados, 11.056 (57,9%) estão em investigação e 5.324 (27,9%) foram descartados.\" Considerando o contexto de vigilância epidemiológica do sarampo no período, e sua tabela de casos confirmados por faixa etária, a notificação de casos de sarampo deve ocorrer:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "mediante a suspeita clínica da doença em pacientes de qualquer idade."
+        },
+        {
+          "key": "b",
+          "text": "mediante a suspeita clínica da doença em pacientes de qualquer idade, desde que oriundos de Estados com surto de sarampo."
+        },
+        {
+          "key": "c",
+          "text": "mediante a confirmação laboratorial (sorologia) em pacientes de qualquer idade, desde que oriundos de Estados com surto de sarampo."
+        },
+        {
+          "key": "d",
+          "text": "mediante a confirmação laboratorial (sorologia) em pacientes de qualquer idade."
+        },
+        {
+          "key": "e",
+          "text": "somente nos Estados com surto de sarampo em curso."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "A notificação de sarampo é compulsória e imediata baseada em suspeita CLÍNICA, em qualquer paciente e independentemente de procedência geográfica — não se aguarda confirmação laboratorial nem se restringe a áreas de surto, dada a urgência das medidas de bloqueio.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_042",
+      "statement": "Uma criança de 6 anos de idade apresenta um exantema facial, intensamente vermelho como se tivesse levado um tapa no rosto, e palidez perioral. No tronco há um exantema macular, rendilhado, simétrico, pruriginoso, distribuindo-se para as pernas. Não houve período prodrômico. Esse exantema, após sua resolução, pode recidivar dependendo de alterações ambientais, como exposição à luz solar. O período de incubação dessa doença é de 4 a 14 dias. Dentre as alternativas abaixo, o diagnóstico mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Rubéola."
+        },
+        {
+          "key": "b",
+          "text": "Exantema súbito."
+        },
+        {
+          "key": "c",
+          "text": "Eritema infeccioso."
+        },
+        {
+          "key": "d",
+          "text": "Sarampo."
+        },
+        {
+          "key": "e",
+          "text": "Escarlatina."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Exantema facial em \"tapa no rosto\" com palidez perioral, seguido de rash rendilhado no tronco/pernas que pode recidivar com exposição solar, sem pródromo, é o quadro clássico de eritema infeccioso (parvovírus B19).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_043",
+      "statement": "Adolescente de 14 anos apresenta febre, tosse, coriza, conjuntivite, com piora após um cruzeiro pela costa do Brasil há 10 dias. Foi medicado com amoxacilina/clavulanato, e após 48 horas evoluiu com aumento da febre e exantema retroauricular, facial, cervical e posterior progressão para o tronco. Exame físico: REG, febril, prostrado, exantema maculopapular, linfonodomegalia, mucosas hiperemiadas e estertoração crepitante em base de hemitorax direito. Sua conduta é",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "prescrição de macrolídeo, anti-histamínico, retorno em 48 horas e notificação do evento adverso."
+        },
+        {
+          "key": "b",
+          "text": "prescrição de quinolona, anti-histamínico e retorno em 72 horas."
+        },
+        {
+          "key": "c",
+          "text": "internação, prescrição de antibiótico e sintomáticos e notificação à vigilância."
+        },
+        {
+          "key": "d",
+          "text": "internação, prescrição de antibiótico e anti-histamínico e notificação do evento adverso."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Quadro catarral evoluindo com exantema retroauricular/facial progressivo e pneumonia (estertoração crepitante), em ambiente de possível surto (cruzeiro), é sarampo complicado por pneumonia bacteriana secundária — exigindo internação, antibioticoterapia para a complicação, sintomáticos e notificação à vigilância epidemiológica (não se trata de evento adverso vacinal).",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_044",
+      "statement": "As doenças infectocontagiosas exantemáticas, em geral, requerem que crianças acometidas se afastem da escola por determinado período. Qual doença exantemática que não exige o afastamento escolar?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Sarampo."
+        },
+        {
+          "key": "b",
+          "text": "Eritema infeccioso."
+        },
+        {
+          "key": "c",
+          "text": "Rubéola."
+        },
+        {
+          "key": "d",
+          "text": "Varicela."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "No eritema infeccioso, o período de maior transmissibilidade (viremia) ocorre ANTES do surgimento do exantema; quando o rash aparece, a criança já não é mais contagiosa, não havendo necessidade de afastamento escolar — diferente de sarampo, rubéola e varicela.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_045",
+      "statement": "Em relação ao Exantema Súbito ou Roséola infantil, é correto afirmar que",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "tem como agente etiológico o parvovírus humano B19."
+        },
+        {
+          "key": "b",
+          "text": "acomete principalmente a faixa etária escolar."
+        },
+        {
+          "key": "c",
+          "text": "é considerada uma das causas mais comuns de convulsão febril."
+        },
+        {
+          "key": "d",
+          "text": "nos países desenvolvidos é uma das principais causas de cardiopatia adquirida."
+        },
+        {
+          "key": "e",
+          "text": "o início da doença é súbito, com febre alta e contínua, irritabilidade e toxemia."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "O exantema súbito é uma das causas mais frequentes de convulsão febril em lactentes, pela elevação rápida e intensa da temperatura. As demais alternativas são incorretas: o agente é o HHV-6 (não parvovírus B19); acomete principalmente lactentes (não escolares); não é causa de cardiopatia adquirida; e, apesar da febre alta, a criança tipicamente NÃO apresenta toxemia.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_046",
+      "statement": "Adolescente do sexo feminino, 14 anos de idade, previamente hígida, apresenta quadro de febre de até 38,5°C há 3 dias e, há 1 dia, com surgimento de exantema pruriginoso pelo corpo. Sem outras queixas. Ao exame, adolescente em bom estado geral, com presença de máculas, pápulas, vesículas e pústulas espalhadas pelo corpo, com acometimento inclusive do couro cabeludo e mucosa oral. Sem outras alterações ao exame clínico. Está indicado para o tratamento do quadro atual:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "apenas sintomáticos."
+        },
+        {
+          "key": "b",
+          "text": "imunoglobulina."
+        },
+        {
+          "key": "c",
+          "text": "vitamina A."
+        },
+        {
+          "key": "d",
+          "text": "aciclovir."
+        },
+        {
+          "key": "e",
+          "text": "ceftriaxone."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Lesões polimórficas (máculas, pápulas, vesículas, pústulas) pruriginosas, incluindo couro cabeludo e mucosa oral, é o quadro clássico de varicela. Em adolescentes (>12 anos), grupo de maior risco de complicações, o tratamento com aciclovir é indicado, diferente de crianças pequenas hígidas, em que geralmente apenas sintomáticos são suficientes.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_047",
+      "statement": "O tempo necessário para suspender o comparecimento à escola, à creche ou a festas após o início do tratamento com antibiótico para a prevenção do contágio da tonsilite aguda ou escarlatina é de",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "48 horas."
+        },
+        {
+          "key": "b",
+          "text": "24 horas."
+        },
+        {
+          "key": "c",
+          "text": "72 horas."
+        },
+        {
+          "key": "d",
+          "text": "7 dias."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Após 24 horas de antibioticoterapia eficaz, o paciente com faringoamigdalite estreptocócica/escarlatina deixa de ser considerado transmissível, podendo retornar às atividades escolares.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_048",
+      "statement": "Criança com 5 anos de idade vem à Unidade de Saúde da Família acompanhada pela mãe que informa que a criança iniciou com quadro de febre alta há 2 dias e inapetência. Foi ao pronto atendimento, onde informaram que a criança estava com infecção de vias aéreas superiores e foi prescrito apenas antitérmico e soro fisiológico nasal. Hoje, a mãe informa que a criança começou com manchas vermelhas no corpo que irradiaram para os braços e pernas. Ao exame apresenta bom estado geral, temperatura de 38,5 ºC e eupneico. Otoscopia sem alterações. Na cavidade bucal observa-se hiperemia lingual e orofaringe com presença de exsudato purulento. Ao exame da pele, apresenta um exantema micropapular no tronco e membros com textura de lixa. Não apresenta sinais meníngeos e demais órgãos e sistemas estão preservados. Qual a principal hipótese diagnóstica?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Doença de Kawasaki."
+        },
+        {
+          "key": "b",
+          "text": "Sarampo."
+        },
+        {
+          "key": "c",
+          "text": "Eritema infeccioso."
+        },
+        {
+          "key": "d",
+          "text": "Escarlatina."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Amigdalite purulenta, língua hiperemiada (framboesa) e exantema micropapular de textura em lixa são o quadro clássico de escarlatina.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_049",
+      "statement": "Menino de 1 ano e 6 meses é levado ao pronto-socorro com história, há 3 dias, de coriza, tosse seca e febre. Há 1 dia observou-se exantema, com início em face, progredindo para tronco. A criança não teve contato com outras pessoas doentes e tem vacinação em dia. Ao exame clínico: BEG, corado, hidratado, afebril. Aparelho cardiovascular, respiratório e abdome normais. Pele: presença de exantema maculopapular morbiliforme em face, região cervical e tronco. Oroscopia: pequenos pontos brancos amarelados na mucosa. Otoscopia normal. Sem linfonodomegalias. Qual é a principal hipótese e a conduta a ser tomada para essa criança?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Rubéola → notificar o caso e coletar sorologia. Administrar vitamina A. Orientar a procurar o pediatra da criança para seguimento do caso, a fim de avaliar as condições clínicas da criança pelo risco de desidratação."
+        },
+        {
+          "key": "b",
+          "text": "Rubéola → não há necessidade de notificação. Coletar sorologia e vacinar os contatos. Internar o paciente até desaparecimento do exantema, quando cessa a possibilidade de contaminação."
+        },
+        {
+          "key": "c",
+          "text": "Sarampo → notificar o caso, coletar sorologia e swab de secreção de orofaringe e nasofaringe para detecção viral. Administrar vitamina A. Seguimento ambulatorial."
+        },
+        {
+          "key": "d",
+          "text": "Sarampo → não há necessidade de notificação. Coletar sorologia e swab de secreção de orofaringe e nasofaringe para realização de detecção viral. Internar o paciente."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Manchas de Koplik (pontos brancos amarelados na mucosa oral) associadas a exantema morbiliforme cefalocaudal é sarampo — mesmo com vacinação em dia (falha vacinal é possível). Conduta: notificação compulsória, coleta de amostras para confirmação laboratorial, vitamina A, e seguimento ambulatorial (internação reservada a casos graves/complicados).",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_050",
+      "statement": "Lactente, sexo masculino, 11 meses de idade, apresenta exantema maculopapular, róseo, aparentemente não pruriginoso, que se iniciou no tronco e se estendeu para face, pescoço e partes proximais de membros. Não há linfadenopatia. Há 3 dias, vinha apresentando febre de 39° a 40 °C, que cessou há 12 horas. Não há outras queixas. Há discreta hiperemia em orofaringe, sem outras alterações no exame físico. O diagnóstico mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "coxsackiose."
+        },
+        {
+          "key": "b",
+          "text": "escarlatina."
+        },
+        {
+          "key": "c",
+          "text": "eritema infeccioso."
+        },
+        {
+          "key": "d",
+          "text": "exantema súbito."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Febre alta isolada por 3 dias que cessa abruptamente, seguida de exantema róseo maculopapular iniciando no tronco, sem linfadenopatia, é o quadro clássico de exantema súbito.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_051",
+      "statement": "Lactente, 10 meses, com história de febre alta nos últimos três dias (03 episódios ao dia), com irritabilidade e discreta diminuição do apetite. Logo após o desaparecimento do último pico febril, passou a apresentar rash maculopapular, que começou no tronco e evoluiu para cabeça e membros. A principal hipótese diagnóstica é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Exantema súbito por Parvovírus B-19."
+        },
+        {
+          "key": "b",
+          "text": "Roseola infantum por Varicela Zoster."
+        },
+        {
+          "key": "c",
+          "text": "Escarlatina por Streptococcus beta hemolítico do grupo A."
+        },
+        {
+          "key": "d",
+          "text": "Sexta doença por Herpes vírus tipo 6 e 7."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Febre alta isolada por 3 dias em lactente sem toxemia, com rash iniciando no tronco após a queda da febre, é a \"sexta doença\" (exantema súbito/roséola), causada pelo herpes-vírus humano 6 (e 7).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_052",
+      "statement": "Lactente, 10 meses, com febre, tosse e coriza há 4 dias e aparecimento de exantema maculopapular morbiliforme com início nas orelhas descendo para o tronco hoje. Vacinas: todas as indicadas até os 6 meses de idade. Exame físico: T= 39ºC; Orofaringe: lesões de 2 a 3 mm de diâmetro, discretamente elevadas, de cor branca com base eritematosa, localizadas na região interna da mucosa oral. AO INTERNAR, DEVERÁ SER ESTABELECIDA A SEGUINTE PRECAUÇÃO:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Padrão."
+        },
+        {
+          "key": "b",
+          "text": "Aerossóis."
+        },
+        {
+          "key": "c",
+          "text": "Gotículas."
+        },
+        {
+          "key": "d",
+          "text": "Contato."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "O quadro (manchas de Koplik na mucosa oral, exantema morbiliforme retroauricular) é sarampo, doença transmitida por via aérea (aerossóis), exigindo precaução para aerossóis em caso de internação.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_053",
+      "statement": "Mãe levou à consulta sua filha de 3 anos, que apresentou febre de 40oC por 2 dias, acompanhada de tosse produtiva, coriza intensa, conjuntivite e fotofobia. No 3o dia apareceu exantema maculopapular atrás das orelhas e na linha anterior do couro cabeludo que espalhou-se lentamente para pescoço, tronco, mãos e pés, mas sem linfoadenopatia. A família é moradora de área onde a cobertura vacinal está abaixo de 95%. De acordo com os achados clínicos, o diagnóstico mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "rubéola"
+        },
+        {
+          "key": "b",
+          "text": "sarampo"
+        },
+        {
+          "key": "c",
+          "text": "parvovírus"
+        },
+        {
+          "key": "d",
+          "text": "mononucleosa infecciosa"
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Quadro catarral intenso (tosse, coriza, conjuntivite, fotofobia) com exantema retroauricular/couro cabeludo progredindo lentamente ao restante do corpo, em área com baixa cobertura vacinal, é sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_054",
+      "statement": "Criança de 2 anos é levada à consulta por história de febre, irritabilidade e anorexia há 3 dias. Ao exame físico, nota-se na boca a presença de lesões vesiculares e ulceradas. Papulovesículas de 3 a 7 mm também são observadas em dedos, dorso e palma das mãos e planta dos pés. A etiologia mais provável é__________, devendo-se tratar com______________e orientar para_____________.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "enteroviral – sintomáticos – isolamento e restrição de contato com outras crianças"
+        },
+        {
+          "key": "b",
+          "text": "enteroviral – sintomáticos – imunoglobulina e vacinação específica contra a doença"
+        },
+        {
+          "key": "c",
+          "text": "bacteriana – antibioticoterapia – vacinação específica contra a doença"
+        },
+        {
+          "key": "d",
+          "text": "bacteriana – antibioticoterapia e imunoglobulina – isolamento e restrição de contato com outras crianças"
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Lesões vesiculares/ulceradas orais associadas a papulovesículas em mãos e pés são o quadro clássico de doença mão-pé-boca, de etiologia enteroviral (Coxsackievírus), autolimitada, tratada com sintomáticos e medidas de isolamento/restrição de contato para prevenir a transmissão.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_055",
+      "statement": "Sobre sarampo, analise as assertivas abaixo: I - Está indicada a primeira dose aos 12 meses de idade e a segunda dose aos 15 meses de idade, sendo que, com as doses completas, a proteção é por toda a vida. II - O sarampo é uma doença grave que pode deixar sequelas por toda a vida ou causar o óbito. III - Podem ocorrer complicações em gestantes, como apresentar parto prematuro e o bebê nascer com baixo peso, estando indicada a vacinação durante a gravidez. Quais estão corretas?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Apenas I e II."
+        },
+        {
+          "key": "b",
+          "text": "Apenas I e III."
+        },
+        {
+          "key": "c",
+          "text": "Apenas II e III."
+        },
+        {
+          "key": "d",
+          "text": "I, II e III."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "I e II estão corretas: o esquema vacinal (12 e 15 meses) confere proteção duradoura, e o sarampo pode causar sequelas graves ou óbito. O item III está incorreto na parte final: a vacina tríplice/tetraviral é de vírus VIVO ATENUADO e é CONTRAINDICADA durante a gravidez (apesar de gestantes realmente terem risco aumentado de complicações se infectadas).",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_056",
+      "statement": "A mais frequente complicação de sarampo em paciente pediátrico com imunossupressão por tratamento de neoplasia é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Encefalite."
+        },
+        {
+          "key": "b",
+          "text": "Diarreia."
+        },
+        {
+          "key": "c",
+          "text": "Panencefalite esclerosante."
+        },
+        {
+          "key": "d",
+          "text": "Pneumonia."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "A pneumonia (incluindo a pneumonia de células gigantes de Hecht em imunocomprometidos) é a complicação mais frequente e a principal causa de morte por sarampo, especialmente em pacientes imunossuprimidos, nos quais o curso da doença tende a ser mais grave.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_057",
+      "statement": "Criança de 18 meses de idade subitamente apresenta febre alta e contínua. Não se observa toxemia apesar da magnitude da febre. Após 3 dias, a febre cessou bruscamente, surgindo lesões maculopapulares rosadas que se iniciaram no tronco e se disseminaram para a cabeça e as extremidades. Após 2 dias, a erupção desapareceu sem deixar descamação ou hiperpigmentação. O quadro acima descrito é compatível com qual doença?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Sarampo."
+        },
+        {
+          "key": "b",
+          "text": "Eritema infeccioso."
+        },
+        {
+          "key": "c",
+          "text": "Exantema súbito."
+        },
+        {
+          "key": "d",
+          "text": "Exantema por coxsackie."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Febre alta contínua sem toxemia, que cessa abruptamente com surgimento de exantema róseo iniciando no tronco e resolvendo sem descamação, é o quadro clássico e completo do exantema súbito.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_058",
+      "statement": "Menina de 10 anos, dor de garganta e febre baixa há quatro dias, é levada à consulta em razão de ter surgido, há 48 horas, uma erupção discreta, eritematosa, maculopapular e não coalescente na face e, no mesmo dia, ter se espalhado pelos membros inferiores. O exantema diminui de intensidade, mas a menina passou a queixar-se de dor nos joelhos. A mãe não sabe informar corretamente sobre o esquema vacinal. Ao exame físico constatam-se, além do exantema, lesões eritematosas e puntiformes no palato mole, aumento dos linfonodos retroauriculares, cervicais posteriores e occipitais, discretamente dolorosos. Qual o diagnóstico mais provável:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Sarampo"
+        },
+        {
+          "key": "b",
+          "text": "Escarlatina"
+        },
+        {
+          "key": "c",
+          "text": "Rubéola"
+        },
+        {
+          "key": "d",
+          "text": "Eritema Infeccioso"
+        },
+        {
+          "key": "e",
+          "text": "Doença de Kawasaki"
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Exantema discreto, maculopapular, não coalescente, com rápida evolução face→membros, artralgia associada, linfonodomegalia retroauricular/cervical posterior/occipital e manchas de Forchheimer (petéquias no palato mole) são o quadro clássico de rubéola.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_059",
+      "statement": "Nos pacientes com sarampo, a cessação da febre após uma semana de seu início, seguida por um período afebril de 7 dias e posterior retorno da febre, pode-se afirmar que esta situação é sugestiva de:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "evolução para pneumonite de células gigantes"
+        },
+        {
+          "key": "b",
+          "text": "evolução natural da doença, em sua segunda fase"
+        },
+        {
+          "key": "c",
+          "text": "início de panencefalite esclerosante subaguda"
+        },
+        {
+          "key": "d",
+          "text": "ocorrência de infecção bacteriana secundária"
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "O sarampo não tem uma segunda fase febril fisiológica após período afebril prolongado — o retorno da febre após esse intervalo sugere fortemente uma infecção bacteriana secundária (otite, pneumonia), a complicação mais comum da doença.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_060",
+      "statement": "Qual das alternativas abaixo está correta em relação ao sarampo?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Os óbitos estão associados principalmente a pneumonia intersticial pelo vírus."
+        },
+        {
+          "key": "b",
+          "text": "O exantema é de evolução rápida e petequial."
+        },
+        {
+          "key": "c",
+          "text": "O diagnóstico deve ser descartado caso não seja visualizado o sinal de Koplik."
+        },
+        {
+          "key": "d",
+          "text": "A otite média aguda e a pneumonia são as complicações mais frequentes."
+        },
+        {
+          "key": "e",
+          "text": "A febre quando presente, indica infecção bacteriana secundária."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Otite média aguda e pneumonia (geralmente por infecção bacteriana secundária) são as complicações mais frequentes do sarampo. As demais alternativas estão incorretas: os óbitos associam-se principalmente a complicações bacterianas (não à pneumonite intersticial viral isolada); o exantema é maculopapular (não petequial) e de evolução gradual (craniocaudal); e o diagnóstico NÃO depende da visualização do sinal de Koplik, que pode não ser observado em todos os casos.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_061",
+      "statement": "Qual das alternativas abaixo é uma terapia empregada no sarampo?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Oseltamivir."
+        },
+        {
+          "key": "b",
+          "text": "Vitamina A."
+        },
+        {
+          "key": "c",
+          "text": "Somente sintomáticos."
+        },
+        {
+          "key": "d",
+          "text": "Aciclovir."
+        },
+        {
+          "key": "e",
+          "text": "Antibioticoterapia profilática."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "A vitamina A é a terapia específica recomendada em todos os casos de sarampo, reduzindo a gravidade e a mortalidade da doença, além do suporte sintomático geral.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_062",
+      "statement": "O pediatra recebe em seu consultório um escolar de 7 anos apresentando dor e exantema nos membros superiores e inferiores de aspecto rendilhado. A mãe informou que o exantema se iniciou na face com lesões em \"asa de borboleta\". Após 20 dias o pediatra recebe uma foto em celular com novo episódio exantemático após o menor ter realizado atividade física. A melhor alternativa diagnóstica para o caso é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Urticária"
+        },
+        {
+          "key": "b",
+          "text": "Roséola infantil"
+        },
+        {
+          "key": "c",
+          "text": "Eritema infeccioso"
+        },
+        {
+          "key": "d",
+          "text": "Mononucleose infecciosa"
+        },
+        {
+          "key": "e",
+          "text": "Rubéola"
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Exantema em \"asa de borboleta\" facial seguido de rash rendilhado nos membros, com recidiva após atividade física, é o quadro clássico e a evolução característica recidivante do eritema infeccioso.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_063",
+      "statement": "Sobre as complicações do sarampo, considere as afirmações a seguir. I. A panencefalite esclerosante subaguda é mais frequente que a encefalite aguda. II. Cerca de 10% das crianças com sarampo desenvolverão otite média aguda. III. Gestantes com sarampo podem apresentar aborto espontâneo, parto prematuro, ter RN com baixo peso ao nascer e evoluir para óbito. IV. A causa mais comum de morte em crianças de baixa idade é a pneumonia. Assinale a alternativa correta.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Somente as afirmativas I e II são corretas."
+        },
+        {
+          "key": "b",
+          "text": "Somente as afirmativas I e IV são corretas."
+        },
+        {
+          "key": "c",
+          "text": "Somente as afirmativas III e IV são corretas."
+        },
+        {
+          "key": "d",
+          "text": "Somente as afirmativas I, II e III são corretas."
+        },
+        {
+          "key": "e",
+          "text": "Somente as afirmativas II, III e IV são corretas."
+        }
+      ],
+      "correct_key": "e",
+      "explanation": "II, III e IV estão corretas: cerca de 10% desenvolvem otite média aguda; gestantes têm risco aumentado de complicações obstétricas graves; e pneumonia é a principal causa de morte em crianças pequenas. O item I está incorreto: a panencefalite esclerosante subaguda é uma complicação RARA e tardia, muito menos frequente que a encefalite aguda.",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_064",
+      "statement": "Um jovem de 18 anos, sexo masculino, refere início de febre, coriza, tosse e conjuntivite três dias após retornar de uma viagem à cidade de Nova Iorque, nos Estados Unidos. Relata ter permanecido no bairro do Brooklyn daquela cidade durante 45 dias para realizar um curso de aperfeiçoamento em inglês. Ao exame físico, é observada a presença de pequenas máculas de coloração branca azulada na mucosa bucal. O paciente relata que seus pais são contrários ao uso de vacinas e que, por esse motivo, ele não fez as vacinas recomendadas. Qual a principal hipótese diagnóstica?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Sarampo."
+        },
+        {
+          "key": "b",
+          "text": "Mononucleose infecciosa."
+        },
+        {
+          "key": "c",
+          "text": "Influenza"
+        },
+        {
+          "key": "d",
+          "text": "Escarlatina"
+        },
+        {
+          "key": "e",
+          "text": "Citomegalovírus"
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Quadro catarral (febre, coriza, tosse, conjuntivite) com manchas de Koplik (máculas branco-azuladas na mucosa bucal) em indivíduo não vacinado é sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_065",
+      "statement": "Tendo em vista a recente epidemia de sarampo detectada em vários estados brasileiros, é necessário que a comunidade médica de todo o país esteja alerta para esse diagnóstico. Com relação ao sarampo, assinale a alternativa INCORRETA.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Em um paciente com quadro febril indefinido, o exame da cavidade oral pode identificar as manchas de Koplik e, assim, elucidar o diagnóstico alguns dias antes do surgimento do exantema."
+        },
+        {
+          "key": "b",
+          "text": "É essencial que os neurologistas fiquem atentos ao surgimento de casos de panencefalite esclerosante subaguda cerca de seis meses após o surto epidêmico."
+        },
+        {
+          "key": "c",
+          "text": "Gestantes e pessoas com deficiência da imunidade celular, a exemplo dos portadores de SIDA e linfoma, são grupos especialmente susceptíveis ao desenvolvimento de formas clínicas graves da doença."
+        },
+        {
+          "key": "d",
+          "text": "Devido ao comprometimento imune secundário à infecção pelo sarampo, pneumonia bacteriana secundária costuma ser a principal causa de óbito nesses pacientes."
+        },
+        {
+          "key": "e",
+          "text": "A administração de vitamina A em pacientes com formas graves parece estar associada à redução da duração da doença e da mortalidade."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "A alternativa B é a INCORRETA: a panencefalite esclerosante subaguda (PEES) é uma complicação tardia e rara do sarampo, que costuma surgir anos (tipicamente 7 a 10 anos) após a infecção primária, e não cerca de seis meses após um surto epidêmico.",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_066",
+      "statement": "Nas viroses exantemáticas a análise do tipo da lesão, dos sinais e dos sintomas concomitantes e a epidemiologia, algumas vezes, permitem inferir o diagnóstico etiológico, sem a necessidade de exames laboratoriais complementares. Nas doenças exantemáticas é correto afirmar:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "O sarampo é uma doença exantemática, que apesar dos pródromos raramente complica. A doença começa com febre, tosse, cefaleia e mal-estar que duram de 03 a 04 dias. O exantema é maculopapular róseo não confluente, inicia nas extremidades e raramente atinge a face."
+        },
+        {
+          "key": "b",
+          "text": "A rubéola apresenta mal-estar e febre antecedendo 01 a 02 dias do exantema, que é maculopapular róseo e se inicia nos membros inferiores, espalhando-se para o tronco e rosto em 24 horas. A orofaringe fica hiperemiada e na região oposta aos dentes molares aparecem manchas branco-azuladas, pequenas, de cerca de 01 mm de diâmetro, chamadas de manchas de Koplik."
+        },
+        {
+          "key": "c",
+          "text": "A Roséola infantil ou exantema súbito apresenta febre por 03 a 04 dias e quando a febre cessa bruscamente, aparece o exantema com lesões maculopapulares rosadas que se iniciam no tronco e se disseminam para a cabeça e as extremidades e duram de algumas horas a 02-03 dias. É considerada uma das causas mais comuns de convulsão febril."
+        },
+        {
+          "key": "d",
+          "text": "O eritema infeccioso é causado por um enterovírus e apresenta febre, mialgia e adinamia, iniciada 04 a 05 dias antes do exantema, que se inicia nos membros e evoluem para a face. O exantema se apresenta como maculopápulas que confluem, tornando-se uma placa vermelho-rubra, concentrada, principalmente, na face e tronco. O exantema dura menos de 05 dias. Um achado marcante é a adenomegalia, retroauricular e occipital."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "A descrição da roséola/exantema súbito (C) está correta. As demais contêm erros: o sarampo frequentemente complica e o exantema atinge intensamente a face (não a poupa); as manchas de Koplik são do SARAMPO, não da rubéola (erro na alternativa B); e o eritema infeccioso é causado pelo parvovírus B19 (não enterovírus), com achado marcante de eritema malar (não adenomegalia retroauricular, que é típica de rubéola).",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_067",
+      "statement": "Considere o caso clínico a seguir. Criança de 1 ano e 6 meses é levada a uma consulta médica. Iniciou com quadro de febre e mal-estar. Após 24 horas de evolução, apresentou coriza, conjuntivite e tosse. No quarto dia de doença, evoluiu com erupção maculopapular eritematosa em linha de implantação dos cabelos, envolvendo fronte, região retroauricular e região superior da nuca, com progressão para face, pescoço, membros superiores e tronco. No sétimo dia de doença, comparece ao pronto-atendimento, mantendo exantema, sem descamação. Ao exame, encontrava-se em regular estado geral, com hiperemia de orofaringe e exantema mencionado. Pais apresentam caderneta da criança com as seguintes vacinas administradas: BCG e Hepatite B. Diante do quadro apresentado, é correto afirmar que se trata de um caso",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "típico de exantema súbito."
+        },
+        {
+          "key": "b",
+          "text": "provável de sarampo."
+        },
+        {
+          "key": "c",
+          "text": "provável de rubéola."
+        },
+        {
+          "key": "d",
+          "text": "provável de doença de Kawasaki."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Quadro catarral (coriza, conjuntivite, tosse) precedendo exantema que se inicia na linha de implantação dos cabelos/retroauricular e progride para face/tronco, em criança SEM vacina contra sarampo (apenas BCG e Hepatite B no cartão), é sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_068",
+      "statement": "Criança de sete anos com queixas de prostração, tosse seca, cefaleia, perda de apetite, febre, aparecimento de manchas vermelhas pelo corpo e história de viagem há 15 dias a São Paulo. Ao exame, apresenta coriza, conjuntivite bilateral, e exantema cutâneo maculopapular de direção cefalocaudal. Assinale a alternativa condizente com as medidas preconizadas pelo Ministério da Saúde em 2019 para atendimento a portadores dessa doença, na UBS.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "A sorologia para a detecção de IgM deve ser realizada preferencialmente após o 8º dia do aparecimento do exantema"
+        },
+        {
+          "key": "b",
+          "text": "O bloqueio vacinal seletivo fica limitado aos contatos com os casos confirmados"
+        },
+        {
+          "key": "c",
+          "text": "O profissional de saúde deve utilizar máscara N95 durante o atendimento de todo caso suspeito e o paciente deve usar máscara cirúrgica"
+        },
+        {
+          "key": "d",
+          "text": "O tratamento profilático com antibióticos está indicado para prevenir as complicações por infecções bacterianas secundárias"
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Sendo o sarampo transmitido por via aérea, o profissional de saúde deve usar máscara N95 (respirador para aerossóis) e o paciente máscara cirúrgica durante o atendimento de todo caso suspeito. As demais estão incorretas: a sorologia IgM deve ser coletada já no primeiro contato (idealmente entre o 1º e 28º dia, sem necessidade de aguardar o 8º dia); o bloqueio vacinal se aplica também a casos SUSPEITOS, não só confirmados; e não há indicação de antibioticoterapia profilática de rotina.",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_069",
+      "statement": "Sobre as doenças exantemáticas, assinale a opção em que o sinal clínico não corresponde à entidade clínica.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Sinal de koplik - Sarampo"
+        },
+        {
+          "key": "b",
+          "text": "Sinal de Pastia - Escarlatina"
+        },
+        {
+          "key": "c",
+          "text": "Face esbofeteada - Eritema Infeccioso"
+        },
+        {
+          "key": "d",
+          "text": "Sinal de Forschheimer - Rubéola"
+        },
+        {
+          "key": "e",
+          "text": "Sinal de Filatov - Exantema subito-Roseola"
+        }
+      ],
+      "correct_key": "e",
+      "explanation": "O sinal de Filatov (palidez perioral associada a rubor facial) está classicamente associado à ESCARLATINA, e não ao exantema súbito/roséola, tornando essa a associação incorreta. As demais associações (Koplik-sarampo, Pastia-escarlatina, face esbofeteada-eritema infeccioso, Forschheimer-rubéola) estão corretas.",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_070",
+      "statement": "No Brasil, até o final de agosto de 2019, foram confirmados um total de 1.680 casos de sarampo em onze estados. O diagnóstico precoce e a instituição das medidas de prevenção e controle são fundamentais no manejo dos casos. Desta forma, em relação ao sarampo,",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "a infectividade é baixa e cerca de 20% das pessoas suscetíveis contrairão a doença após contato direto com paciente infectado nos primeiros quatro dias da doença."
+        },
+        {
+          "key": "b",
+          "text": "o exantema é uma manifestação fundamental para o diagnóstico e tem como característica o fato de poupar as palmas das mãos e plantas dos pés, assim como na toxoplasmose adquirida."
+        },
+        {
+          "key": "c",
+          "text": "os pacientes internados devem ser mantidos em quarto privativo (isolamento), com precauções para aerossóis, as quais devem ser mantidas até quatro dias após o início do exantema."
+        },
+        {
+          "key": "d",
+          "text": "o sinal de Koplik, enantema patognomônico do sarampo - lesões na mucosa bucal próximo aos pré-molares -, surge junto com o exantema e desaparece 24 horas antes do mesmo."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Pacientes internados com sarampo devem permanecer em precaução para aerossóis em quarto privativo até 4 dias após o início do exantema (período de transmissibilidade). As demais estão incorretas: a infectividade do sarampo é MUITO alta (>90% dos suscetíveis expostos adoecem); o exantema do sarampo NÃO poupa palmas/plantas de forma característica; e as manchas de Koplik surgem ANTES do exantema (não junto) e desaparecem logo após seu início (não 24h antes).",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_071",
+      "statement": "O sarampo é uma doença viral aguda caracterizada por febre, mal-estar, tosse, coriza, conjuntivite, exantema maculopapular morbiliforme de direção cefalocaudal e manchas de Koplik. Febre por mais de três dias, após o aparecimento do exantema, é um sinal de alerta e pode indicar o aparecimento de complicações, principalmente nas crianças de até dois anos de idade, especialmente as desnutridas, nos adultos jovens e em imunocomprometidos. A principal causa de mortes relacionadas ao sarampo são as complicações",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "gastrointestinais."
+        },
+        {
+          "key": "b",
+          "text": "neurológicas."
+        },
+        {
+          "key": "c",
+          "text": "oculares."
+        },
+        {
+          "key": "d",
+          "text": "pulmonares."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "As complicações pulmonares (pneumonia, geralmente por infecção bacteriana secundária) são a principal causa de morte relacionada ao sarampo, superando em frequência as complicações neurológicas, oculares e gastrointestinais.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_072",
+      "statement": "Criança de 10 anos de idade, com lesões vesicobolhosas percorrendo um dimídio corporal em região toracodorsal, com prurido, ardor e dor, foi levada ao pronto-socorro. Após examiná-la e conversar com os pais, o pediatra concluiu que a referida criança está com herpes-zóster. Para ter esta doença, é necessário que a criança tenha apresentado anteriormente:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "herpes simples."
+        },
+        {
+          "key": "b",
+          "text": "citomegalovirose."
+        },
+        {
+          "key": "c",
+          "text": "sífilis."
+        },
+        {
+          "key": "d",
+          "text": "varicela."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "O herpes-zóster resulta da reativação do vírus varicela-zóster latente em gânglios sensitivos, adquirido durante um episódio prévio de varicela (catapora) — portanto, é necessário ter tido varicela previamente para desenvolver herpes-zóster.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_073",
+      "statement": "As doenças exantemáticas na infância e são queixas bem frequentes nos consultórios de pronto atendimento pediátrico. Leia as colunas abaixo e marque a alternativa que contem a associação CORRETA, entre a doença e sua característica: I. Sarampo. II. Exantema súbito. III. Varicela. IV. Eritema infeccioso. V. Escarlatina. 1. Face esbofetada. 2. Polimorfismo das lesões na mesma região do corpo. 3. Manchas de Koplik. 4. Sinal de Filatov. 5. Exantema surge após o cessar da febre.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "I-4; II-1; III- 2; IV- 5; V- 3"
+        },
+        {
+          "key": "b",
+          "text": "I-4; II-5; III- 2; IV- 1; V- 3"
+        },
+        {
+          "key": "c",
+          "text": "I-3; II-1; III-5; IV- 3; V- 2"
+        },
+        {
+          "key": "d",
+          "text": "I-3; II-5; III- 2; IV- 1; V- 4"
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Associação correta: Sarampo-3 (manchas de Koplik); Exantema súbito-5 (exantema surge após cessar a febre); Varicela-2 (polimorfismo das lesões na mesma região); Eritema infeccioso-1 (face esbofeteada); Escarlatina-4 (sinal de Filatov).",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_074",
+      "statement": "Menino, 7a, trazido à Unidade de Pronto-Atendimento com história de febre alta, tosse produtiva, coriza e vermelhidão conjuntival há 5 dias. Há 2 dias, surgiu vermelhidão na pele com início em face, que se espalhou para todo corpo. Antecedentes Pessoais: chegou da região norte do país há 1 semana, situação vacinal incompleta e atrasada. Exame físico: T= 39ºC, Cavidade oral: enantema com manchas esbranquiçadas em revestimento interno das bochechas. A CONDUTA É PRESCREVER VITAMINA:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "D."
+        },
+        {
+          "key": "b",
+          "text": "E."
+        },
+        {
+          "key": "c",
+          "text": "A."
+        },
+        {
+          "key": "d",
+          "text": "C."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "O quadro (manchas de Koplik + exantema craniocaudal, vacinação incompleta) é sarampo, cujo tratamento específico recomendado é a suplementação de vitamina A, que reduz a gravidade e a mortalidade da doença.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_075",
+      "statement": "Criança de 9 meses, está há 3 dias com febre de 39.5°C, tosse seca e prostração intensa. Ao exame: coriza hialina abundante, olhos hiperemiados, com presença de lacrimejamento e aparente fotofobia. Exantema moniliforme retro auricular. FR 40 irpm, MV presente e simétrico, sem RA. FC 125 bpm, 2BRNF em 2T, sem sopros. Abdome semigloboso, RHA normativo, sem visceromegalias ou massas. Entre as condutas indicadas para essa doença, está correto",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "indicar isolamento respiratório e prescrever aciclovir."
+        },
+        {
+          "key": "b",
+          "text": "vacinação de bloqueio para contactantes e imunoglobina para o paciente."
+        },
+        {
+          "key": "c",
+          "text": "solicitar sorologia e indicar condutas após o resultado."
+        },
+        {
+          "key": "d",
+          "text": "isolamento respiratório e notificação do caso."
+        },
+        {
+          "key": "e",
+          "text": "notificar o caso e prescrever aciclovir."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Quadro catarral (tosse, coriza, conjuntivite, fotofobia) com exantema retroauricular é suspeita de sarampo, exigindo isolamento respiratório (precaução para aerossóis) e notificação compulsória imediata — o aciclovir não tem papel no tratamento do sarampo (é antiviral específico para herpesvírus).",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_076",
+      "statement": "Um paciente de onze anos de idade encontrava-se com quadro febril, associado à conjuntivite, à tosse produtiva com coriza e a manchas brancas na mucosa oral na altura dos pré-molares e molares. Após seis dias com esses sintomas, evoluiu com exantema morbiliforme, além de diarreia. Considerando essa situação hipotética, assinale a alternativa que apresenta, respectivamente, o diagnóstico mais provável e uma possível complicação da doença.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Sarampo e encefalite."
+        },
+        {
+          "key": "b",
+          "text": "Varicela e encefalite."
+        },
+        {
+          "key": "c",
+          "text": "Mononucleose infecciosa e pneumonia intersticial."
+        },
+        {
+          "key": "d",
+          "text": "Sarampo e ruptura esplênica."
+        },
+        {
+          "key": "e",
+          "text": "Síndrome retroviral aguda e pneumonia intersticial."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Manchas de Koplik (mucosa oral próximo aos molares) seguidas de exantema morbiliforme é sarampo; a diarreia (uma complicação gastrointestinal comum) e a encefalite (complicação neurológica grave, embora menos frequente que as respiratórias) são complicações reconhecidas da doença.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_077",
+      "statement": "Diante de um caso de sarampo, a norma de precaução recomendada é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Padrão."
+        },
+        {
+          "key": "b",
+          "text": "De contato."
+        },
+        {
+          "key": "c",
+          "text": "Respiratória para aerossol."
+        },
+        {
+          "key": "d",
+          "text": "Respiratória para gotícula."
+        },
+        {
+          "key": "e",
+          "text": "De isolamento."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "O sarampo é transmitido por via aérea (partículas em aerossol que permanecem suspensas no ar), exigindo precaução respiratória para aerossol (quarto privativo com pressão negativa e uso de máscara N95 pelo profissional).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_078",
+      "statement": "O sarampo caracteriza-se por",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "ser doença exantemática acompanhada por mialgias, dor retro-orbitária, diarreia e fenômenos hemorrágicos."
+        },
+        {
+          "key": "b",
+          "text": "acometer quase exclusivamente pessoas com alguma deficiência de imunidade, tais como crianças desnutridas."
+        },
+        {
+          "key": "c",
+          "text": "estar fortemente associada ao aumento de casos de microcefalia na região norte do Brasil."
+        },
+        {
+          "key": "d",
+          "text": "apresentar complicações, tais como, pneumonias e encefalite, embora seja geralmente benigno."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "O sarampo geralmente é uma doença autolimitada e benigna, mas pode cursar com complicações potencialmente graves como pneumonia e encefalite, especialmente em grupos de risco.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_079",
+      "statement": "Menina de sete anos, há três dias apresenta mal-estar e febre até 39°C. Há um dia refere vermelhidão na pele (sic). No exame físico observou-se: FC = 85 bpm; FR = 18 irpm; lesões eritematosas nas regiões zigomáticas, preservando região central da face e exantema reticulado em tronco e extremidades. O agente etiológico mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Vírus do sarampo."
+        },
+        {
+          "key": "b",
+          "text": "Parvovírus B19."
+        },
+        {
+          "key": "c",
+          "text": "Vírus Epstein-Barr."
+        },
+        {
+          "key": "d",
+          "text": "Herpesvírus 6 ou 7."
+        },
+        {
+          "key": "e",
+          "text": "Coxsackievirus."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Eritema nas regiões zigomáticas (malar) poupando a face central, com exantema reticulado no tronco/extremidades, é o quadro clássico de eritema infeccioso, causado pelo parvovírus B19.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_080",
+      "statement": "Considerando a epidemiologia do sarampo e suas formas de controle no Brasil, assinale a alternativa que discrimina os principais determinantes do recrudescimento dessa doença no país em 2018, quando foram confirmados 1.053 casos até 1º de agosto e outros 4.576 casos suspeitos em investigação.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "O fluxo de turismo entre o Brasil e a Europa e a menor efetividade da vacina tetra viral, usada hoje, em relação à tríplice viral, usada no passado."
+        },
+        {
+          "key": "b",
+          "text": "A crise socioeconômica vivida pela Venezuela e a menor efetividade da vacina tetra viral, usada hoje, em relação à tríplice viral, usada no passado."
+        },
+        {
+          "key": "c",
+          "text": "A crise socioeconômica vivida pela Venezuela e a queda na cobertura da vacina tríplice viral em crianças e adolescentes, no Brasil."
+        },
+        {
+          "key": "d",
+          "text": "O fluxo de turismo entre o Brasil e a Europa e a queda na cobertura da vacina tríplice viral em crianças e adolescentes, no Brasil."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "O recrudescimento do sarampo no Brasil em 2018 foi determinado principalmente pela entrada de casos importados associados à crise migratória/socioeconômica da Venezuela e pela queda progressiva da cobertura vacinal da tríplice viral no Brasil, criando bolsões de suscetíveis.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_081",
+      "statement": "Menino, 4 anos de idade, apresenta quadro de febre de até 38,2ºC associado à cefaleia frontal de leve intensidade, mialgia e prostração, iniciado há 4 dias. Os sintomas apresentaram melhora progressiva, contudo, há 2 dias, evoluiu com hiperemia em região de face, que, desde ontem, se espalhou para o restante do corpo. Além do exantema apresentado, não possui outras alterações ao exame clínico. Assinale a alternativa que contém o agente etiológico mais provável para o quadro apresentado",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Coxsackievirus A16."
+        },
+        {
+          "key": "b",
+          "text": "Herpesvírus tipo 6."
+        },
+        {
+          "key": "c",
+          "text": "Parvovírus B19."
+        },
+        {
+          "key": "d",
+          "text": "Vírus Parainfluenza 3."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Pródromo inespecífico (febre, cefaleia, mialgia) com melhora progressiva, seguido de hiperemia facial que se espalha ao corpo, é o padrão bifásico clássico do eritema infeccioso, causado pelo parvovírus B19.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_082",
+      "statement": "Com relação ao sarampo, assinale a alternativa correta:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "O período de incubação do sarampo geralmente é de 10 dias, podendo variar de 7 a 18 dias."
+        },
+        {
+          "key": "b",
+          "text": "O período de transmissibilidade dura de 4 a 6 semanas antes do exantema até 4 dias após o seu aparecimento."
+        },
+        {
+          "key": "c",
+          "text": "Pode cursar com complicações graves como pneumonia, encefalite, otite média, laringotraqueobronquite, infecções secundárias bacterianas e, muito precocemente, com panencefalite esclerosante subaguda."
+        },
+        {
+          "key": "d",
+          "text": "Apresenta febre baixa e linfadenopatia occipital, retroauricular e cervical podem ocorrer cerca de 5 a 10 dias antes do exantema."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "O período de incubação do sarampo é geralmente de 10 dias, podendo variar de 7 a 18 dias até o aparecimento da febre. As demais alternativas estão incorretas: a transmissibilidade dura de 4 dias ANTES a 4 dias após o exantema (não semanas); a panencefalite esclerosante subaguda é uma complicação TARDIA (anos depois, não precoce); e a linfadenopatia occipital/retroauricular precedendo o exantema é característica da RUBÉOLA, não do sarampo.",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_083",
+      "statement": "Uma menina de 5 anos se apresenta em seu consultório com uma história de febre há 5 dias, acompanhado de coriza, leve fotofobia, conjuntivite bilateral e tosse forte. Refere uma erupção que começou em seu rosto, há dois dias se espalhou para o pescoço e parte superior do tronco. Ao exame físico, apresenta placas brancas em base eritematosa na mucosa bucal. Seus pulmões estão limpos e a radiografia do tórax é consistente com um infiltrado intersticial difuso. A terapia inicial mais apropriada é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Ceftriaxona"
+        },
+        {
+          "key": "b",
+          "text": "Azitromicina"
+        },
+        {
+          "key": "c",
+          "text": "Antipiréticos e supressores de tosse"
+        },
+        {
+          "key": "d",
+          "text": "Vitamina A, 200.000 UI / dia durante 2 dias"
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Quadro catarral com manchas de Koplik (placas brancas em base eritematosa na mucosa oral) e exantema craniocaudal é sarampo; a pneumonite intersticial difusa (por vezes chamada pneumonia de células gigantes) é uma complicação viral direta, não bacteriana, sendo o tratamento específico a vitamina A em altas doses (200.000 UI/dia por 2 dias).",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_084",
+      "statement": "A manifestação clínica inicial, nos casos típicos de eritema infeccioso em crianças, é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Exantema confluente na face."
+        },
+        {
+          "key": "b",
+          "text": "Febre alta ou moderada persistente."
+        },
+        {
+          "key": "c",
+          "text": "Enantema puntiforme no palato."
+        },
+        {
+          "key": "d",
+          "text": "Hiperemia conjuntival discreta."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "A manifestação clínica inicial e mais característica do eritema infeccioso é o exantema facial confluente (\"face esbofeteada\"), que costuma preceder ou coincidir com um pródromo sistêmico leve, sem a febre alta/persistente típica de outras exantemáticas.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_085",
+      "statement": "Lactente com 1 ano de idade é trazido pela mãe à Clinica da Família com queixa de febre de 38,5°C, tosse, cefaleia, mal-estar e prostração há 3 dias. Só vinha fazendo antitérmico e soro fisiológico nasal. No exame físico os olhos estavam hiperemiados, com lacrimejamento, com fotofobia e orofaringe estava hiperemiada com manchas branco-azuladas, pequenas na região oposta aos dentes molares. O diagnóstico mais provável desse lactente é",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "doença de Kawasaki."
+        },
+        {
+          "key": "b",
+          "text": "gengivoestomatite por herpesvirus."
+        },
+        {
+          "key": "c",
+          "text": "infecção por Chlamydia sp."
+        },
+        {
+          "key": "d",
+          "text": "sarampo."
+        },
+        {
+          "key": "e",
+          "text": "febre faringoconjuntival por enterovírus."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Hiperemia conjuntival com fotofobia/lacrimejamento associada a manchas de Koplik (branco-azuladas na mucosa opostas aos molares) é o quadro clássico de sarampo em sua fase prodrômica.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_086",
+      "statement": "Pré-escolar, dois anos, é trazido à emergência apresentando febre baixa, hiperemia de orofaringe, vesículas na língua, palato e lábios. Há ainda lesões vesiculares no dorso e palmas das mãos, dedos, plantas dos pés e lesões maculopapulares em nádegas. A etiologia mais provável para essa doença é infecção por:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Vírus Epstein-Barr."
+        },
+        {
+          "key": "b",
+          "text": "Vírus da varicela-zóster."
+        },
+        {
+          "key": "c",
+          "text": "Enterovírus."
+        },
+        {
+          "key": "d",
+          "text": "Vírus da rubéola."
+        },
+        {
+          "key": "e",
+          "text": "Parvovírus."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Vesículas orais associadas a lesões vesiculares em mãos e pés (e por vezes nádegas) são o quadro clássico da doença mão-pé-boca, causada por enterovírus (principalmente Coxsackievírus).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_087",
+      "statement": "Associe as colunas, relacionando as manifestações clínicas às doenças exantemáticas na criança: 1. Exantema morbiliforme + tosse + descamação furfurácea; 2. Febre elevada + exantema puntiforme + descamação laminar; 3. Exantema inicial na face + ausência de febre + lesões recidivantes; 4. Adenomegalias + febre baixa + exantema maculopapular róseo; 5. Febre alta + bom estado geral + exantema na face e no tronco. ( ) Rubéola; ( ) Sarampo; ( ) Escarlatina; ( ) Exantema súbito; ( ) Eritema infeccioso.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "1 – 4 – 5 – 3 – 2."
+        },
+        {
+          "key": "b",
+          "text": "3 – 5 – 4 – 2 – 1."
+        },
+        {
+          "key": "c",
+          "text": "4 – 1 – 2 – 5 – 3."
+        },
+        {
+          "key": "d",
+          "text": "5 – 2 – 3 – 1 – 4."
+        },
+        {
+          "key": "e",
+          "text": "4 – 1 – 2 – 3 – 5."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Associação correta: Rubéola-4 (adenomegalias + febre baixa + exantema róseo); Sarampo-1 (exantema morbiliforme + tosse + descamação furfurácea); Escarlatina-2 (febre elevada + exantema puntiforme + descamação laminar); Exantema súbito-5 (febre alta + bom estado geral + exantema face/tronco); Eritema infeccioso-3 (exantema inicial na face + afebril + lesões recidivantes).",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_088",
+      "statement": "As assertativas abaixo estão corretas em relação ao sarampo, EXCETO:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Os viajantes permanecem como peças importantes na dispersão internacional da doença."
+        },
+        {
+          "key": "b",
+          "text": "O rash surge inicialmente na cabeça e tem evolução crânio caudal em poucos dias."
+        },
+        {
+          "key": "c",
+          "text": "O sarampo tem altas taxas de transmissão e acomete susceptíveis de qualquer idade."
+        },
+        {
+          "key": "d",
+          "text": "O diagnóstico clínico depende da presença do sinal específico da doença, as manchas de Koplic."
+        },
+        {
+          "key": "e",
+          "text": "As principais complicações são as infecções bacterianas secundárias, como a otite e a pneumonia."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "A alternativa D é a INCORRETA (a exceção pedida): o diagnóstico clínico de sarampo NÃO depende obrigatoriamente da visualização das manchas de Koplik — elas são um achado de apoio, mas podem não ser observadas ou já ter desaparecido no momento do exame, sem que isso descarte o diagnóstico.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_089",
+      "statement": "Em relação ao diagnóstico diferencial das doenças exantemáticas da infância, a presença, em uma criança, de manifestações catarrais associadas a exantema maculopapular confluente e a presença, em outra criança, de exantema micropapular com amigdalite purulenta e língua em framboesa sugerem, respectivamente, as hipóteses diagnósticas de",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "sarampo e rubéola."
+        },
+        {
+          "key": "b",
+          "text": "sarampo e eritema infeccioso."
+        },
+        {
+          "key": "c",
+          "text": "rubéola e escarlatina."
+        },
+        {
+          "key": "d",
+          "text": "rubéola e meningococcemia."
+        },
+        {
+          "key": "e",
+          "text": "sarampo e escarlatina."
+        }
+      ],
+      "correct_key": "e",
+      "explanation": "Manifestações catarrais (tosse, coriza, conjuntivite) com exantema maculopapular confluente sugerem sarampo; exantema micropapular com amigdalite purulenta e língua em framboesa sugerem escarlatina.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_090",
+      "statement": "O sarampo clássico \"se não tratado adequadamente\" pode evoluir com várias complicações, podendo levar até a morte. Qual a principal complicação bacteriana do sarampo clássico?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Adenite mesentérica."
+        },
+        {
+          "key": "b",
+          "text": "Encefalomielite."
+        },
+        {
+          "key": "c",
+          "text": "Otite média."
+        },
+        {
+          "key": "d",
+          "text": "Púrpura trombocitopênica."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "A otite média aguda é a complicação bacteriana secundária mais frequente do sarampo, seguida pela pneumonia bacteriana, ambas decorrentes da imunossupressão transitória causada pelo vírus.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_091",
+      "statement": "Infelizmente, voltou-se a falar muito no sarampo, quando ele já estava quase erradicado do nosso país. Qual é a etiologia do sarampo?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Paramixovírus."
+        },
+        {
+          "key": "b",
+          "text": "Parvovírus B19."
+        },
+        {
+          "key": "c",
+          "text": "Togavírus."
+        },
+        {
+          "key": "d",
+          "text": "Vírus HSV-1."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "O sarampo é causado pelo morbilivírus, um gênero da família Paramyxoviridae (paramixovírus).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_092",
+      "statement": "Na Guia de Vigilância Epidemiológica do Ministério da Saúde do Brasil (2017), a seguinte definição: \"Paciente com quadro discreto de febre moderada, de início súbito, que dura de 2 a 3 dias, e sintomas generalizados inespecíficos (mal-estar, adinamia, anorexia, cefaleia e outros) e erupção cutânea pápulo-vesicular, que se inicia na face, couro cabeludo ou tronco (distribuição centrípeta-cabeça e tronco)\", corresponde a caso suspeito de:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Herpangina."
+        },
+        {
+          "key": "b",
+          "text": "Varicela."
+        },
+        {
+          "key": "c",
+          "text": "Mononucleose infecciosa."
+        },
+        {
+          "key": "d",
+          "text": "Doença mão-pé-boca."
+        },
+        {
+          "key": "e",
+          "text": "Doença herpética."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Febre leve/moderada de início súbito, sintomas inespecíficos e erupção pápulo-vesicular de distribuição centrípeta (face, couro cabeludo, tronco) é a definição clássica de caso suspeito de varicela.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_093",
+      "statement": "Lactente de 10 meses de idade, previamente saudável, apresentou febre alta (maior de 39°C) de início abrupto, sem qualquer pródromo, que durou 4 dias. Juntamente com a febre, se observou tosse, coriza e fezes diarreicas. Logo que a febre cedeu, a criança apresentou um exantema maculopapular discreto na face, pescoço e tronco. Ao exame físico, notou-se pápulas eritematosas no palato mole e discreto aumento dos linfonodos cervicais. O diagnóstico mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Varicela."
+        },
+        {
+          "key": "b",
+          "text": "Exantema súbito."
+        },
+        {
+          "key": "c",
+          "text": "Escarlatina."
+        },
+        {
+          "key": "d",
+          "text": "Exantema alérgico."
+        },
+        {
+          "key": "e",
+          "text": "Sarampo."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Febre alta abrupta e isolada por 4 dias, seguida de exantema maculopapular discreto surgindo após a queda da febre, com pápulas no palato mole (manchas de Nagayama), é o quadro clássico de exantema súbito.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_094",
+      "statement": "Menino de quatro anos é trazido em consulta ambulatorial, com quadro de febre baixa e eritema de face há 3 dias. Há um dia surgiu eritema em face extensora de membros superiores e artralgia nas mãos, punhos e joelhos. Está em bom estado geral, mantém o apetite. Ausência de hepatoesplenomegalia e adenomegalia. Assinale a alternativa que apresenta o agente etiológico mais provável para o quadro atual.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Parvovírus B19."
+        },
+        {
+          "key": "b",
+          "text": "Rubivírus."
+        },
+        {
+          "key": "c",
+          "text": "Herpesvírus tipo 6."
+        },
+        {
+          "key": "d",
+          "text": "Adenovírus."
+        },
+        {
+          "key": "e",
+          "text": "Coxsackievirus."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Eritema facial seguido de eritema em face extensora dos membros e artralgia, sem adenomegalia ou hepatoesplenomegalia, é o quadro clássico de eritema infeccioso, causado pelo parvovírus B19.",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_095",
+      "statement": "Lactente de 11 meses, frequentador de berçário, vem para consulta médica na UBS por quadro de lesões avermelhadas na pele há 2 dias. Ao exame físico, a criança se encontra em bom estado geral, subfebril (temp.: 37,6°C), eupneica, hidratada. Na pele, notam-se lesões difusas pelo corpo, pruriginosas, algumas com aspecto papular, outras vesiculares e outras ainda crostosas. Em relação a esse caso, assinale a alternativa CORRETA.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Trata-se provavelmente de processo alérgico, e a conduta deve ser prescrição de anti-histamínicos e afastamento do fator desencadeante."
+        },
+        {
+          "key": "b",
+          "text": "O diagnóstico mais provável é de varicela, já que, pela idade do paciente, ele ainda não recebeu vacina para essa doença. A criança deve ser afastada do berçário até que todas as lesões se encontrem em estágio de crosta."
+        },
+        {
+          "key": "c",
+          "text": "Como nessa idade o paciente já deve ter recebido a vacina tetra viral, fica menos provável que o diagnóstico seja sarampo, rubéola ou varicela. Deve-se considerar a possibilidade de reação alérgica a picada de inseto, e a criança pode frequentar o berçário."
+        },
+        {
+          "key": "d",
+          "text": "Pela presença de vesículas, deve-se considerar a possibilidade de infecção estafilocócica e prescrever cefalosporina de primeira geração."
+        },
+        {
+          "key": "e",
+          "text": "Pela presença de lesões crostosas, deve-se diagnosticar impetigo crostoso e prescrever neomicina tópica."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Lesões polimórficas (papulares, vesiculares e crostosas coexistindo), pruriginosas e difusas, em lactente de 11 meses (ainda não elegível para a vacina tetraviral, aplicada aos 15 meses), é o quadro clássico de varicela. A criança deve ser afastada do berçário até que todas as lesões estejam em fase de crosta, quando cessa a transmissibilidade.",
+      "theme": "ped_exant",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_096",
+      "statement": "Lactente de 10 meses, com história de febre alta nos últimos três dias (3 episódios ao dia) e com irritabilidade e discreta diminuição do apetite. Logo após o desaparecimento do último pico febril, passou a apresentar rash maculopapular, que começou no tronco e evoluiu para cabeça e membros. A principal hipótese diagnóstica é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Exantema súbito por parvovírus B19."
+        },
+        {
+          "key": "b",
+          "text": "Roseola infantum por varicela-zóster."
+        },
+        {
+          "key": "c",
+          "text": "Escarlatina por Streptococcus beta-hemolítico do grupo A."
+        },
+        {
+          "key": "d",
+          "text": "Exantema súbito por herpes 6 e 7."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Febre alta isolada por 3 dias em lactente, com rash maculopapular surgindo após a queda da febre e iniciando no tronco, é o quadro clássico de exantema súbito, causado pelo herpes-vírus humano 6 (e ocasionalmente 7).",
+      "theme": "ped_exant",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    },
+    {
+      "id": "exant_097",
+      "statement": "Escolar de 7 anos apresenta febre de 38°C duas vezes ao dia, com cefaleia frontal e dor no corpo há 2 dias. Apresenta vômitos após todas as medicações orais e hoje amanheceu com 37,7°C e rubor malar em placas avermelhadas e algumas em tronco. Foi avaliado no pronto atendimento, que após observação por 24hs, encaminhou-o à emergência de hospital pelas dores localizadas em pequenas articulações e gânglios cervicais, sendo que a erupção se estendeu aos membros com algumas petéquias e sem prurido. Apresenta leve conjuntivite, mas sem secreção. Restante do exame sem alterações. Vacinação em dia e não soube informar de casos semelhantes como contato. Depois que chegou à emergência a febre cessou, mas exantema espalhou pelo corpo e ora piorava e ora mudavam os locais das placas mas mantém as dores articulares moderadas. Hemograma apresenta Hemoglobina de 13g/dl e Ht de 38%, Glóbulos brancos de 3800 cel/mm³ sendo 55% segmentados, 45% linfócitos com raros atípicos e plaquetas de 150 mil/mm³. Ficou observação por 2 dias quando melhorou das dores e exantema foi esvanecendo. Os achados clínicos são mais sugestivos de:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Eritema infeccioso"
+        },
+        {
+          "key": "b",
+          "text": "Dengue na forma clássica"
+        },
+        {
+          "key": "c",
+          "text": "Zika"
+        },
+        {
+          "key": "d",
+          "text": "Chikungunya"
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Rubor malar em placas, exantema migratório/recidivante nos membros associado a artralgia de pequenas articulações e adenomegalia cervical, em criança escolar, é compatível com eritema infeccioso — nessa faixa etária maior, a artralgia é um achado mais proeminente do que nos lactentes.",
+      "theme": "ped_exant",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-28T00:00:00.000Z"
+    }
+  ]
+}

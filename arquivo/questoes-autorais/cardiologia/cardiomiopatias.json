@@ -1,0 +1,647 @@
+{
+  "questions": [
+    {
+      "id": "cmp_011",
+      "statement": "Dentre as condições apresentadas, assinale aquela que não é uma causa de hipertrofia excêntrica com redução da fração de ejeção do ventrículo esquerdo.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Doença de Chagas."
+        },
+        {
+          "key": "b",
+          "text": "Tratamento com daunorrubicina."
+        },
+        {
+          "key": "c",
+          "text": "Miocardite viral."
+        },
+        {
+          "key": "d",
+          "text": "Miocardite alcoólica."
+        },
+        {
+          "key": "e",
+          "text": "Beribéri."
+        }
+      ],
+      "correct_key": "e",
+      "explanation": "O beribéri (deficiência de tiamina) classicamente causa insuficiência cardíaca de ALTO DÉBITO, com vasodilatação periférica e aumento compensatório do débito cardíaco, diferente do padrão de hipertrofia excêntrica com REDUÇÃO da fração de ejeção observado nas demais causas listadas (Chagas, antraciclinas como a daunorrubicina, miocardite viral e alcoólica), que são causas clássicas de cardiomiopatia dilatada com disfunção sistólica.",
+      "theme": "mio_dilat",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_012",
+      "statement": "Homem, 24 anos, apresenta síncope durante partida de futebol. Em avaliação médica posterior são identificados: ritmo cardíaco regular; presença de quarta bulha; sopro sistólico (SS) no 4º espaço intercostal esquerdo, que aumenta com manobra de Valsalva. Pode-se afirmar em relação à abordagem terapêutica desse paciente, caso haja historia de morte súbita na família, que está:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "contraindicado o uso de verapamil."
+        },
+        {
+          "key": "b",
+          "text": "contraindicado o uso de bloqueador do receptor beta adrenérgico."
+        },
+        {
+          "key": "c",
+          "text": "indicado o implante de marcapasso definitivo."
+        },
+        {
+          "key": "d",
+          "text": "indicado cardiodesfibrilador implantável."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Síncope durante esforço + B4 + sopro sistólico que aumenta com Valsalva (reduz pré-carga, acentuando a obstrução dinâmica) é quadro clássico de cardiomiopatia hipertrófica obstrutiva. Associada a história familiar de morte súbita — fator de alto risco —, está indicado o implante de cardiodesfibrilador implantável (CDI) para prevenção primária de morte súbita.",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_013",
+      "statement": "Um paciente de 35 anos de idade, com miocardiopatia isquêmica dilatada com fração de ejeção prévia de 30%, encaminha-se à emergência com dor torácica em aperto há sete horas, dispneia importante e sudorese. Foram solicitados exames laboratoriais que demonstraram hemograma normal, função renal e eletrólitos normais. Seu peptídeo natriurético cerebral (BNP) era de 300 pg/mL (valor de referência até 150 pg/dL). Solicitou-se, então, o eletrocardiograma representado na figura a seguir. Considerando esse caso clínico, a figura apresentada e os conhecimentos médicos correlatos, julgue o item a seguir. Miocardiopatia isquêmica dilatada é a forma mais rara das miocardiopatias dilatadas.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Certo."
+        },
+        {
+          "key": "b",
+          "text": "Errado."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Não é necessário para julgar esta afirmativa específica. A afirmativa é falsa: a miocardiopatia isquêmica é, na verdade, uma das causas MAIS COMUNS (não a mais rara) de cardiomiopatia dilatada, respondendo por parcela significativa dos casos, sobretudo em populações com alta prevalência de doença arterial coronariana.",
+      "theme": "mio_dilat",
+      "difficulty": "medio",
+      "reviewed": true,
+      "created_at": "2026-07-27T00:00:00.000Z",
+      "image_url": "https://nvojyyeljpasiqlmznic.supabase.co/storage/v1/object/public/question-images/cmp_013_p3_1.jpeg"
+    },
+    {
+      "id": "cmp_014",
+      "statement": "Gabriel, 28 anos, comparece ao pronto-socorro queixando-se de ter apresentado síncope ao jogar partida de futebol. Ao exame físico, apresentava PA: 130/78, FC: 80 bpm, ausculta pulmonar normal e, à ausculta cardíaca, foi ouvido um sopro sistólico (B1-B2, sopro entre as bulhas, seguido de B1), conforme representação esquemática apresentada na figura do enunciado. Sobre esse caso clínico, é correto afirmar que:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Esse sopro deve diminuir com a manobra de handgrip."
+        },
+        {
+          "key": "b",
+          "text": "Com os dados apresentados, podemos afirmar que se trata de um caso de cardiomiopatia hipertrófica."
+        },
+        {
+          "key": "c",
+          "text": "A principal etiologia para o quadro é reumática."
+        },
+        {
+          "key": "d",
+          "text": "A manobra de Valsalva não contribuiria para o diagnóstico diferencial nesse caso."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "ATENÇÃO: representação gráfica/fonocardiográfica do sopro citada no enunciado mas não disponível integralmente na extração do PDF. Síncope ao esforço em jovem com sopro sistólico sugere cardiomiopatia hipertrófica obstrutiva; o handgrip (exercício isométrico) aumenta a resistência vascular periférica e a pós-carga, reduzindo o gradiente dinâmico da via de saída do VE e, portanto, diminuindo a intensidade do sopro — comportamento oposto ao da manobra de Valsalva, que o acentua.",
+      "theme": "mio_hipertrof",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_015",
+      "statement": "Homem de 35 anos, com queixa de dor torácica e palpitações aos esforços moderados, sem relato de fadiga ou síncope. À ausculta apresenta sopro sistólico ejetivo melhor ouvido na borda esternal esquerda, 3º espaço intercostal, e intensificado por manobra de Valsalva. História familiar de morte súbita paterna. O exame mais indicado na investigação etiológica é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "eletrocardiograma."
+        },
+        {
+          "key": "b",
+          "text": "teste ergométrico."
+        },
+        {
+          "key": "c",
+          "text": "ressonância magnética cardíaca."
+        },
+        {
+          "key": "d",
+          "text": "angiografia coronária."
+        },
+        {
+          "key": "e",
+          "text": "teste genético."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "Diante de quadro sugestivo de cardiomiopatia hipertrófica com história familiar de morte súbita, a ressonância magnética cardíaca é o exame mais indicado na investigação etiológica, pois permite caracterizar com precisão o padrão e a extensão da hipertrofia, identificar áreas de fibrose (realce tardio, marcador de risco arrítmico) e auxiliar no diagnóstico diferencial com outras causas de hipertrofia ventricular.",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_016",
+      "statement": "Paciente de 18 anos com queixa de dispneia aos esforços habituais há 6 meses e 1 episódio de síncope sem sintomas premonitórios durante esforço físico, na última semana. Ao exame físico, apresenta ritmo cardíaco regular com sopro sistólico na borda esternal esquerda (2+/6+) que aumenta durante a manobra de Valsalva e diminui com a posição de cócoras. A hipótese diagnóstica mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "comunicação interventricular"
+        },
+        {
+          "key": "b",
+          "text": "miocardiopatia hipertrófica"
+        },
+        {
+          "key": "c",
+          "text": "estenose aórtica"
+        },
+        {
+          "key": "d",
+          "text": "estenose pulmonar"
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Sopro sistólico que AUMENTA com Valsalva (redução da pré-carga, acentuando a obstrução dinâmica) e DIMINUI com cócoras (aumento da pré/pós-carga, reduzindo a obstrução) é o comportamento fisiológico patognomônico da cardiomiopatia hipertrófica obstrutiva, diferenciando-a da estenose aórtica valvar fixa (cujo sopro se comporta de forma oposta).",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_017",
+      "statement": "Um paciente de 35 anos de idade apresenta queixa de tonturas e dor precordial relacionada aos grandes esforços. Não fuma, não tem dislipidemia ou diabetes. Seu primo teve morte súbita durante partida de futebol. Ao exame clínico encontra-se normotenso, com coração rítmico e sopro sistólico ejetivo em bordo esternal esquerdo irradiado para foco aórtico, sem sinais de insuficiência cardíaca. O eletrocardiograma revelou sobrecarga ventricular esquerda. A radiografia de tórax demonstrou área cardíaca nos limites normais. Assinale a alternativa CORRETA:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "A primeira suspeita é coronariopatia obstrutiva, devendo ser investigada inicialmente com teste ergométrico."
+        },
+        {
+          "key": "b",
+          "text": "Deve ser feito o diagnóstico diferencial entre cardiomiopatia hipertrófica obstrutiva e estenose aórtica por meio de ecocardiograma."
+        },
+        {
+          "key": "c",
+          "text": "O diagnóstico mais provável é miocardiopatia hipertrófica não obstrutiva e o exame inicial deve ser a monitorização do ritmo cardíaco pelo sistema holter."
+        },
+        {
+          "key": "d",
+          "text": "O quadro sugere crises de vasoespasmo coronário com isquemia miocárdica e baixo fluxo cerebral."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Jovem sem fatores de risco cardiovascular clássicos, com sopro sistólico ejetivo, sobrecarga ventricular esquerda ao ECG, área cardíaca normal e história familiar de morte súbita — o principal diagnóstico diferencial nesse contexto é entre cardiomiopatia hipertrófica obstrutiva e estenose aórtica valvar, ambas passíveis de diferenciação segura e não invasiva pelo ecocardiograma.",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_018",
+      "statement": "Decorrente do caráter familiar de algumas etiologias de IC (Insuficiência Cardíaca), são necessários, na pesquisa destas, a avaliação e o rastreamento familiar, sendo somente equivocada a seguinte alternativa:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Nas cardiomiopatias dilatadas, avaliação de familiares de primeiro grau dos pacientes pode revelar cardiomiopatia dilatada em 20-35% com componente familiar."
+        },
+        {
+          "key": "b",
+          "text": "Causa genética familiar é descrita em 30-35% da cardiomiopatias dilatadas."
+        },
+        {
+          "key": "c",
+          "text": "Testes genéticos podem ser considerados na cardiomiopatia dilatada de caráter familiar, com inclusão de parentes, mas a sensibilidade é bastante alta."
+        },
+        {
+          "key": "d",
+          "text": "História de 3-4 gerações deve ser obtida, parentes de primeiro grau devem ser avaliados na cardiomiopatia dilatada idiopática a cada 3-5 anos, pois a manifestação pode ser idade dependente através de histórico, exame, ECG e ecocardiograma."
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "É equivocado afirmar que os testes genéticos têm sensibilidade 'bastante alta' na cardiomiopatia dilatada familiar — na prática, a sensibilidade dos painéis genéticos é limitada (uma parcela relevante dos casos familiares não tem mutação identificável nos genes atualmente conhecidos), o que reforça a importância do rastreamento clínico seriado (história, exame, ECG, ecocardiograma) descrito corretamente na alternativa D.",
+      "theme": "mio_dilat",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_019",
+      "statement": "A respeito da Miocardiopatia hipertrófica, somente NÃO podemos concordar com o seguinte item:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "doença primária do coração, de base genética com herança autossômica recessiva, com 23 mutações genéticas descritas."
+        },
+        {
+          "key": "b",
+          "text": "ocorre hipertrofia ventricular acentuada, segmentar ou difusa."
+        },
+        {
+          "key": "c",
+          "text": "o ECG é alterado em, pelo menos 75% dos pacientes, com boa sensibilidade para a faixa pediátrica."
+        },
+        {
+          "key": "d",
+          "text": "caracteriza-se pelo encontro de ondas Q rápidas e profundas em derivações inferiores e/ou precordiais."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "É falso afirmar que a cardiomiopatia hipertrófica tenha herança autossômica RECESSIVA — trata-se de doença geneticamente determinada com padrão de herança autossômica DOMINANTE (mutações em genes de proteínas sarcoméricas, como MYH7 e MYBPC3), sendo esse o erro conceitual da alternativa.",
+      "theme": "mio_hipertrof",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_020",
+      "statement": "Qual a causa mais comum de morte súbita cardíaca nos atletas com menos de 35 anos?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "síndrome de Brugada"
+        },
+        {
+          "key": "b",
+          "text": "síndrome do QT longo"
+        },
+        {
+          "key": "c",
+          "text": "cardiomiopatia hipertrófica"
+        },
+        {
+          "key": "d",
+          "text": "origem anômala da artéria coronariana esquerda"
+        }
+      ],
+      "correct_key": "c",
+      "explanation": "A cardiomiopatia hipertrófica é classicamente descrita como a causa mais comum de morte súbita cardíaca em atletas jovens (< 35 anos), por predispor a arritmias ventriculares malignas durante o esforço físico intenso, à frente de canalopatias (Brugada, QT longo) e anomalias coronarianas congênitas.",
+      "theme": "mio_hipertrof",
+      "difficulty": "facil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_021",
+      "statement": "Mulher, 53a, refere falta de ar aos esforços moderados, fraqueza, indisposição geral e constipação. Refere estar dormindo com mais travesseiros nas últimas semanas. Usa regularmente, há 1 mês, captopril 150 mg/dia, carvedilol 25 mg/dia, furosemida 80 mg/dia e espironolactona 25mg/dia. Exame físico: PA= 116 x 70 mmHg; FC= 58 bpm; FR= 20 irpm; oximetria de pulso (ar ambiente)= 95%. Regular estado geral, descorada +/4+, acianótica. Pulmões: murmúrio vesicular presente e simétrico, estertores crepitantes em base direita; Coração: bulhas rítmicas hipofonéticas sem sopros; Extremidades: edema +/4+, pré-tibial bilateral. Exames laboratoriais: Na= 137 mEq/L; K= 4,3 mEq/L; Ureia= 37 mg/d; creatinina= 1,0 mg/dL; AST= 47 U/dL; ALT= 41 U/dL; Hb= 10,8 mg/dL; Ht= 33%; Plaquetas= 190.000/mm³. Ecocardiograma: aumento global das câmaras, aumento da espessura do septo, disfunções sistólica e diastólica globais e presença de derrame pericárdico moderado. Fração de ejeção de ventrículo esquerdo= 32%. EM RELAÇÃO À FISIOPATOLOGIA DOS ACHADOS ECOCARDIOGRÁFICOS, ASSINALE A CORRETA.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Depósito de mucopolissacarídeos no interstício entre as fibras miocárdicas."
+        },
+        {
+          "key": "b",
+          "text": "Isquemia miocárdica com necrose de miócitos e formação de fibrose."
+        },
+        {
+          "key": "c",
+          "text": "Presença de auto anticorpos ligados a moléculas extracelulares dos miócitos."
+        },
+        {
+          "key": "d",
+          "text": "Infiltração de proteínas no interstício entre as fibras cardíacas."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Conforme gabarito oficial da banca, a fisiopatologia associada a este quadro de cardiomiopatia infiltrativa/restritiva com aumento da espessura septal, disfunção biventricular e derrame pericárdico foi classificada como depósito de mucopolissacarídeos no interstício miocárdico (doença de depósito de glicosaminoglicanos), diferenciando-se do mecanismo de infiltração proteica amiloide (opção D), do mecanismo isquêmico (B) e do autoimune (C).",
+      "theme": "mio_amiloide",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_022",
+      "statement": "Homem, 33 anos, assintomático, procura atendimento médico para realização de atividade física em academia. Nega hipertensão, diabetes mellitus, dislipidemia e tabagismo. Pai faleceu aos 39 anos de idade por morte súbita. Exame físico: FC = 72 bpm; PA = 130 x 80 mmHg; ritmo cardíaco regular; bulhas normofonéticas; sopro mesossistólico 3+/6+ em borda esternal esquerda média, cuja intensidade diminui com o agachamento e aumenta com a posição ortostática. Vide eletrocardiograma apresentado na figura. Qual é a hipótese diagnóstica mais provável?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Coarctação da aorta."
+        },
+        {
+          "key": "b",
+          "text": "Cardiomiopatia hipertrófica."
+        },
+        {
+          "key": "c",
+          "text": "Displasia arritmogênica do ventrículo direito."
+        },
+        {
+          "key": "d",
+          "text": "Estenose aórtica."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Sopro sistólico que diminui com agachamento (aumento de pré/pós-carga) e aumenta em ortostase (redução do retorno venoso, acentuando obstrução dinâmica), associado a história familiar de morte súbita precoce, é o padrão clássico de cardiomiopatia hipertrófica obstrutiva.",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": true,
+      "created_at": "2026-07-27T00:00:00.000Z",
+      "image_url": "https://nvojyyeljpasiqlmznic.supabase.co/storage/v1/object/public/question-images/cmp_022_p17_3.jpeg"
+    },
+    {
+      "id": "cmp_023",
+      "statement": "Qual cardiomiopatia apresenta aumento da espessura da parede ventricular ao ecocardiograma e baixa voltagem de QRS ao eletrocardiograma?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Cardiomiopatia hipertrófica."
+        },
+        {
+          "key": "b",
+          "text": "Amiloidose"
+        },
+        {
+          "key": "c",
+          "text": "Cardiomiopatia Chagásica."
+        },
+        {
+          "key": "d",
+          "text": "Fibroelastose."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "A discordância entre espessamento parietal importante ao ecocardiograma e baixa voltagem do QRS ao eletrocardiograma (desproporção eco-eletrocardiográfica) é um achado clássico e altamente sugestivo de amiloidose cardíaca, decorrente da infiltração amiloide que espessa a parede sem gerar a voltagem elétrica esperada de uma hipertrofia miocárdica verdadeira.",
+      "theme": "mio_amiloide",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_024",
+      "statement": "São características do sopro na ausculta cardíaca na cardiomiopatia hipertrófica:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Diastólico, musical, em forma de diamante e que ocorre logo após a primeira bulha"
+        },
+        {
+          "key": "b",
+          "text": "Sistólico, rude, em forma de diamante e que ocorre logo após a primeira bulha"
+        },
+        {
+          "key": "c",
+          "text": "Sistólico, musical, \"em decrescendo\" e que irradia para o pescoço"
+        },
+        {
+          "key": "d",
+          "text": "Diastólico, rude, \"em decrescendo\" e que se irradia para o pescoço"
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "O sopro da cardiomiopatia hipertrófica obstrutiva é sistólico (por obstrução dinâmica da via de saída do VE), de caráter rude/ejetivo, em crescendo-decrescendo (formato 'em diamante'), iniciando-se logo após a primeira bulha (diferente do sopro da estenose aórtica valvar, que tipicamente irradia para o pescoço).",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_025",
+      "statement": "Homem, 72 anos, em tratamento de Miocardiopatia dilatada, com fração de ejeção de 45% e classe funcional III (NYHA), hipertensão arterial, diabetes mellitus e dislipidemia, é trazido por familiares ao Serviço de Emergência por quadro súbito de dispneia ao repouso associado a agitação e sudorese. No exame de entrada, apresentava-se com PA 180X130 mmHg, FC 112 bpm com ritmo cardíaco irregular, ausculta pulmonar com estertores difusos até terço médio de ambos hemitórax. Qual tratamento imediato abaixo NÃO estaria indicado neste paciente?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Nitroprussiato de sódio."
+        },
+        {
+          "key": "b",
+          "text": "Morfina."
+        },
+        {
+          "key": "c",
+          "text": "Diurético de alça."
+        },
+        {
+          "key": "d",
+          "text": "Ventilação não invasiva."
+        },
+        {
+          "key": "e",
+          "text": "Amiodarona."
+        }
+      ],
+      "correct_key": "e",
+      "explanation": "No manejo imediato do edema agudo de pulmão hipertensivo (crise hipertensiva com congestão pulmonar aguda), estão indicados vasodilatadores (nitroprussiato), diuréticos de alça, ventilação não invasiva e, com cautela, morfina. A amiodarona (antiarrítmico) não é terapia de primeira linha para o quadro agudo de congestão descrito, mesmo havendo ritmo irregular (possível FA), não sendo prioridade imediata frente à instabilidade hemodinâmica hipertensiva.",
+      "theme": "mio_dilat",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_026",
+      "statement": "Paciente de 17 anos apresenta queixa de dispneia aos esforços habituais, há quatro meses, e um episódio de síncope sem sintomas premonitórios durante esforço físico, na última semana. Ao exame físico, apresenta ritmo cardíaco regular com sopro sistólico em borda esternal esquerda 2+/6+, que aumenta durante a manobra de Valsalva e diminui com a posição de cócoras. A hipótese diagnóstica mais provável é:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Comunicação interventricular."
+        },
+        {
+          "key": "b",
+          "text": "Miocardiopatia hipertrófica."
+        },
+        {
+          "key": "c",
+          "text": "Estenose aórtica."
+        },
+        {
+          "key": "d",
+          "text": "Estenose pulmonar."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Novamente o padrão característico de sopro que aumenta com Valsalva e diminui com cócoras confirma a hipótese de cardiomiopatia hipertrófica obstrutiva, associada a dispneia progressiva e síncope de esforço em adolescente.",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_027",
+      "statement": "Paciente de 45 anos, sexo masculino, com diagnóstico de miocardiopatia dilatada idiopática, vai ao consultório médico para consulta de rotina. Qual, dentre as medicações a seguir, é bem indicada para redução da mortalidade do paciente em questão?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Hidroclorotiazida."
+        },
+        {
+          "key": "b",
+          "text": "Espironolactona."
+        },
+        {
+          "key": "c",
+          "text": "Furosemida."
+        },
+        {
+          "key": "d",
+          "text": "Digoxina."
+        },
+        {
+          "key": "e",
+          "text": "Clonidina."
+        }
+      ],
+      "correct_key": "b",
+      "explanation": "Entre as opções, a espironolactona (antagonista mineralocorticoide) é a única classe medicamentosa com comprovação de redução de mortalidade na insuficiência cardíaca com fração de ejeção reduzida, fazendo parte do quadrilátero terapêutico da IC. Diuréticos (hidroclorotiazida, furosemida) e digoxina melhoram sintomas mas não reduzem mortalidade; clonidina não é terapia padrão para IC.",
+      "theme": "mio_dilat",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_028",
+      "statement": "Homem de 18 anos apresentou dor retroesternal típica após jogar futebol. Hígido até então, nega uso de drogas ou fármacos. Na emergência, foi medicado com 1 comprimido de nitrato SB e 100 mg de aspirina VO; sucedeu-se, então, quadro sincopal de resolução espontânea. História familiar de morte súbita (primo aos 40 anos). Com base nesses dados e no ECG a seguir (VER IMAGEM), qual é o diagnóstico mais provável?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Taquicardiomiopatia."
+        },
+        {
+          "key": "b",
+          "text": "Síndrome de Brugada."
+        },
+        {
+          "key": "c",
+          "text": "Síndrome do QT longo."
+        },
+        {
+          "key": "d",
+          "text": "Cardiomiopatia hipertrófica."
+        },
+        {
+          "key": "e",
+          "text": "Síndrome Wolff-Parkinson-White."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "Jovem atleta com dor torácica ao esforço, síncope e história familiar de morte súbita é o quadro clássico de suspeita de cardiomiopatia hipertrófica — note-se ainda que o uso de nitrato sublingual, se de fato uma CMH obstrutiva estiver presente, é uma conduta potencialmente perigosa (reduz pré-carga e pode piorar a obstrução dinâmica), reforçando a importância do diagnóstico correto antes de medicações vasodilatadoras em síncope de esforço em jovens.",
+      "theme": "mio_hipertrof",
+      "difficulty": "dificil",
+      "reviewed": true,
+      "created_at": "2026-07-27T00:00:00.000Z",
+      "image_url": "https://nvojyyeljpasiqlmznic.supabase.co/storage/v1/object/public/question-images/cmp_028_p24_4.jpeg"
+    },
+    {
+      "id": "cmp_029",
+      "statement": "Homem, 34 anos, com diagnóstico recente de cardiomiopatia hipertrófica, relata dificuldade para realizar caminhadas em velocidade normal a distâncias maiores do que 150 metros. No exame físico, apresenta sopro sistólico de 3+/6+ com epicentro paraesternal esquerdo e irradiação para o ápice cardíaco. Qual a fisiopatologia do sopro e o manejo terapêutico dessa síndrome?",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Regurgitação mitral - uso de diuréticos."
+        },
+        {
+          "key": "b",
+          "text": "Regurgitação tricúspide - uso de diurético."
+        },
+        {
+          "key": "c",
+          "text": "Comunicação interventricular - uso de nitratos."
+        },
+        {
+          "key": "d",
+          "text": "Valva mitral estenótica - tratamento com digital."
+        },
+        {
+          "key": "e",
+          "text": "Obstrução da via de saída do ventrículo esquerdo - uso de betabloqueadores."
+        }
+      ],
+      "correct_key": "e",
+      "explanation": "Na cardiomiopatia hipertrófica obstrutiva, o sopro decorre da obstrução dinâmica da via de saída do ventrículo esquerdo (associada frequentemente a movimento sistólico anterior da valva mitral, gerando também algum grau de regurgitação mitral secundária); o manejo terapêutico de primeira linha é com betabloqueadores, que reduzem a contratilidade e a obstrução dinâmica.",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_030",
+      "statement": "Correlacione os quadros clínicos dos pacientes abaixo com as doenças do quadro seguinte, assinalando a resposta certa da correspondência: I. M.S.F., homem, 57 anos, etilista pesado, hipertenso e diabético, com queixa de dispneia aos esforços, dispneia paroxística noturna, ortopneia e edema de membros inferiores. Ao exame encontra-se ictérico (+/4), com ritmo cardíaco regular, em 3T (B3) e fígado palpável há 3 cm do RCD, edema MMI 2+/4, ECG com sobrecarga ventricular esquerda. Radiografia de tórax com cardiomegalia. II. A.M.S., Homem, 71 anos, tabagista pesado, etilista e hipertenso, com queixa de dispneia aos esforços e edema de membros inferiores. Ao exame encontra-se com pletora facial, com ritmo cardíaco regular, em 2T. B2 hiperfonética. MV diminuído difusamente, edema MMII 2+/4, ECG com sobrecarga atrial direita. III. F.C.A., mulher, 54 anos, tabagista, e não etilista, com queixas de dispneia aos esforços, ortopneia e edema de membros inferiores. Ao exame encontra-se ictérica (++/4), com turgência jugular a 45º, com ritmo cardíaco regular em 3T (B3) e fígado palpável há 4 cm do RCD, edema MMII 3+/4, ECG com bloqueio de ramo direito. Radiografia de tórax com cardiomegalia. IV. R.G.L., mulher, 70 anos, diabética, hipertensa, obesa, tabagista e etilista social, com queixas de dispneia aos esforços, ortopneia e edema de membros inferiores. Ao exame encontra-se com ritmo cardíaco regular em 2T, crepitantes em bases pulmonares bilateralmente, edema MMII e ECG com onda Q em parede anterior. Doenças: 1. Miocardiopatia dilatada provavelmente de etiologia chagásica. 2. Miocardiopatia isquêmica. 3. Miocardiopatia dilatada provavelmente de etiologia alcoólica. 4. Cor pulmonale.",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "I-1, II-3, III-2, IV-4."
+        },
+        {
+          "key": "b",
+          "text": "I-3, II-2, III-4, IV-1."
+        },
+        {
+          "key": "c",
+          "text": "I-3, II-2, III-1, IV-4"
+        },
+        {
+          "key": "d",
+          "text": "I-3, II-4, III-1, IV-2."
+        },
+        {
+          "key": "e",
+          "text": "I-1, II-4, III-3, IV-2"
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "I (etilista pesado, hipertenso, diabético, sobrecarga ventricular esquerda) → 3 (miocardiopatia dilatada alcoólica); II (tabagista pesado com pletora facial, B2 hiperfonética, MV diminuído, sobrecarga atrial direita — perfil de DPOC/hipertensão pulmonar) → 4 (Cor pulmonale); III (turgência jugular, hepatomegalia importante, BRD — achado de condução clássico de Chagas) → 1 (miocardiopatia chagásica); IV (múltiplos fatores de risco cardiovascular, onda Q em parede anterior ao ECG, indicando infarto prévio) → 2 (miocardiopatia isquêmica).",
+      "theme": "mio_dilat",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_031",
+      "statement": "Um homem de 38 anos, apresenta sopro sistólico ejetivo em foco aórtico acessório, que se acentua com manobra de Valsalva e pulso carotídeo com 2 picos sistólicos. O eletrocardiograma revela sinais de hipertrofia ventricular esquerda. O quadro é compatível com:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Cardiomiopatia hipertrófica."
+        },
+        {
+          "key": "b",
+          "text": "Estenose aórtica valvar grave."
+        },
+        {
+          "key": "c",
+          "text": "Insuficiência aórtica com sopro de hiperfluxo."
+        },
+        {
+          "key": "d",
+          "text": "Dupla lesão aórtica com predomínio de insuficiência."
+        }
+      ],
+      "correct_key": "a",
+      "explanation": "Sopro que se acentua com Valsalva associado a pulso carotídeo bisferiens (dois picos sistólicos, decorrente da obstrução dinâmica seguida de ejeção rápida residual) e hipertrofia ventricular esquerda ao ECG é o quadro clássico da cardiomiopatia hipertrófica obstrutiva, diferenciando-se da estenose aórtica valvar fixa (cujo sopro tipicamente diminui com Valsalva).",
+      "theme": "mio_hipertrof",
+      "difficulty": "dificil",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    },
+    {
+      "id": "cmp_032",
+      "statement": "As seguintes drogas são úteis no tratamento da miocardiopatia hipertrófica, exceto:",
+      "alternatives": [
+        {
+          "key": "a",
+          "text": "Verapamil."
+        },
+        {
+          "key": "b",
+          "text": "Propranolol."
+        },
+        {
+          "key": "c",
+          "text": "Disopiramida."
+        },
+        {
+          "key": "d",
+          "text": "Digoxina."
+        },
+        {
+          "key": "e",
+          "text": "Todas são úteis."
+        }
+      ],
+      "correct_key": "d",
+      "explanation": "A digoxina é contraindicada/deve ser evitada na cardiomiopatia hipertrófica obstrutiva, pois seu efeito inotrópico positivo pode acentuar a obstrução dinâmica da via de saída do VE e piorar os sintomas. Verapamil, betabloqueadores (propranolol) e disopiramida são, ao contrário, opções terapêuticas úteis por reduzirem a contratilidade/obstrução.",
+      "theme": "mio_hipertrof",
+      "difficulty": "medio",
+      "reviewed": false,
+      "created_at": "2026-07-27T00:00:00.000Z"
+    }
+  ]
+}
