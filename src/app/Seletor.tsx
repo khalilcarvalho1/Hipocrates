@@ -66,7 +66,15 @@ export function Seletor({ titulo, raiz, no, estado, alternar, buscar, total, onC
       onClose={pilha.length ? onClose : undefined}
       voltarLabel={pilha.length ? 'Voltar um nível' : 'Voltar aos filtros'}
       actions={temSelecao ? <button className="btn btn-ghost btn-sm" onClick={onLimpar}>Limpar</button> : undefined}
-      sub={pilha.length > 0 && !resultados ? (
+      sub={(buscar || (pilha.length > 0 && !resultados)) ? (<>
+        {buscar && (
+          <div className="tela-search seletor-busca">
+            <Icon name="search" size={17} />
+            <input type="search" enterKeyHint="search" value={termo} onChange={e => setTermo(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} placeholder={placeholder || 'Buscar'} aria-label="Buscar" />
+            {termo && <button onClick={() => setTermo('')} aria-label="Apagar busca"><Icon name="x" size={15} /></button>}
+          </div>
+        )}
+        {pilha.length > 0 && !resultados && (
         <nav className="crumbs" aria-label="Caminho">
           <button onClick={() => irPara(0)}>Início</button>
           {pilha.map((k, i) => (
@@ -76,15 +84,9 @@ export function Seletor({ titulo, raiz, no, estado, alternar, buscar, total, onC
             </span>
           ))}
         </nav>
-      ) : undefined}
-      footer={<>
-        {buscar && (
-          <div className="tela-search">
-            <Icon name="search" size={17} />
-            <input value={termo} onChange={e => setTermo(e.target.value)} placeholder={placeholder || 'Buscar'} aria-label="Buscar" />
-            {termo && <button onClick={() => setTermo('')} aria-label="Apagar busca"><Icon name="x" size={15} /></button>}
-          </div>
         )}
+      </>) : undefined}
+      footer={<>
         <button className="btn btn-primary btn-lg btn-block" onClick={onClose}>Confirmar · {fmt(total)} questões</button>
       </>}
     >

@@ -12,6 +12,7 @@ import { SimuladoPage } from '@/app/SimuladoPage'
 import { CadernoPage } from '@/app/CadernoPage'
 import { FlashcardsPage } from '@/app/FlashcardsPage'
 const DesempenhoPage = lazy(() => import('@/app/DesempenhoPage').then(m => ({ default: m.DesempenhoPage })))
+const RankingPage = lazy(() => import('@/app/RankingPage'))
 import { AuthCallbackPage, CadastroPage, EsqueciSenhaPage, LoginPage, NovaSenhaPage } from '@/app/AuthPages'
 
 function StoreDoUsuario({ children }: { children: ReactNode }) {
@@ -45,6 +46,7 @@ export default function App() {
                 <Route path="/caderno-de-erros" element={<CadernoPage />} />
                 <Route path="/caderno-de-erros/revisar" element={<ResolverPage key="caderno" modo="caderno" />} />
                 <Route path="/flashcards" element={<FlashcardsPage />} />
+                <Route path="/ranking" element={<Suspense fallback={<div className="page"><Loading /></div>}><RankingPage /></Suspense>} />
                 <Route path="/desempenho" element={<Suspense fallback={<div className="page"><Loading /></div>}><DesempenhoPage /></Suspense>} />
                 <Route path="/banco" element={<Navigate to="/questoes" replace />} />
                 <Route path="/dashboard" element={<Navigate to="/desempenho" replace />} />

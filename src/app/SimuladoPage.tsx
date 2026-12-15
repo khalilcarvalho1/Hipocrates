@@ -6,6 +6,8 @@ import { usePageTitle } from '@/ui/Shell'
 import { Lista, useStore } from '@/lib/store'
 import { QIndex, Question, getQuestions } from '@/lib/qindex'
 import { EstadoQ, QuestionCard } from './QuestionCard'
+import { BarraQuestao, useCelular, useModoQuestao } from '@/ui/Foco'
+import { Sheet } from '@/ui/Tela'
 
 export function SimuladoPage() {
   const { id } = useParams()
@@ -119,6 +121,54 @@ function Prova({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Question
   const q = qs.get(qid)
   const respondidas = l.questoes.filter(x => resp[x]).length
   const est: EstadoQ = { sel: resp[qid], resp: resp[qid] }
+  const celular = useCelular()
+  useModoQuestao(celular)
+  const navigate = useNavigate()
+  const [mapa, setMapa] = useState(false)
+  const ir = (i: number) => { setAtual(i); document.querySelector('.main')?.scrollTo(0, 0) }
+
+  if (celular) {
+    const ultima = atual >= l.questoes.length - 1
+    return (
+      <div className="page qfoco">
+        <BarraQuestao titulo={`Questão ${atual + 1}`} sub={`de ${l.questoes.length} · ${respondidas} marcadas`} onVoltar={() => navigate('/listas')} onMapa={() => setMapa(true)}
+          direita={<span className={`clock clock-sm${seg < 300 ? ' low' : ''}`}>{relogio(seg)}</span>} />
+        {q ? (
+          <QuestionCard
+            idx={idx} q={q} num={atual + 1} origem="simulado" refId={l.id} modoProva ferramentasNaBarra
+            estado={est} setEstado={e => setResp(r => { const n = { ...r }; if (e.resp) n[qid] = e.resp; else delete n[qid]; return n })}
+          />
+        ) : <div className="alert alert-err">Esta questão não está mais no banco.</div>}
+        {resp[qid] && <div style={{ textAlign: 'center' }}><button className="link small" onClick={() => setResp(r => { const n = { ...r }; delete n[qid]; return n })}>Limpar marcação</button></div>}
+        <div className="qnav">
+          <button className="qnav-seta" disabled={atual === 0} onClick={() => ir(atual - 1)} aria-label="Questão anterior"><Icon name="chevronL" size={22} /></button>
+          <button className="qnav-pos" onClick={() => setMapa(true)}>{atual + 1} de {l.questoes.length}</button>
+          {ultima
+            ? <button className="btn btn-primary qnav-main" onClick={() => setConfirmar(true)}>Finalizar</button>
+            : <button className="btn btn-primary qnav-main" onClick={() => ir(atual + 1)}>Próxima</button>}
+          <button className="qnav-seta" disabled={ultima} onClick={() => ir(atual + 1)} aria-label="Próxima questão"><Icon name="chevronR" size={22} /></button>
+        </div>
+        {mapa && (
+          <Sheet title={`${l.questoes.length} questões`} onClose={() => setMapa(false)} footer={<button className="btn btn-gold-outline btn-block" onClick={() => { setMapa(false); setConfirmar(true) }}>Finalizar simulado</button>}>
+            <div className="progress mb-16" style={{ margin: '0 10px 14px' }}><div style={{ width: `${pct(respondidas, l.questoes.length)}%` }} /></div>
+            <div className="sim-grid" style={{ padding: '0 10px 8px' }}>
+              {l.questoes.map((x, i) => (
+                <button key={x} className={`${resp[x] ? 'answered' : ''}${i === atual ? ' current' : ''}`} onClick={() => { setMapa(false); ir(i) }}>{i + 1}</button>
+              ))}
+            </div>
+          </Sheet>
+        )}
+        {confirmar && (
+          <Modal title="Entregar o simulado?" onClose={() => setConfirmar(false)} footer={<>
+            <button className="btn btn-ghost" onClick={() => setConfirmar(false)}>Continuar fazendo</button>
+            <button className="btn btn-primary" onClick={finalizar}>Entregar</button>
+          </>}>
+            <p>Você marcou {respondidas} de {l.questoes.length} questões{l.questoes.length - respondidas ? `, e ${l.questoes.length - respondidas} ficam em branco` : ''}. Depois de entregar não dá para mudar as respostas.</p>
+          </Modal>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div className="page">

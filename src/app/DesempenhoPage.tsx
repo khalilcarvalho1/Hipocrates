@@ -93,6 +93,7 @@ function Painel({ idx }: { idx: QIndex }) {
         <LinhaNav icon="listas" title="Questões respondidas" sub={melhor ? `Melhor área: ${melhor.ga} (${pct(melhor.c, melhor.n)}%)` : 'Acerto por grande área e especialidade'} onClick={() => setVer('areas')} />
         <LinhaNav icon="target" title="Frequência e desempenho" sub="O que mais cai no banco cruzado com o seu acerto" onClick={() => setVer('frequencia')} />
         <LinhaNav icon="flame" title="Dias de estudo" sub="Mapa das últimas 17 semanas" onClick={() => setVer('dias')} />
+        <LinhaNav icon="star" title="Ranking" sub="Sua posição na semana, no mês, no ano e no geral" onClick={() => navigate('/ranking')} />
       </div>
 
       {proximos.length > 0 && (
