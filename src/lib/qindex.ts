@@ -74,9 +74,10 @@ function build(raw: any): QIndex {
   }
   // Nomes de instituição chegam com marcas como "[PÚBLICA] USP": tira a marca e junta as repetidas.
   const nomesInst: string[] = (raw.instituicoes as string[]).map(n => n.replace(/^\s*\[[^\]]*\]\s*/, '').trim() || 'Sem instituição')
+  const chaveInst = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
   const primeiraInst = new Map<string, number>()
-  nomesInst.forEach((n, i) => { if (!primeiraInst.has(n)) primeiraInst.set(n, i) })
-  const instCanon = nomesInst.map(n => primeiraInst.get(n)!)
+  nomesInst.forEach((n, i) => { const k = chaveInst(n); if (!primeiraInst.has(k)) primeiraInst.set(k, i) })
+  const instCanon = nomesInst.map(n => primeiraInst.get(chaveInst(n))!)
   const rows: QRow[] = raw.questoes.map((q: any[]) => ({
     id: q[0], file: q[1], subj: q[2], inst: instCanon[q[3]] ?? q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10],
   }))

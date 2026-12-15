@@ -308,7 +308,7 @@ function Provas({ idx }: { idx: QIndex }) {
           <>
             <p className="muted small mb-12">{fmt(somaProvas)} provas em {arvore.length} pastas. As provas oficiais completas entram à medida que forem importadas.</p>
             <div className="grid-pastas">
-              {arvore.map(f => <Pasta key={f.fin} titulo={nomeFinalidade(idx.finalidades[f.fin])} sub={`${f.insts.length} ${f.insts.length === 1 ? 'instituição' : 'instituições'} · ${fmt(f.provas)} provas`} onClick={() => ir(f.fin, null)} />)}
+              {arvore.map(f => <Pasta key={f.fin} titulo={nomeFinalidade(idx.finalidades[f.fin])} sub={`${f.insts.length} ${f.insts.length === 1 ? 'instituição' : 'instituições'} · ${fmt(f.provas)} ${f.provas === 1 ? 'prova' : 'provas'}`} onClick={() => ir(f.fin, null)} />)}
             </div>
           </>
         )}
@@ -335,7 +335,7 @@ function Provas({ idx }: { idx: QIndex }) {
         </div>
         {!vis.length ? <Empty title="Nenhuma instituição encontrada" /> : (
           <div className="grid-pastas">
-            {vis.map(i => <Pasta key={i.inst} titulo={nInst(i.inst)} sub={`${i.uf >= 0 ? idx.ufs[i.uf] + ' · ' : ''}${i.anos.length} ${i.anos.length === 1 ? 'prova' : 'provas'} · ${fmt(i.total)} questões`} onClick={() => ir(finAtual.fin, i.inst)} />)}
+            {vis.map(i => <Pasta key={i.inst} titulo={nInst(i.inst)} sub={`${i.uf >= 0 ? idx.ufs[i.uf] + ' · ' : ''}${i.anos.length} ${i.anos.length === 1 ? 'prova' : 'provas'} · ${fmt(i.total)} ${i.total === 1 ? 'questão' : 'questões'}`} onClick={() => ir(finAtual.fin, i.inst)} />)}
           </div>
         )}
       </>
