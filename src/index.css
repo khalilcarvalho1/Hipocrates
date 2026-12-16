@@ -424,6 +424,7 @@ p { margin: 0; }
 .sim-grid button.current { outline: 2px solid var(--gold); outline-offset: 1px; }
 .sim-grid button.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
 .sim-grid button.bad { background: var(--err); color: #fff; border-color: var(--err); }
+.sim-grid button.void { background: transparent; color: var(--text-3, var(--text-2)); border-style: dashed; text-decoration: line-through; }
 .clock { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: var(--gold-2); }
 [data-theme='claro'] .clock { color: var(--navy); }
 .clock.low { color: var(--err); }

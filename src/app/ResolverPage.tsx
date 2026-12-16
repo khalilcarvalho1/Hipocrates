@@ -103,7 +103,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
         const key = /^[1-5]$/.test(k) ? 'abcde'[+k - 1] : k
         if (q.alternatives.some(a => a.key === key) && !(data.riscadas[qid] || []).includes(key)) set({ ...est, sel: key })
       } else if (q && (e.key === 'Enter' || e.key === ' ') && est.sel && !est.resp) {
-        responder(qid, est.sel, est.sel === q.correct_key, origem, lista?.id); set({ ...est, resp: est.sel }); e.preventDefault()
+        if (q.correct_key) responder(qid, est.sel, est.sel === q.correct_key, origem, lista?.id); set({ ...est, resp: est.sel }); e.preventDefault()
       } else if (q && k === 's' && est.resp) set({ ...est, sol: !est.sol })
       else if (e.key === '?') setAtalhos(true)
     }
@@ -196,7 +196,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
         const est = estados[qid] || {}
         const responderAgora = () => {
           if (!q || !est.sel || est.resp) return
-          responder(qid, est.sel, est.sel === q.correct_key, origem, lista?.id)
+          if (q.correct_key) responder(qid, est.sel, est.sel === q.correct_key, origem, lista?.id)
           setEstados(s => ({ ...s, [qid]: { ...est, resp: est.sel } }))
         }
         return (
