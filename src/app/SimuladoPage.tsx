@@ -222,13 +222,16 @@ function Resultado({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Ques
   const toast = useToast()
   const ex = data.simulados[l.id]
   const [revisar, setRevisar] = useState<number | null>(null)
-  const ok = (id: string) => ex.respostas[id] && ex.respostas[id] === qs.get(id)?.correct_key
-  const certas = l.questoes.filter(ok).length
-  const branco = l.questoes.filter(id => !ex.respostas[id]).length
-  const erradas = l.questoes.length - certas - branco
+  const anul = (id: string) => qs.has(id) && !qs.get(id)?.correct_key
+  const validas = l.questoes.filter(id => !anul(id))
+  const anuladas = l.questoes.length - validas.length
+  const ok = (id: string) => !!ex.respostas[id] && ex.respostas[id] === qs.get(id)?.correct_key
+  const certas = validas.filter(ok).length
+  const branco = validas.filter(id => !ex.respostas[id]).length
+  const erradas = validas.length - certas - branco
   const usado = (l.tempoMin || 0) * 60 - ex.segundosRestantes
-  const grupos = porEspecialidade(idx, l.questoes)
-  const erradasIds = l.questoes.filter(id => !ok(id))
+  const grupos = porEspecialidade(idx, validas)
+  const erradasIds = validas.filter(id => !ok(id))
 
   if (revisar !== null) {
     const qid = l.questoes[revisar]
@@ -259,7 +262,7 @@ function Resultado({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Ques
             <div className="mt-8" style={{ color: '#b8c0d4' }}>Tempo usado: {relogio(Math.max(0, usado))} de {l.tempoMin} min</div>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: 46, fontWeight: 800, color: '#e6c57d', lineHeight: 1 }}>{pct(certas, l.questoes.length)}%</div>
+            <div style={{ fontSize: 46, fontWeight: 800, color: '#e6c57d', lineHeight: 1 }}>{pct(certas, validas.length)}%</div>
             <div style={{ color: '#b8c0d4' }}>de acerto</div>
           </div>
         </div>
@@ -271,6 +274,7 @@ function Resultado({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Ques
         <div className="card stat"><div className="k">Em branco</div><div className="v">{branco}</div></div>
         <div className="card stat"><div className="k">Questões</div><div className="v">{l.questoes.length}</div></div>
       </div>
+      {anuladas > 0 && <p className="muted small mb-24" style={{ marginTop: -12 }}>{anuladas === 1 ? '1 questão foi anulada pela banca e não conta' : `${anuladas} questões foram anuladas pela banca e não contam`} no acerto, nos erros nem no ranking.</p>}
 
       <div className="grid mb-24" style={{ gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)', alignItems: 'start' }}>
         <div className="card card-pad">
@@ -289,7 +293,7 @@ function Resultado({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Ques
         <div className="card card-pad">
           <h3 className="h2 mb-16">Gabarito</h3>
           <div className="sim-grid">
-            {l.questoes.map((id, i) => <button key={id} className={ok(id) ? 'ok' : ex.respostas[id] ? 'bad' : ''} onClick={() => setRevisar(i)} title="Revisar">{i + 1}</button>)}
+            {l.questoes.map((id, i) => <button key={id} className={anul(id) ? 'void' : ok(id) ? 'ok' : ex.respostas[id] ? 'bad' : ''} onClick={() => setRevisar(i)} title="Revisar">{i + 1}</button>)}
           </div>
           <p className="muted small mt-12">Toque num número para ver a questão com o comentário.</p>
         </div>
@@ -299,7 +303,7 @@ function Resultado({ idx, l, qs }: { idx: QIndex; l: Lista; qs: Map<string, Ques
         <button className="btn btn-primary" onClick={() => setRevisar(0)}><Icon name="eye" size={16} />Revisar questões</button>
         {erradasIds.length > 0 && <button className="btn btn-outline" onClick={() => { const n = criarLista({ nome: `${l.nome} · erradas e em branco`.slice(0, 100), pasta: l.pasta, questoes: erradasIds, tipo: 'lista' }); toast('Lista criada'); navigate(`/listas/${n.id}`) }}><Icon name="listas" size={16} />Lista com erradas e em branco</button>}
         {(() => {
-          const fora = l.questoes.filter(id => ex.respostas[id] && !ok(id) && !(data.caderno[id] && !data.caderno[id].dominadaEm))
+          const fora = validas.filter(id => ex.respostas[id] && !ok(id) && !(data.caderno[id] && !data.caderno[id].dominadaEm))
           return fora.length > 0
             ? <button className="btn btn-outline" onClick={() => { fora.forEach(id => adicionarAoCaderno(id)); toast(`${fora.length} ${fora.length === 1 ? 'questão guardada' : 'questões guardadas'} no caderno de erros`) }}><Icon name="caderno" size={16} />Guardar as {fora.length} erradas no caderno</button>
             : <Link className="btn btn-outline" to="/caderno-de-erros"><Icon name="caderno" size={16} />Caderno de erros</Link>

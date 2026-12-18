@@ -24,7 +24,8 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
   const [modal, setModal] = useState<null | 'lista' | 'fc' | 'hist'>(null)
   const riscadas = data.riscadas[q.id] || []
   const respondida = !!estado.resp && !modoProva
-  const certa = estado.resp === q.correct_key
+  const anulada = !q.correct_key
+  const certa = !anulada && estado.resp === q.correct_key
   const prova = row ? rotuloProva(idx, row) : { inst: null, ano: null, fin: null }
   const ult = ultima.get(q.id)
 
@@ -83,7 +84,7 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
           if (estado.sel === k && !respondida) cls.push('sel')
           if (modoProva && estado.resp === k) cls.push('sel')
           if (riscadas.includes(k) && !(respondida && k === q.correct_key)) cls.push('struck')
-          if (respondida) { cls.push('locked'); if (k === q.correct_key) cls.push('right'); else if (k === estado.resp) cls.push('wrong') }
+          if (respondida) { cls.push('locked'); if (anulada) { if (k === estado.resp) cls.push('sel') } else if (k === q.correct_key) cls.push('right'); else if (k === estado.resp) cls.push('wrong') }
           return (
             <div key={k} className={cls.join(' ')} onClick={() => escolher(k)} role="radio" aria-checked={estado.sel === k}>
               <span className="letter">{k.toUpperCase()}</span>
@@ -103,9 +104,15 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
           {!respondida ? (
             !respostaNoRodape && <button className="btn btn-primary" disabled={!estado.sel} onClick={enviar}>Responder</button>
           ) : (
-            <span className={`chip ${certa ? 'chip-ok' : 'chip-err'}`} style={{ fontSize: 14, padding: '8px 14px' }}>
-              <Icon name={certa ? 'check' : 'x'} size={15} stroke={3} />{!q.correct_key ? 'Questão anulada pela banca' : certa ? 'Resposta certa' : `Resposta errada · gabarito ${q.correct_key.toUpperCase()}`}
-            </span>
+            anulada ? (
+              <span className="chip chip-gold" style={{ fontSize: 14, padding: '8px 14px' }}>
+                Questão anulada pela banca · não conta como acerto nem erro
+              </span>
+            ) : (
+              <span className={`chip ${certa ? 'chip-ok' : 'chip-err'}`} style={{ fontSize: 14, padding: '8px 14px' }}>
+                <Icon name={certa ? 'check' : 'x'} size={15} stroke={3} />{certa ? 'Resposta certa' : `Resposta errada · gabarito ${q.correct_key.toUpperCase()}`}
+              </span>
+            )
           )}
           {respondida && q.explanation && (
             <button className="btn btn-outline btn-sm" onClick={() => setEstado({ ...estado, sol: !estado.sol })}>
@@ -117,11 +124,11 @@ export function QuestionCard({ idx, q, num, origem, refId, estado, setEstado, fo
         </div>
       )}
 
-      {respondida && <PainelCaderno key={q.id} q={q.id} certa={certa} />}
+      {respondida && !anulada && <PainelCaderno key={q.id} q={q.id} certa={certa} />}
 
       {respondida && estado.sol && q.explanation && !modoProva && (
         <div className="solution">
-          <h5>Comentário · gabarito {q.correct_key.toUpperCase()}</h5>
+          <h5>{anulada ? 'Comentário · questão anulada' : `Comentário · gabarito ${q.correct_key.toUpperCase()}`}</h5>
           {q.explanation}
         </div>
       )}

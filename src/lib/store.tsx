@@ -269,7 +269,7 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
     finalizarSimulado: (id, gabarito) => {
       const ex = data.simulados[id]
       if (!ex || ex.finalizadoEm) return
-      for (const [q, alt] of Object.entries(ex.respostas)) responder(q, alt, gabarito[q] === alt, 'simulado', id)
+      for (const [q, alt] of Object.entries(ex.respostas)) if (gabarito[q]) responder(q, alt, gabarito[q] === alt, 'simulado', id)
       up(d => ({ ...d, simulados: { ...d.simulados, [id]: { ...d.simulados[id], finalizadoEm: new Date().toISOString() } } }))
     },
     reiniciarSimulado: id => up(d => { const s = { ...d.simulados }; delete s[id]; return { ...d, simulados: s } }),
