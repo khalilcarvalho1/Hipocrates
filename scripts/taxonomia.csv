@@ -12,6 +12,8 @@ clinica-medica.cardiologia.dislipidemia-e-risco-cardiovascular,Clínica Médica,
 clinica-medica.cardiologia.doencas-da-aorta,Clínica Médica,Cardiologia,Doenças da aorta
 clinica-medica.cardiologia.parada-cardiorrespiratoria-e-ressuscitacao,Clínica Médica,Cardiologia,Parada cardiorrespiratória e ressuscitação
 clinica-medica.cardiologia.semiologia-cardiovascular,Clínica Médica,Cardiologia,Semiologia cardiovascular
+clinica-medica.cardiologia.fibrilacao-atrial-e-flutter,Clínica Médica,Cardiologia,Fibrilação atrial e flutter
+clinica-medica.cardiologia.bradiarritmias-e-bloqueios,Clínica Médica,Cardiologia,Bradiarritmias e bloqueios
 clinica-medica.pneumologia.asma,Clínica Médica,Pneumologia,Asma
 clinica-medica.pneumologia.dpoc,Clínica Médica,Pneumologia,DPOC
 clinica-medica.pneumologia.pneumonias,Clínica Médica,Pneumologia,Pneumonias
@@ -57,7 +59,7 @@ clinica-medica.nefrologia.doencas-renais-hereditarias-e-cisticas,Clínica Médic
 clinica-medica.nefrologia.terapia-renal-substitutiva-e-transplante-renal,Clínica Médica,Nefrologia,Terapia renal substitutiva e transplante renal
 clinica-medica.endocrinologia.diabetes-mellitus,Clínica Médica,Endocrinologia,Diabetes mellitus
 clinica-medica.endocrinologia.emergencias-hiperglicemicas-e-hipoglicemia,Clínica Médica,Endocrinologia,Emergências hiperglicêmicas e hipoglicemia
-clinica-medica.endocrinologia.tireoide,Clínica Médica,Endocrinologia,Tireoide
+clinica-medica.endocrinologia.tireoide,Clínica Médica,Endocrinologia,Hipotireoidismo e tireoidites
 clinica-medica.endocrinologia.adrenal,Clínica Médica,Endocrinologia,Adrenal
 clinica-medica.endocrinologia.hipofise,Clínica Médica,Endocrinologia,Hipófise
 clinica-medica.endocrinologia.metabolismo-osseo-e-calcio,Clínica Médica,Endocrinologia,Metabolismo ósseo e cálcio
@@ -66,6 +68,9 @@ clinica-medica.endocrinologia.neoplasias-endocrinas-multiplas,Clínica Médica,E
 clinica-medica.endocrinologia.hipoglicemia-em-nao-diabeticos,Clínica Médica,Endocrinologia,Hipoglicemia em não diabéticos
 clinica-medica.endocrinologia.hipogonadismo-e-disfuncao-sexual-masculina,Clínica Médica,Endocrinologia,Hipogonadismo e disfunção sexual masculina
 clinica-medica.endocrinologia.cuidado-a-pessoa-trans,Clínica Médica,Endocrinologia,Cuidado à pessoa trans
+clinica-medica.endocrinologia.diabetes-tipo-1-e-insulinoterapia,Clínica Médica,Endocrinologia,Diabetes tipo 1 e insulinoterapia
+clinica-medica.endocrinologia.complicacoes-cronicas-do-diabetes,Clínica Médica,Endocrinologia,Complicações crônicas do diabetes
+clinica-medica.endocrinologia.hipertireoidismo-e-tireotoxicose,Clínica Médica,Endocrinologia,Hipertireoidismo e tireotoxicose
 clinica-medica.hematologia.anemias,Clínica Médica,Hematologia,Anemias
 clinica-medica.hematologia.hemoglobinopatias-e-hemolise,Clínica Médica,Hematologia,Hemoglobinopatias e hemólise
 clinica-medica.hematologia.leucemias,Clínica Médica,Hematologia,Leucemias
@@ -158,6 +163,8 @@ clinica-medica.dermatologia.dermatoses-bolhosas-autoimunes,Clínica Médica,Derm
 clinica-medica.dermatologia.acne-e-rosacea,Clínica Médica,Dermatologia,Acne e rosácea
 clinica-medica.dermatologia.micoses-superficiais,Clínica Médica,Dermatologia,Micoses superficiais
 clinica-medica.dermatologia.urticaria-e-angioedema,Clínica Médica,Dermatologia,Urticária e angioedema
+clinica-medica.dermatologia.alopecias-e-doencas-das-unhas,Clínica Médica,Dermatologia,Alopecias e doenças das unhas
+clinica-medica.dermatologia.manifestacoes-cutaneas-de-doencas-sistemicas,Clínica Médica,Dermatologia,Manifestações cutâneas de doenças sistêmicas
 clinica-medica.oncologia.rastreamento-de-cancer,Clínica Médica,Oncologia,Rastreamento de câncer
 clinica-medica.oncologia.emergencias-oncologicas,Clínica Médica,Oncologia,Emergências oncológicas
 clinica-medica.oncologia.sindromes-paraneoplasicas,Clínica Médica,Oncologia,Síndromes paraneoplásicas
@@ -178,7 +185,7 @@ clinica-medica.medicina-de-emergencia-e-terapia-intensiva.morte-encefalica-e-doa
 cirurgia.cirurgia-geral-e-trauma.atendimento-inicial-ao-politraumatizado,Cirurgia,Cirurgia Geral e Trauma,Atendimento inicial ao politraumatizado
 cirurgia.cirurgia-geral-e-trauma.trauma-toracico,Cirurgia,Cirurgia Geral e Trauma,Trauma torácico
 cirurgia.cirurgia-geral-e-trauma.trauma-abdominal,Cirurgia,Cirurgia Geral e Trauma,Trauma abdominal
-cirurgia.cirurgia-geral-e-trauma.trauma-cranioencefalico-e-raquimedular,Cirurgia,Cirurgia Geral e Trauma,Trauma cranioencefálico e raquimedular
+cirurgia.cirurgia-geral-e-trauma.trauma-cranioencefalico-e-raquimedular,Cirurgia,Cirurgia Geral e Trauma,Trauma cranioencefálico
 cirurgia.cirurgia-geral-e-trauma.trauma-pelvico-e-de-extremidades,Cirurgia,Cirurgia Geral e Trauma,Trauma pélvico e de extremidades
 cirurgia.cirurgia-geral-e-trauma.queimaduras,Cirurgia,Cirurgia Geral e Trauma,Queimaduras
 cirurgia.cirurgia-geral-e-trauma.choque-hemorragico,Cirurgia,Cirurgia Geral e Trauma,Choque hemorrágico
@@ -190,6 +197,7 @@ cirurgia.cirurgia-geral-e-trauma.queimadura-eletrica,Cirurgia,Cirurgia Geral e T
 cirurgia.cirurgia-geral-e-trauma.sindrome-compartimental-abdominal,Cirurgia,Cirurgia Geral e Trauma,Síndrome compartimental abdominal
 cirurgia.cirurgia-geral-e-trauma.cirurgia-de-controle-de-danos,Cirurgia,Cirurgia Geral e Trauma,Cirurgia de controle de danos
 cirurgia.cirurgia-geral-e-trauma.lesao-inalatoria-e-intoxicacao-por-monoxido-de-carbono,Cirurgia,Cirurgia Geral e Trauma,Lesão inalatória e intoxicação por monóxido de carbono
+cirurgia.cirurgia-geral-e-trauma.trauma-raquimedular,Cirurgia,Cirurgia Geral e Trauma,Trauma raquimedular
 cirurgia.perioperatorio-e-anestesiologia.avaliacao-pre-operatoria,Cirurgia,Perioperatório e Anestesiologia,Avaliação pré-operatória
 cirurgia.perioperatorio-e-anestesiologia.resposta-metabolica-ao-trauma,Cirurgia,Perioperatório e Anestesiologia,Resposta metabólica ao trauma
 cirurgia.perioperatorio-e-anestesiologia.complicacoes-pos-operatorias,Cirurgia,Perioperatório e Anestesiologia,Complicações pós-operatórias
@@ -216,7 +224,6 @@ cirurgia.perioperatorio-e-anestesiologia.fistulas-digestivas,Cirurgia,Perioperat
 cirurgia.abdome-agudo.abdome-agudo-inflamatorio,Cirurgia,Abdome Agudo,Abdome agudo inflamatório
 cirurgia.abdome-agudo.abdome-agudo-obstrutivo,Cirurgia,Abdome Agudo,Abdome agudo obstrutivo
 cirurgia.abdome-agudo.abdome-agudo-perfurativo,Cirurgia,Abdome Agudo,Abdome agudo perfurativo
-cirurgia.abdome-agudo.abdome-agudo-vascular-e-hemorragico,Cirurgia,Abdome Agudo,Abdome agudo vascular e hemorrágico
 cirurgia.abdome-agudo.apendicite-aguda,Cirurgia,Abdome Agudo,Apendicite aguda
 cirurgia.abdome-agudo.pancreatite-aguda-grave-e-necrose-infectada,Cirurgia,Abdome Agudo,Pancreatite aguda grave e necrose infectada
 cirurgia.cirurgia-do-aparelho-digestivo.esofago-e-estomago,Cirurgia,Cirurgia do Aparelho Digestivo,Esôfago e estômago
@@ -231,7 +238,6 @@ cirurgia.cirurgia-do-aparelho-digestivo.colangiocarcinoma,Cirurgia,Cirurgia do A
 cirurgia.cirurgia-do-aparelho-digestivo.coledocolitiase-e-colangite,Cirurgia,Cirurgia do Aparelho Digestivo,Coledocolitíase e colangite
 cirurgia.cirurgia-do-aparelho-digestivo.tumores-periampulares,Cirurgia,Cirurgia do Aparelho Digestivo,Tumores periampulares
 cirurgia.cirurgia-do-aparelho-digestivo.cancer-de-vesicula-biliar,Cirurgia,Cirurgia do Aparelho Digestivo,Câncer de vesícula biliar
-cirurgia.cirurgia-do-aparelho-digestivo.complicacoes-da-cirurgia-bariatrica,Cirurgia,Cirurgia do Aparelho Digestivo,Complicações da cirurgia bariátrica
 cirurgia.cirurgia-do-aparelho-digestivo.cancer-gastrico,Cirurgia,Cirurgia do Aparelho Digestivo,Câncer gástrico
 cirurgia.cirurgia-do-aparelho-digestivo.cancer-de-esofago,Cirurgia,Cirurgia do Aparelho Digestivo,Câncer de esôfago
 cirurgia.cirurgia-do-aparelho-digestivo.megaesofago,Cirurgia,Cirurgia do Aparelho Digestivo,Megaesôfago
@@ -312,6 +318,10 @@ cirurgia.ortopedia-e-traumatologia.lombalgia-e-coluna,Cirurgia,Ortopedia e Traum
 cirurgia.ortopedia-e-traumatologia.infeccoes-osteoarticulares,Cirurgia,Ortopedia e Traumatologia,Infecções osteoarticulares
 cirurgia.ortopedia-e-traumatologia.fraturas-expostas,Cirurgia,Ortopedia e Traumatologia,Fraturas expostas
 cirurgia.ortopedia-e-traumatologia.tumores-osseos,Cirurgia,Ortopedia e Traumatologia,Tumores ósseos
+cirurgia.ortopedia-e-traumatologia.fraturas-do-membro-inferior-e-da-pelve,Cirurgia,Ortopedia e Traumatologia,Fraturas do membro inferior e da pelve
+cirurgia.ortopedia-e-traumatologia.ombro-e-cotovelo,Cirurgia,Ortopedia e Traumatologia,Ombro e cotovelo
+cirurgia.ortopedia-e-traumatologia.joelho-e-lesoes-do-esporte,Cirurgia,Ortopedia e Traumatologia,Joelho e lesões do esporte
+cirurgia.ortopedia-e-traumatologia.quadril-do-adulto,Cirurgia,Ortopedia e Traumatologia,Quadril do adulto
 cirurgia.otorrinolaringologia.rinossinusites,Cirurgia,Otorrinolaringologia,Rinossinusites
 cirurgia.otorrinolaringologia.otites,Cirurgia,Otorrinolaringologia,Otites
 cirurgia.otorrinolaringologia.faringotonsilites,Cirurgia,Otorrinolaringologia,Faringotonsilites
@@ -327,11 +337,14 @@ cirurgia.oftalmologia.olho-vermelho,Cirurgia,Oftalmologia,Olho vermelho
 cirurgia.oftalmologia.glaucoma,Cirurgia,Oftalmologia,Glaucoma
 cirurgia.oftalmologia.retinopatias,Cirurgia,Oftalmologia,Retinopatias
 cirurgia.oftalmologia.trauma-ocular,Cirurgia,Oftalmologia,Trauma ocular
-cirurgia.oftalmologia.erros-de-refracao,Cirurgia,Oftalmologia,Erros de refração
+cirurgia.oftalmologia.erros-de-refracao,Cirurgia,Oftalmologia,"Erros de refração, lentes de contato e cirurgia refrativa"
 cirurgia.oftalmologia.catarata,Cirurgia,Oftalmologia,Catarata
 cirurgia.oftalmologia.doencas-da-cornea,Cirurgia,Oftalmologia,Doenças da córnea
 cirurgia.oftalmologia.tumores-oculares,Cirurgia,Oftalmologia,Tumores oculares
 cirurgia.oftalmologia.estrabismo-e-ambliopia,Cirurgia,Oftalmologia,Estrabismo e ambliopia
+cirurgia.oftalmologia.uveites,Cirurgia,Oftalmologia,Uveítes
+cirurgia.oftalmologia.orbita-palpebras-e-vias-lacrimais,Cirurgia,Oftalmologia,"Órbita, pálpebras e vias lacrimais"
+cirurgia.oftalmologia.neuro-oftalmologia,Cirurgia,Oftalmologia,Neuro-oftalmologia
 ginecologia.ginecologia-geral.ciclo-menstrual-e-sangramento-uterino-anormal,Ginecologia e Obstetrícia,Ginecologia Geral,Ciclo menstrual e sangramento uterino anormal
 ginecologia.ginecologia-geral.amenorreias,Ginecologia e Obstetrícia,Ginecologia Geral,Amenorreias
 ginecologia.ginecologia-geral.sindrome-dos-ovarios-policisticos,Ginecologia e Obstetrícia,Ginecologia Geral,Síndrome dos ovários policísticos
@@ -355,14 +368,16 @@ ginecologia.infeccoes-ginecologicas.doenca-inflamatoria-pelvica,Ginecologia e Ob
 ginecologia.infeccoes-ginecologicas.infeccoes-sexualmente-transmissiveis,Ginecologia e Obstetrícia,Infecções Ginecológicas,Infecções sexualmente transmissíveis
 ginecologia.infeccoes-ginecologicas.cervicites,Ginecologia e Obstetrícia,Infecções Ginecológicas,Cervicites
 ginecologia.infeccoes-ginecologicas.ulceras-genitais,Ginecologia e Obstetrícia,Infecções Ginecológicas,Úlceras genitais
-ginecologia.oncologia-ginecologica.rastreamento-e-cancer-do-colo-uterino,Ginecologia e Obstetrícia,Oncologia Ginecológica,Rastreamento e câncer do colo uterino
+ginecologia.oncologia-ginecologica.rastreamento-e-cancer-do-colo-uterino,Ginecologia e Obstetrícia,Oncologia Ginecológica,Rastreamento e lesões precursoras do colo uterino
 ginecologia.oncologia-ginecologica.cancer-de-endometrio,Ginecologia e Obstetrícia,Oncologia Ginecológica,Câncer de endométrio
 ginecologia.oncologia-ginecologica.tumores-de-ovario,Ginecologia e Obstetrícia,Oncologia Ginecológica,Tumores de ovário
 ginecologia.oncologia-ginecologica.lesoes-de-vulva,Ginecologia e Obstetrícia,Oncologia Ginecológica,Lesões de vulva
 ginecologia.oncologia-ginecologica.hiperplasia-endometrial,Ginecologia e Obstetrícia,Oncologia Ginecológica,Hiperplasia endometrial
-ginecologia.mastologia.rastreamento-e-cancer-de-mama,Ginecologia e Obstetrícia,Mastologia,Rastreamento e câncer de mama
+ginecologia.oncologia-ginecologica.cancer-do-colo-uterino,Ginecologia e Obstetrícia,Oncologia Ginecológica,Câncer do colo uterino
+ginecologia.mastologia.rastreamento-e-cancer-de-mama,Ginecologia e Obstetrícia,Mastologia,Câncer de mama
 ginecologia.mastologia.doencas-benignas-da-mama,Ginecologia e Obstetrícia,Mastologia,Doenças benignas da mama
 ginecologia.mastologia.exames-de-imagem-da-mama,Ginecologia e Obstetrícia,Mastologia,Exames de imagem da mama
+ginecologia.mastologia.rastreamento-do-cancer-de-mama,Ginecologia e Obstetrícia,Mastologia,Rastreamento do câncer de mama
 ginecologia.uroginecologia.incontinencia-urinaria,Ginecologia e Obstetrícia,Uroginecologia,Incontinência urinária
 ginecologia.uroginecologia.prolapso-genital,Ginecologia e Obstetrícia,Uroginecologia,Prolapso genital
 ginecologia.uroginecologia.bexiga-dolorosa,Ginecologia e Obstetrícia,Uroginecologia,Bexiga dolorosa
@@ -534,29 +549,34 @@ medicina-preventiva.vigilancia-em-saude.vigilancia-epidemiologica-e-notificacao,
 medicina-preventiva.vigilancia-em-saude.imunizacao-do-adulto,Medicina Preventiva,Vigilância em Saúde,Imunização do adulto
 medicina-preventiva.vigilancia-em-saude.doencas-emergentes-e-surtos,Medicina Preventiva,Vigilância em Saúde,Doenças emergentes e surtos
 medicina-preventiva.saude-do-trabalhador.doencas-relacionadas-ao-trabalho,Medicina Preventiva,Saúde do Trabalhador,Doenças relacionadas ao trabalho
-medicina-preventiva.saude-do-trabalhador.legislacao-trabalhista-e-acidentes,Medicina Preventiva,Saúde do Trabalhador,Legislação trabalhista e acidentes
-medicina-preventiva.saude-do-trabalhador.politica-nacional-de-saude-do-trabalhador,Medicina Preventiva,Saúde do Trabalhador,Política nacional de saúde do trabalhador
+medicina-preventiva.saude-do-trabalhador.legislacao-trabalhista-e-acidentes,Medicina Preventiva,Saúde do Trabalhador,"Legislação, política e perícia em saúde do trabalhador"
 medicina-preventiva.saude-do-trabalhador.acidente-com-material-biologico,Medicina Preventiva,Saúde do Trabalhador,Acidente com material biológico
 medicina-preventiva.saude-do-trabalhador.pneumoconioses,Medicina Preventiva,Saúde do Trabalhador,Pneumoconioses
 medicina-preventiva.etica-e-medicina-legal.codigo-de-etica-medica,Medicina Preventiva,Ética e Medicina Legal,Código de ética médica
 medicina-preventiva.etica-e-medicina-legal.documentos-medicos-e-atestados,Medicina Preventiva,Ética e Medicina Legal,Documentos médicos e atestados
 medicina-preventiva.etica-e-medicina-legal.morte-e-declaracao-de-obito,Medicina Preventiva,Ética e Medicina Legal,Morte e declaração de óbito
 medicina-preventiva.etica-e-medicina-legal.bioetica,Medicina Preventiva,Ética e Medicina Legal,Bioética
-medicina-preventiva.etica-e-medicina-legal.traumatologia-forense,Medicina Preventiva,Ética e Medicina Legal,Traumatologia forense
-medicina-preventiva.etica-e-medicina-legal.tanatologia-forense,Medicina Preventiva,Ética e Medicina Legal,Tanatologia forense
-medicina-preventiva.etica-e-medicina-legal.sexologia-forense,Medicina Preventiva,Ética e Medicina Legal,Sexologia forense
-medicina-preventiva.etica-e-medicina-legal.toxicologia-forense,Medicina Preventiva,Ética e Medicina Legal,Toxicologia forense
+medicina-preventiva.etica-e-medicina-legal.traumatologia-forense,Medicina Preventiva,Ética e Medicina Legal,"Traumatologia, tanatologia e asfixiologia forense"
 medicina-preventiva.etica-e-medicina-legal.responsabilidade-medica,Medicina Preventiva,Ética e Medicina Legal,Responsabilidade médica
-medicina-preventiva.etica-e-medicina-legal.pericia-medica-previdenciaria,Medicina Preventiva,Ética e Medicina Legal,Perícia médica previdenciária
 medicina-preventiva.etica-e-medicina-legal.sigilo-medico-e-prontuario,Medicina Preventiva,Ética e Medicina Legal,Sigilo médico e prontuário
 medicina-preventiva.etica-e-medicina-legal.consentimento-e-autonomia-do-paciente,Medicina Preventiva,Ética e Medicina Legal,Consentimento e autonomia do paciente
-medicina-preventiva.etica-e-medicina-legal.identificacao-medico-legal,Medicina Preventiva,Ética e Medicina Legal,Identificação médico-legal
-medicina-preventiva.etica-e-medicina-legal.asfixiologia-forense,Medicina Preventiva,Ética e Medicina Legal,Asfixiologia forense
-medicina-preventiva.etica-e-medicina-legal.psiquiatria-forense,Medicina Preventiva,Ética e Medicina Legal,Psiquiatria forense
-medicina-preventiva.etica-e-medicina-legal.obstetricia-forense,Medicina Preventiva,Ética e Medicina Legal,Obstetrícia forense
-medicina-preventiva.etica-e-medicina-legal.lesoes-corporais-e-pericia-criminal,Medicina Preventiva,Ética e Medicina Legal,Lesões corporais e perícia criminal
-outros.radiologia.principios-dos-metodos-de-imagem,Outros,Radiologia,Princípios dos métodos de imagem
+medicina-preventiva.etica-e-medicina-legal.identificacao-medico-legal,Medicina Preventiva,Ética e Medicina Legal,Identificação e outras perícias médico-legais
+outros.radiologia.principios-dos-metodos-de-imagem,Outros,Radiologia,"Princípios, física e contrastes"
 outros.radiologia.imagem-do-torax,Outros,Radiologia,Imagem do tórax
-outros.radiologia.imagem-do-abdome,Outros,Radiologia,Imagem do abdome
+outros.radiologia.imagem-do-abdome,Outros,Radiologia,Imagem do abdome e da pelve
 outros.radiologia.neuroimagem,Outros,Radiologia,Neuroimagem
+outros.radiologia.imagem-musculoesqueletica,Outros,Radiologia,Imagem musculoesquelética
+outros.radiologia.imagem-de-cabeca-e-pescoco,Outros,Radiologia,Imagem de cabeça e pescoço
+outros.radiologia.imagem-vascular-e-intervencionista,Outros,Radiologia,Imagem vascular e intervencionista
 outros.outros-temas.temas-gerais,Outros,Outros temas,Temas gerais
+cirurgia.abdome-agudo.abdome-agudo-vascular-e-hemorragico,Cirurgia,Cirurgia Vascular,Isquemia mesentérica
+cirurgia.cirurgia-do-aparelho-digestivo.complicacoes-da-cirurgia-bariatrica,Cirurgia,Cirurgia do Aparelho Digestivo,Cirurgia bariátrica e metabólica
+medicina-preventiva.saude-do-trabalhador.politica-nacional-de-saude-do-trabalhador,Medicina Preventiva,Saúde do Trabalhador,"Legislação, política e perícia em saúde do trabalhador"
+medicina-preventiva.etica-e-medicina-legal.tanatologia-forense,Medicina Preventiva,Ética e Medicina Legal,"Traumatologia, tanatologia e asfixiologia forense"
+medicina-preventiva.etica-e-medicina-legal.sexologia-forense,Medicina Preventiva,Ética e Medicina Legal,Identificação e outras perícias médico-legais
+medicina-preventiva.etica-e-medicina-legal.toxicologia-forense,Medicina Preventiva,Ética e Medicina Legal,Identificação e outras perícias médico-legais
+medicina-preventiva.etica-e-medicina-legal.pericia-medica-previdenciaria,Medicina Preventiva,Saúde do Trabalhador,"Legislação, política e perícia em saúde do trabalhador"
+medicina-preventiva.etica-e-medicina-legal.asfixiologia-forense,Medicina Preventiva,Ética e Medicina Legal,"Traumatologia, tanatologia e asfixiologia forense"
+medicina-preventiva.etica-e-medicina-legal.psiquiatria-forense,Medicina Preventiva,Ética e Medicina Legal,Identificação e outras perícias médico-legais
+medicina-preventiva.etica-e-medicina-legal.obstetricia-forense,Medicina Preventiva,Ética e Medicina Legal,Identificação e outras perícias médico-legais
+medicina-preventiva.etica-e-medicina-legal.lesoes-corporais-e-pericia-criminal,Medicina Preventiva,Ética e Medicina Legal,"Traumatologia, tanatologia e asfixiologia forense"
