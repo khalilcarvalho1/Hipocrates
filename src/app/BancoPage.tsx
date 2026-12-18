@@ -278,13 +278,14 @@ function arvoreRegioes(idx: QIndex, f: Filtro, set: (p: Partial<Filtro>) => void
 }
 
 // ── Filtros avançados ───────────────────────────────────────────────────────
-const avancadoMudou = (f: Filtro) => f.situacao.length < 3 || f.somenteComImagem || f.incluirAnuladas
+const avancadoMudou = (f: Filtro) => f.situacao.length < 3 || f.somenteComImagem || f.incluirAnuladas || f.esconderTitulo
 function textoAvancado(f: Filtro) {
-  if (!avancadoMudou(f)) return 'Situação, imagem e questões anuladas'
+  if (!avancadoMudou(f)) return 'Situação, imagem, anuladas e provas de título'
   const p: string[] = []
   if (f.situacao.length < 3) p.push(SITUACOES.filter(s => f.situacao.includes(s.id)).map(s => s.label).join(' e '))
   if (f.somenteComImagem) p.push('só com imagem')
   if (f.incluirAnuladas) p.push('com anuladas')
+  if (f.esconderTitulo) p.push('sem provas de título')
   return p.join(' · ')
 }
 
@@ -294,7 +295,7 @@ function Avancados({ f, set, total, onClose }: { f: Filtro; set: (p: Partial<Fil
     if (has && f.situacao.length === 1) return
     set({ situacao: has ? f.situacao.filter(x => x !== s) : [...f.situacao, s] })
   }
-  const limpar = () => set({ situacao: FILTRO_VAZIO.situacao, somenteComImagem: false, incluirAnuladas: false })
+  const limpar = () => set({ situacao: FILTRO_VAZIO.situacao, somenteComImagem: false, incluirAnuladas: false, esconderTitulo: false })
   return (
     <Tela
       title="Filtros avançados" onBack={onClose}
@@ -311,6 +312,8 @@ function Avancados({ f, set, total, onClose }: { f: Filtro; set: (p: Partial<Fil
       <div className="adv-group">
         <h4>Conteúdo</h4>
         <div className="adv-line"><span>Somente questões com imagem</span><Toggle on={f.somenteComImagem} onChange={v => set({ somenteComImagem: v })} /></div>
+        <div className="adv-line"><span>Esconder questões de provas de título de especialista</span><Toggle on={f.esconderTitulo} onChange={v => set({ esconderTitulo: v })} label="Esconder provas de título" /></div>
+        <p className="muted small">Ligue se você estuda para a residência: as questões de título continuam nos temas, mas saem da sua seleção.</p>
       </div>
       <div className="adv-group">
         <h4>Vigência</h4>

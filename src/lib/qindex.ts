@@ -21,6 +21,8 @@ export interface QRow {
   dif: number // 0 sem, 1 fácil, 2 média, 3 difícil
   img: boolean
   anulada: boolean
+  /** questão de prova de título de especialista (não de residência) */
+  titulo: boolean
 }
 
 export interface Subject {
@@ -89,9 +91,9 @@ function build(raw: any): QIndex {
   nomesInst.forEach((n, i) => { const k = chaveInst(n); if (!primeiraInst.has(k)) primeiraInst.set(k, i) })
   const instCanon = nomesInst.map(n => primeiraInst.get(chaveInst(n))!)
   const rows: QRow[] = raw.questoes.map((q: any[]) => ({
-    id: q[0], file: q[1], prova: -1, subj: q[2], inst: instCanon[q[3]] ?? q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10],
+    id: q[0], file: q[1], prova: -1, subj: q[2], inst: instCanon[q[3]] ?? q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10], titulo: false,
   }))
-  // questões do Supabase: [prova, número, assunto, marcas (1 imagem, 2 anulada), id quando foge do padrão]
+  // questões do Supabase: [prova, número, assunto, marcas (1 imagem, 2 anulada, 4 prova de título), id quando foge do padrão]
   const provasRaw: any[][] = raw.provas || []
   const provas = provasRaw.map(p => p[0] as string)
   for (const q of (raw.qdb || []) as any[][]) {
@@ -99,7 +101,7 @@ function build(raw: any): QIndex {
     if (!p) continue
     rows.push({
       id: q[4] || `${p[0]}-q${String(q[1]).padStart(3, '0')}`, file: -1, prova: q[0], subj: q[2],
-      inst: instCanon[p[1]] ?? p[1], ano: p[2], fin: p[3], uf: p[4], banca: p[5], dif: 0, img: !!(q[3] & 1), anulada: !!(q[3] & 2),
+      inst: instCanon[p[1]] ?? p[1], ano: p[2], fin: p[3], uf: p[4], banca: p[5], dif: 0, img: !!(q[3] & 1), anulada: !!(q[3] & 2), titulo: !!(q[3] & 4),
     })
   }
   const byId = new Map(rows.map(r => [r.id, r]))
@@ -219,11 +221,13 @@ export interface Filtro {
   situacao: Situacao[]
   somenteComImagem: boolean
   incluirAnuladas: boolean
+  /** esconde as questões de provas de título de especialista */
+  esconderTitulo: boolean
 }
 
 export const FILTRO_VAZIO: Filtro = {
   assuntos: [], instituicoes: [], anos: [], ufs: [], finalidades: [], bancas: [], dificuldades: [],
-  situacao: ['nao_resolvi', 'acertei', 'errei'], somenteComImagem: false, incluirAnuladas: false,
+  situacao: ['nao_resolvi', 'acertei', 'errei'], somenteComImagem: false, incluirAnuladas: false, esconderTitulo: false,
 }
 
 export type Dim = 'assuntos' | 'instituicoes' | 'anos' | 'ufs' | 'finalidades' | 'bancas' | 'dificuldades' | 'avancados'
@@ -244,6 +248,7 @@ function matches(idx: QIndex, r: QRow, f: Filtro, status: StatusFn, skip: Dim | 
   if (skip !== 'avancados') {
     if (f.somenteComImagem && !r.img) return false
     if (!f.incluirAnuladas && r.anulada) return false
+    if (f.esconderTitulo && r.titulo) return false
     if (f.situacao.length < 3 && !f.situacao.includes(status(r.id))) return false
   }
   return true
@@ -278,7 +283,7 @@ export const DIFICULDADES: Record<number, string> = { 0: 'Sem classificação', 
 
 export function filtroVazio(f: Filtro) {
   return !f.assuntos.length && !f.instituicoes.length && !f.anos.length && !f.ufs.length && !f.finalidades.length &&
-    !f.bancas.length && !f.dificuldades.length && f.situacao.length === 3 && !f.somenteComImagem && !f.incluirAnuladas
+    !f.bancas.length && !f.dificuldades.length && f.situacao.length === 3 && !f.somenteComImagem && !f.incluirAnuladas && !f.esconderTitulo
 }
 
 /** Embaralha de forma determinística quando há semente (para listas reprodutíveis). */

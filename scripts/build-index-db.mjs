@@ -117,7 +117,13 @@ const t0 = Date.now()
 let provas, questoes
 try {
   provas = await tudo('provas', 'id,banca,instituicao,uf,ano,finalidade')
-  questoes = await tudo('questoes', 'id,prova_id,numero,taxonomia_codigo,tem_imagem,anulada')
+  try {
+    questoes = await tudo('questoes', 'id,prova_id,numero,taxonomia_codigo,tem_imagem,anulada,prova_de_titulo')
+  } catch (e) {
+    // sem a coluna prova_de_titulo (banco antigo): segue sem a marca de título
+    console.warn(`build-index-db: sem prova_de_titulo (${e.message.slice(0, 80)}); filtro de título fica vazio.`)
+    questoes = await tudo('questoes', 'id,prova_id,numero,taxonomia_codigo,tem_imagem,anulada')
+  }
 } catch (e) {
   console.warn(`build-index-db: Supabase não respondeu (${e.message}); índice só com os arquivos.`)
   process.exit(0)
@@ -195,7 +201,7 @@ for (const p of provas) {
   provasOut.push([p.id, d('inst', inst), p.ano || 0, d('fin', finalidade(p.finalidade)), d('uf', uf), d('banca', banca)])
 }
 
-// ── questões do banco: [prova, número, assunto, marcas(1 imagem, 2 anulada), id quando foge do padrão]
+// ── questões do banco: [prova, número, assunto, marcas(1 imagem, 2 anulada, 4 prova de título), id quando foge do padrão]
 const qdb = []
 let semProva = 0, semAssunto = 0, foraDoPadrao = 0
 for (const q of questoes) {
@@ -203,7 +209,7 @@ for (const q of questoes) {
   if (p == null) { semProva++; continue }
   let subj = q.taxonomia_codigo ? taxonomia.get(q.taxonomia_codigo) : undefined
   if (subj == null) { subj = outros; semAssunto++ }
-  const linha = [p, q.numero || 0, subj, (q.tem_imagem ? 1 : 0) | (q.anulada ? 2 : 0)]
+  const linha = [p, q.numero || 0, subj, (q.tem_imagem ? 1 : 0) | (q.anulada ? 2 : 0) | (q.prova_de_titulo ? 4 : 0)]
   if (q.id !== `${q.prova_id}-q${String(q.numero).padStart(3, '0')}`) { linha.push(q.id); foraDoPadrao++ }
   qdb.push(linha)
 }
@@ -220,4 +226,4 @@ const out = {
 fs.writeFileSync(ARQ, JSON.stringify(out))
 console.log(`build-index-db: ${qdb.length} questões do banco (${provasOut.length} provas) + ${linhasArquivo.length} dos arquivos; ` +
   `${aliases.length} oficiais dos arquivos trocadas pelas do banco; ${semAssunto} sem tema (em Outros); ${semProva} sem prova; ` +
-  `${foraDoPadrao} ids fora do padrão; ${(fs.statSync(ARQ).size / 1e6).toFixed(1)} MB; ${((Date.now() - t0) / 1000).toFixed(0)} s`)
+  `${foraDoPadrao} ids fora do padrão; ${questoes.filter(q => q.prova_de_titulo).length} de prova de título; ${(fs.statSync(ARQ).size / 1e6).toFixed(1)} MB; ${((Date.now() - t0) / 1000).toFixed(0)} s`)
