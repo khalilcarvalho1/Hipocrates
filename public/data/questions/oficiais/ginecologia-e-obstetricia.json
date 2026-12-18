@@ -26,7 +26,7 @@
    "source": "HMASP R1 Acesso Direto 2026",
    "taxonomia": {
     "especialidade": "Mastologia",
-    "tema": "Rastreamento e câncer de mama"
+    "tema": "Câncer de mama"
    },
    "prova": {
     "instituicao": "HMASP",
@@ -638,7 +638,7 @@
    "source": "IAMSPE R1 Acesso Direto 2026",
    "taxonomia": {
     "especialidade": "Oncologia Ginecológica",
-    "tema": "Rastreamento e câncer do colo uterino"
+    "tema": "Rastreamento e lesões precursoras do colo uterino"
    },
    "prova": {
     "instituicao": "IAMSPE",
