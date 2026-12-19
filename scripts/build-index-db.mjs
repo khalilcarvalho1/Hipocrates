@@ -219,6 +219,22 @@ for (const q of questoes) {
   qdb.push(linha)
 }
 
+// ── dificuldade real: pelo acerto dos alunos, só com 20 respostas ou mais (função hip_dificuldade, se existir)
+const qdif = []
+try {
+  const r = await fetch(`${URL_SB}/rest/v1/rpc/hip_dificuldade`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_minimo: 20 }) })
+  if (r.ok) {
+    const pos = new Map()
+    qdb.forEach((l, i) => pos.set(l[4] || `${provasOut[l[0]][0]}-q${String(l[1]).padStart(3, '0')}`, i))
+    for (const x of await r.json()) {
+      const i = pos.get(x.questao_id)
+      if (i == null || !x.total) continue
+      const a = x.acertos / x.total
+      qdif.push([i, a >= 0.7 ? 1 : a >= 0.4 ? 2 : 3])
+    }
+  } else console.log(`build-index-db: sem dificuldade real ainda (HTTP ${r.status})`)
+} catch (e) { console.log(`build-index-db: sem dificuldade real ainda (${e.message})`) }
+
 const out = {
   ...idx,
   geradoEm: new Date().toISOString(),
@@ -226,9 +242,10 @@ const out = {
   questoes: linhasArquivo,
   provas: provasOut,
   qdb,
+  qdif,
   aliases,
 }
 fs.writeFileSync(ARQ, JSON.stringify(out))
 console.log(`build-index-db: ${qdb.length} questões do banco (${provasOut.length} provas) + ${linhasArquivo.length} dos arquivos; ` +
   `${aliases.length} oficiais dos arquivos trocadas pelas do banco; ${semAssunto} sem tema (em Outros); ${semProva} sem prova; ` +
-  `${foraDoPadrao} ids fora do padrão; ${questoes.filter(q => q.prova_de_titulo).length} de prova de título; ${soNaProva} só na prova inteira; ${ocultas} ocultas; ${(fs.statSync(ARQ).size / 1e6).toFixed(1)} MB; ${((Date.now() - t0) / 1000).toFixed(0)} s`)
+  `${foraDoPadrao} ids fora do padrão; ${questoes.filter(q => q.prova_de_titulo).length} de prova de título; ${soNaProva} só na prova inteira; ${ocultas} ocultas; ${qdif.length} com dificuldade real; ${(fs.statSync(ARQ).size / 1e6).toFixed(1)} MB; ${((Date.now() - t0) / 1000).toFixed(0)} s`)
