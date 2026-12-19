@@ -103,7 +103,7 @@ function finalidade(f) {
   if (/^R1 Acesso Direto$/i.test(s) || /^Residência · Acesso direto$/i.test(s)) return 'R1 · Acesso direto'
   let area = areaCrua(s)
   if (area === null) return s
-  if (/caderno|constante/i.test(area)) return 'R+ · Área não informada'
+  if (/caderno|constante|n[ãa]o identificad|n[ãa]o informad/i.test(area)) return 'R+ · Área não informada'
   area = completar.get(area) || area
   if (/(^| )ou( |$)/i.test(area)) return 'R+ · Várias áreas'
   area = tirarFimSolto(area).area
@@ -117,12 +117,13 @@ const t0 = Date.now()
 let provas, questoes
 try {
   provas = await tudo('provas', 'id,banca,instituicao,uf,ano,finalidade')
-  try {
-    questoes = await tudo('questoes', 'id,prova_id,numero,taxonomia_codigo,tem_imagem,anulada,prova_de_titulo')
-  } catch (e) {
-    // sem a coluna prova_de_titulo (banco antigo): segue sem a marca de título
-    console.warn(`build-index-db: sem prova_de_titulo (${e.message.slice(0, 80)}); filtro de título fica vazio.`)
-    questoes = await tudo('questoes', 'id,prova_id,numero,taxonomia_codigo,tem_imagem,anulada')
+  // colunas mais novas primeiro; se o banco ainda não as tem, segue com as anteriores
+  const BASE = 'id,prova_id,numero,taxonomia_codigo,tem_imagem,anulada'
+  for (const extra of [',prova_de_titulo,so_na_prova,oculta', ',prova_de_titulo', '']) {
+    try { questoes = await tudo('questoes', BASE + extra); break } catch (e) {
+      if (!extra) throw e
+      console.warn(`build-index-db: sem as colunas ${extra.slice(1)} (${e.message.slice(0, 80)}); tentando sem elas.`)
+    }
   }
 } catch (e) {
   console.warn(`build-index-db: Supabase não respondeu (${e.message}); índice só com os arquivos.`)
@@ -201,15 +202,19 @@ for (const p of provas) {
   provasOut.push([p.id, d('inst', inst), p.ano || 0, d('fin', finalidade(p.finalidade)), d('uf', uf), d('banca', banca)])
 }
 
-// ── questões do banco: [prova, número, assunto, marcas(1 imagem, 2 anulada, 4 prova de título), id quando foge do padrão]
+// ── questões do banco: [prova, número, assunto, marcas(1 imagem, 2 anulada, 4 prova de título, 8 só na prova inteira), id quando foge do padrão]
+// (oculta = true fica fora do site; continua no Supabase)
 const qdb = []
 let semProva = 0, semAssunto = 0, foraDoPadrao = 0
+let ocultas = 0, soNaProva = 0
 for (const q of questoes) {
+  if (q.oculta) { ocultas++; continue }
+  if (q.so_na_prova) soNaProva++
   const p = provaIdx.get(q.prova_id)
   if (p == null) { semProva++; continue }
   let subj = q.taxonomia_codigo ? taxonomia.get(q.taxonomia_codigo) : undefined
   if (subj == null) { subj = outros; semAssunto++ }
-  const linha = [p, q.numero || 0, subj, (q.tem_imagem ? 1 : 0) | (q.anulada ? 2 : 0) | (q.prova_de_titulo ? 4 : 0)]
+  const linha = [p, q.numero || 0, subj, (q.tem_imagem ? 1 : 0) | (q.anulada ? 2 : 0) | (q.prova_de_titulo ? 4 : 0) | (q.so_na_prova ? 8 : 0)]
   if (q.id !== `${q.prova_id}-q${String(q.numero).padStart(3, '0')}`) { linha.push(q.id); foraDoPadrao++ }
   qdb.push(linha)
 }
@@ -226,4 +231,4 @@ const out = {
 fs.writeFileSync(ARQ, JSON.stringify(out))
 console.log(`build-index-db: ${qdb.length} questões do banco (${provasOut.length} provas) + ${linhasArquivo.length} dos arquivos; ` +
   `${aliases.length} oficiais dos arquivos trocadas pelas do banco; ${semAssunto} sem tema (em Outros); ${semProva} sem prova; ` +
-  `${foraDoPadrao} ids fora do padrão; ${questoes.filter(q => q.prova_de_titulo).length} de prova de título; ${(fs.statSync(ARQ).size / 1e6).toFixed(1)} MB; ${((Date.now() - t0) / 1000).toFixed(0)} s`)
+  `${foraDoPadrao} ids fora do padrão; ${questoes.filter(q => q.prova_de_titulo).length} de prova de título; ${soNaProva} só na prova inteira; ${ocultas} ocultas; ${(fs.statSync(ARQ).size / 1e6).toFixed(1)} MB; ${((Date.now() - t0) / 1000).toFixed(0)} s`)

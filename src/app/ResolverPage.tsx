@@ -38,6 +38,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
     if (modo === 'lista') return lista?.questoes.filter(id => idx.byId.has(id)) || []
     if (modo === 'caderno') return errosParaRevisar(data).map(i => i.q).filter(id => idx.byId.has(id))
     let rows = aplicarFiltro(idx, data.filtro, status)
+    if (prefs.ordem === 'padrao') rows = rows.slice().sort((a, b) => a.subj - b.subj || b.ano - a.ano || a.prova - b.prova || a.num - b.num)
     if (prefs.ordem === 'recentes') rows = rows.slice().sort((a, b) => b.ano - a.ano)
     if (prefs.ordem === 'antigas') rows = rows.slice().sort((a, b) => (a.ano || 9999) - (b.ano || 9999))
     if (prefs.ordem === 'aleatoria') rows = embaralhar(rows, seed)
