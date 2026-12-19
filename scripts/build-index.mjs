@@ -201,6 +201,7 @@ const DIF = { facil: 1, 'fácil': 1, media: 2, 'média': 2, medio: 2, dificil: 3
 const rows = []
 const qDir = path.join(DATA, 'questions')
 let unknownThemes = new Set()
+let semAlternativas = 0
 for (const area of fs.readdirSync(qDir).sort()) {
   const areaDir = path.join(qDir, area)
   if (!fs.statSync(areaDir).isDirectory()) continue
@@ -211,6 +212,8 @@ for (const area of fs.readdirSync(qDir).sort()) {
     if (!qs.length) continue
     const fileI = d('file', `${area}/${file.replace(/\.json$/, '')}`)
     for (const q of qs) {
+      // questão de resposta curta (UNICAMP, SUS-BA etc.) veio com uma alternativa só: fica fora do banco
+      if ((q.alternatives || []).filter(x => (x.text || '').trim()).length < 2) { semAlternativas++; continue }
       const info = themeInfo.get(q.theme)
       if (!info && !q.taxonomia) unknownThemes.add(q.theme)
       let sIdx, src
@@ -270,6 +273,6 @@ const out = {
   questoes: rows,
 }
 fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify(out))
-console.log(`index.json: ${rows.length} questões, ${subjects.length} assuntos, ${dict.inst.length} instituições, ${fcFiles.length} arquivos de flashcards`)
+console.log(`index.json: ${rows.length} questões (${semAlternativas} de resposta curta fora), ${subjects.length} assuntos, ${dict.inst.length} instituições, ${fcFiles.length} arquivos de flashcards`)
 if (semMapa.size) console.log('Temas da LAMMI sem linha em mapa-temas-lammi.csv (ficaram só na especialidade):', [...semMapa].join('; '))
 if (unknownThemes.size) console.log('Temas sem correspondência na hierarquia:', [...unknownThemes].slice(0, 30).join(', '), unknownThemes.size > 30 ? '…' : '')
