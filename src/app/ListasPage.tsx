@@ -6,6 +6,7 @@ import { usePageTitle } from '@/ui/Shell'
 import { Lista, UserData, useStore } from '@/lib/store'
 import { QIndex, QRow } from '@/lib/qindex'
 import { CriarDrawer } from './CriarDrawer'
+import { PdfDrawer } from './PdfDrawer'
 import { nomeUF, norm } from './BancoPage'
 
 export function statsLista(d: UserData, l: Lista) {
@@ -45,6 +46,7 @@ function Minhas({ idx }: { idx: QIndex }) {
   const navigate = useNavigate()
   const toast = useToast()
   const [busca, setBusca] = useState('')
+  const [pdfLista, setPdfLista] = useState<Lista | null>(null)
   const [modal, setModal] = useState<null | { t: 'pasta'; id?: string } | { t: 'editar'; l: Lista } | { t: 'excluir'; l: Lista } | { t: 'excluirPasta'; id: string } | { t: 'simDe'; l: Lista }>(null)
 
   const caminho = useMemo(() => {
@@ -143,6 +145,7 @@ function Minhas({ idx }: { idx: QIndex }) {
                       <button onClick={() => { c(); duplicar(l, 'respondidas') }}><Icon name="copy" size={15} />Só as respondidas</button>
                       <div className="sep" />
                       <button onClick={() => { c(); setModal({ t: 'editar', l }) }}><Icon name="edit" size={15} />Renomear ou mover</button>
+                      <button onClick={() => { c(); setPdfLista(l) }}><Icon name="download" size={15} />Baixar PDF</button>
                       <button className="danger" onClick={() => { c(); setModal({ t: 'excluir', l }) }}><Icon name="trash" size={15} />Excluir</button>
                     </>)}
                   </Dropdown>
@@ -172,6 +175,7 @@ function Minhas({ idx }: { idx: QIndex }) {
         </Modal>
       )}
       {modal?.t === 'simDe' && <CriarDrawer idx={idx} ids={modal.l.questoes} tipoInicial="simulado" nomeInicial={`Simulado · ${modal.l.nome}`.slice(0, 100)} onClose={() => setModal(null)} />}
+      {pdfLista && <PdfDrawer idx={idx} ids={pdfLista.questoes.filter(id => idx.byId.has(id))} nome={pdfLista.nome} onClose={() => setPdfLista(null)} />}
     </>
   )
 }

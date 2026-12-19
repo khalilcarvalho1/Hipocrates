@@ -43,11 +43,16 @@ const P: Record<string, string> = {
   text: 'M4 7V5h16v2M9 19h6M12 5v14',
   image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  note: 'M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4',
+  chart: 'M4 20h16M7 16v-5M12 16V7M17 16v-8',
+  cloud: 'M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z',
 }
 
-export function Icon({ name, size = 20, stroke = 1.9, style }: { name: keyof typeof P | string; size?: number; stroke?: number; style?: React.CSSProperties }) {
+export function Icon({ name, size = 20, stroke = 1.9, style, cheio }: { name: keyof typeof P | string; size?: number; stroke?: number; style?: React.CSSProperties; cheio?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke}
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={cheio ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={stroke}
       strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
       <path d={P[name] || P.info} />
     </svg>

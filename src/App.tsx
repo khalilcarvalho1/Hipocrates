@@ -11,6 +11,9 @@ import { ListasPage } from '@/app/ListasPage'
 import { SimuladoPage } from '@/app/SimuladoPage'
 import { CadernoPage } from '@/app/CadernoPage'
 import { FlashcardsPage } from '@/app/FlashcardsPage'
+import { FavoritasPage } from '@/app/FavoritasPage'
+import { ProvaAlvoPage } from '@/app/ProvaAlvoPage'
+import { AvisosPage } from '@/app/AvisosPage'
 const DesempenhoPage = lazy(() => import('@/app/DesempenhoPage').then(m => ({ default: m.DesempenhoPage })))
 const RankingPage = lazy(() => import('@/app/RankingPage'))
 import { AuthCallbackPage, CadastroPage, EsqueciSenhaPage, LoginPage, NovaSenhaPage } from '@/app/AuthPages'
@@ -51,6 +54,11 @@ export default function App() {
                 <Route path="/caderno-de-erros" element={<CadernoPage />} />
                 <Route path="/caderno-de-erros/revisar" element={<ResolverPage key="caderno" modo="caderno" />} />
                 <Route path="/flashcards" element={<FlashcardsPage />} />
+                <Route path="/favoritas" element={<FavoritasPage />} />
+                <Route path="/favoritas/resolver" element={<ResolverPage key="favoritas" modo="favoritas" />} />
+                <Route path="/favoritas/anotadas" element={<ResolverPage key="anotadas" modo="anotadas" />} />
+                <Route path="/prova-alvo" element={<ProvaAlvoPage />} />
+                <Route path="/avisos" element={<AvisosPage />} />
                 <Route path="/ranking" element={<Suspense fallback={<div className="page"><Loading /></div>}><RankingPage /></Suspense>} />
                 <Route path="/desempenho" element={<Suspense fallback={<div className="page"><Loading /></div>}><DesempenhoPage /></Suspense>} />
                 <Route path="/banco" element={<Navigate to="/questoes" replace />} />
@@ -69,5 +77,7 @@ export default function App() {
 function ResolverWrap() {
   const [sp] = useSearchParams()
   const ids = sp.get('ids')
+  const busca = sp.get('busca')
+  if (busca) return <ResolverPage key={`busca-${busca}`} modo="busca" />
   return ids ? <ResolverPage key={`ids-${ids.slice(0, 40)}`} modo="ids" /> : <ResolverPage key="filtro" modo="filtro" />
 }

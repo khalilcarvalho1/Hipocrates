@@ -5,8 +5,9 @@
 // (ou "convidado" sem login). A migração em supabase/migrations/ descreve as
 // tabelas equivalentes para sincronizar com o Supabase numa próxima etapa.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from 'react'
-import { FILTRO_VAZIO, Filtro, Situacao } from './qindex'
+import { FILTRO_VAZIO, Filtro, Situacao, StatusFn } from './qindex'
 import { SRSCard, SRSQuality, calculateSM2, initSRSCard } from '@/hooks/useSRS'
+import { marcar, mesclar } from './syncCore'
 
 export type Origem = 'banco' | 'lista' | 'simulado' | 'caderno'
 export interface Tentativa { q: string; alt: string; ok: boolean; em: string; origem: Origem; ref?: string }
@@ -65,7 +66,12 @@ export interface Flashcard {
   origemQ?: string
   criadoEm: string
 }
-export interface Prefs { porPagina: number; fonte: number; metaDiaria: number; ordem: 'padrao' | 'recentes' | 'antigas' | 'aleatoria' }
+export interface Prefs {
+  porPagina: number; fonte: number; metaDiaria: number; ordem: 'padrao' | 'recentes' | 'antigas' | 'aleatoria'
+  /** instituições das provas que o aluno vai fazer (pelo nome, que não muda de posição) */
+  provasAlvo: string[]
+}
+export interface Anotacao { texto: string; em: string }
 
 export interface UserData {
   versao: 1
@@ -80,20 +86,26 @@ export interface UserData {
   riscadas: Record<string, string[]>
   /** tipos de erro criados pelo aluno */
   motivosProprios: MotivoProprio[]
+  /** questões marcadas com estrela: id -> quando */
+  favoritas: Record<string, string>
+  /** anotação do aluno em qualquer questão */
+  anotacoes: Record<string, Anotacao>
   prefs: Prefs
   filtro: Filtro
   /** horário da última resposta já enviada ao Supabase (ranking) */
   enviadoAte?: string
   /** versão da árvore de assuntos em que o filtro foi salvo (os assuntos são guardados por posição) */
   arvoreFiltro?: string
+  /** hora da última mudança de cada item, para juntar os dados de aparelhos diferentes (lib/sync.ts) */
+  marcas?: Record<string, string>
 }
 
 // troque quando a árvore de assuntos mudar, para não reaproveitar posições antigas no filtro salvo
-export const ARVORE_ASSUNTOS = 'taxonomia-561'
+export const ARVORE_ASSUNTOS = 'taxonomia-570'
 
 const VAZIO: UserData = {
   versao: 1, tentativas: [], pastas: [], listas: [], simulados: {}, caderno: {}, flashcards: [], srs: {}, revisoesFc: [],
-  riscadas: {}, motivosProprios: [], prefs: { porPagina: 5, fonte: 1, metaDiaria: 30, ordem: 'padrao' }, filtro: FILTRO_VAZIO, arvoreFiltro: ARVORE_ASSUNTOS,
+  riscadas: {}, motivosProprios: [], favoritas: {}, anotacoes: {}, prefs: { porPagina: 5, fonte: 1, metaDiaria: 30, ordem: 'padrao', provasAlvo: [] }, filtro: FILTRO_VAZIO, arvoreFiltro: ARVORE_ASSUNTOS,
 }
 
 // Revisão do caderno de erros: volta em 1, 3, 7 e 15 dias; sai depois de 2 acertos seguidos.
@@ -124,11 +136,13 @@ interface Ctx {
   data: UserData
   /** última tentativa de cada questão */
   ultima: Map<string, Tentativa>
-  status: (id: string) => Situacao
+  status: StatusFn
   responder: (q: string, alt: string, ok: boolean, origem: Origem, ref?: string) => void
   setFiltro: (f: Filtro | ((f: Filtro) => Filtro)) => void
   setPrefs: (p: Partial<Prefs>) => void
   riscar: (q: string, alt: string) => void
+  alternarFavorita: (q: string) => void
+  anotar: (q: string, texto: string) => void
   criarLista: (l: Omit<Lista, 'id' | 'criadaEm'>) => Lista
   editarLista: (id: string, p: Partial<Lista>) => void
   excluirLista: (id: string) => void
@@ -152,6 +166,8 @@ interface Ctx {
   marcarEnviado: (ate: string) => void
   /** troca ids antigos de questão pelos atuais em tudo que o aluno guardou */
   trocarIds: (aliases: Map<string, string>) => void
+  /** junta os dados que vieram da conta (sem marcar como mudança deste aparelho) */
+  mesclarRemoto: (remoto: Partial<UserData>, tentativas: Tentativa[]) => void
 }
 
 /** Troca ids antigos (ex.: "of-..." das provas oficiais em arquivo) pelos ids do banco. Devolve o mesmo objeto se nada mudou. */
@@ -161,7 +177,7 @@ export function trocarIdsDados(d: UserData, aliases: Map<string, string>): UserD
   const tem = (id: string) => aliases.has(id)
   const usa = d.tentativas.some(t => tem(t.q)) || Object.keys(d.caderno).some(tem) || Object.keys(d.riscadas).some(tem) ||
     d.listas.some(l => l.questoes.some(tem)) || Object.values(d.simulados).some(s => Object.keys(s.respostas).some(tem)) ||
-    d.flashcards.some(f => f.origemQ && tem(f.origemQ))
+    d.flashcards.some(f => f.origemQ && tem(f.origemQ)) || Object.keys(d.favoritas || {}).some(tem) || Object.keys(d.anotacoes || {}).some(tem)
   if (!usa) return d
   const chaves = <T,>(o: Record<string, T>, f?: (v: T) => T) => Object.fromEntries(Object.entries(o).map(([k, v]) => [n(k), f ? f(v) : v]))
   return {
@@ -169,6 +185,8 @@ export function trocarIdsDados(d: UserData, aliases: Map<string, string>): UserD
     tentativas: d.tentativas.map(t => (tem(t.q) ? { ...t, q: n(t.q) } : t)),
     caderno: chaves(d.caderno, it => (tem(it.q) ? { ...it, q: n(it.q) } : it)),
     riscadas: chaves(d.riscadas),
+    favoritas: chaves(d.favoritas || {}),
+    anotacoes: chaves(d.anotacoes || {}),
     listas: d.listas.map(l => (l.questoes.some(tem) ? { ...l, questoes: l.questoes.map(n) } : l)),
     simulados: Object.fromEntries(Object.entries(d.simulados).map(([k, s]) => [k, { ...s, respostas: chaves(s.respostas) }])),
     flashcards: d.flashcards.map(f => (f.origemQ && tem(f.origemQ) ? { ...f, origemQ: n(f.origemQ) } : f)),
@@ -198,12 +216,17 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
     return m
   }, [data.tentativas])
 
-  const status = useCallback((id: string): Situacao => {
-    const t = ultima.get(id)
-    return !t ? 'nao_resolvi' : t.ok ? 'acertei' : 'errei'
-  }, [ultima])
+  const status = useMemo<StatusFn>(() => {
+    const fn = ((id: string): Situacao => {
+      const t = ultima.get(id)
+      return !t ? 'nao_resolvi' : t.ok ? 'acertei' : 'errei'
+    }) as StatusFn
+    fn.fav = (id: string) => !!data.favoritas[id]
+    fn.anotada = (id: string) => !!data.anotacoes[id]
+    return fn
+  }, [ultima, data.favoritas, data.anotacoes])
 
-  const up = useCallback((fn: (d: UserData) => UserData) => setData(d => fn(d)), [])
+  const up = useCallback((fn: (d: UserData) => UserData) => setData(d => marcar(d, fn(d))), [])
 
   const responder: Ctx['responder'] = useCallback((q, alt, ok, origem, ref) => up(d => {
     const agora = new Date().toISOString()
@@ -234,6 +257,17 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
       const cur = d.riscadas[q] || []
       const nxt = cur.includes(alt) ? cur.filter(a => a !== alt) : [...cur, alt]
       return { ...d, riscadas: { ...d.riscadas, [q]: nxt } }
+    }),
+    alternarFavorita: q => up(d => {
+      const f = { ...d.favoritas }
+      if (f[q]) delete f[q]; else f[q] = new Date().toISOString()
+      return { ...d, favoritas: f }
+    }),
+    anotar: (q, texto) => up(d => {
+      const a = { ...d.anotacoes }
+      const t = texto.trim().slice(0, 4000)
+      if (t) a[q] = { texto: t, em: new Date().toISOString() }; else delete a[q]
+      return { ...d, anotacoes: a }
     }),
     criarLista: l => {
       const nova: Lista = { ...l, id: uid(), criadaEm: new Date().toISOString() }
@@ -307,7 +341,8 @@ export function StoreProvider({ userId, children }: { userId: string | null; chi
     }),
     apagarHistorico: () => up(d => ({ ...d, tentativas: [], caderno: {}, simulados: {}, riscadas: {} })),
     marcarEnviado: ate => up(d => (d.enviadoAte && d.enviadoAte >= ate ? d : { ...d, enviadoAte: ate })),
-    trocarIds: aliases => up(d => trocarIdsDados(d, aliases)),
+    trocarIds: aliases => setData(d => trocarIdsDados(d, aliases)),
+    mesclarRemoto: (remoto, tentativas) => setData(d => mesclar(d, remoto, tentativas)),
   }
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>

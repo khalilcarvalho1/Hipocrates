@@ -8,6 +8,7 @@ import { LinhaNav, Tela } from '@/ui/Tela'
 import { Tentativa, dataLocal, diasDeEstudo, sequencia, useStore } from '@/lib/store'
 import { FILTRO_VAZIO, QIndex } from '@/lib/qindex'
 import { CriarDrawer } from './CriarDrawer'
+import { instsAlvo } from '@/lib/treino'
 
 const PERIODOS = [
   { id: 7, label: '7 dias' }, { id: 30, label: '30 dias' }, { id: 90, label: '90 dias' }, { id: 0, label: 'Tudo' },
@@ -48,7 +49,8 @@ function Painel({ idx }: { idx: QIndex }) {
   const erradasIds = ult.filter(t => !t.ok).map(t => t.q)
 
   const areas = useMemo(() => porArea(idx, ts), [ts, idx])
-  const quadrante = useMemo(() => incidencia(idx, ts), [ts, idx])
+  const alvo = useMemo(() => instsAlvo(idx, data.prefs.provasAlvo || []), [idx, data.prefs.provasAlvo])
+  const quadrante = useMemo(() => incidencia(idx, ts, alvo), [ts, idx, alvo])
   const proximos = quadrante.slice().sort((a, b) => (a.acerto - a.incidencia * 4) - (b.acerto - b.incidencia * 4)).filter(x => x.acerto < 75).slice(0, 3)
 
   const treinar = (esp: string) => {
@@ -91,7 +93,8 @@ function Painel({ idx }: { idx: QIndex }) {
       <div className="card navlist mb-16">
         <LinhaNav icon="desempenho" title="Evolução diária" sub="Acerto ou volume dia a dia, por grande área" onClick={() => setVer('diaria')} />
         <LinhaNav icon="listas" title="Questões respondidas" sub={melhor ? `Melhor área: ${melhor.ga} (${pct(melhor.c, melhor.n)}%)` : 'Acerto por grande área e especialidade'} onClick={() => setVer('areas')} />
-        <LinhaNav icon="target" title="Frequência e desempenho" sub="O que mais cai no banco cruzado com o seu acerto" onClick={() => setVer('frequencia')} />
+        <LinhaNav icon="target" title="Frequência e desempenho" sub={alvo.length ? 'O que mais cai nas suas provas-alvo cruzado com o seu acerto' : 'O que mais cai no banco cruzado com o seu acerto'} onClick={() => setVer('frequencia')} />
+        <LinhaNav icon="flag" title="Prova-alvo" sub={alvo.length ? (data.prefs.provasAlvo || []).slice(0, 3).join(', ') : 'Escolha as provas que você vai fazer'} onClick={() => navigate('/prova-alvo')} />
         <LinhaNav icon="flame" title="Dias de estudo" sub="Mapa das últimas 17 semanas" onClick={() => setVer('dias')} />
         <LinhaNav icon="star" title="Ranking" sub="Sua posição na semana, no mês, no ano e no geral" onClick={() => navigate('/ranking')} />
       </div>
@@ -99,17 +102,17 @@ function Painel({ idx }: { idx: QIndex }) {
       {proximos.length > 0 && (
         <div className="card card-pad mb-16" style={{ borderColor: 'rgba(201,162,75,.45)' }}>
           <h3 className="h2 mb-8" style={{ fontSize: 17 }}>Próximo passo</h3>
-          <p className="muted small mb-16">Muito cobradas no banco e com o seu acerto mais baixo.</p>
+          <p className="muted small mb-16">{alvo.length ? 'Muito cobradas nas suas provas-alvo e com o seu acerto mais baixo.' : 'Muito cobradas no banco e com o seu acerto mais baixo.'}</p>
           {proximos.map(p => (
             <div key={p.esp} className="row between" style={{ padding: '10px 0', borderTop: '1px solid var(--border-soft)' }}>
-              <div style={{ minWidth: 0 }}><b>{p.esp}</b><div className="muted small">{p.acerto}% de acerto em {p.n} respostas · {String(p.incidencia).replace('.', ',')}% do banco</div></div>
+              <div style={{ minWidth: 0 }}><b>{p.esp}</b><div className="muted small">{p.acerto}% de acerto em {p.n} respostas · {String(p.incidencia).replace('.', ',')}% {alvo.length ? 'das provas-alvo' : 'do banco'}</div></div>
               <button className="btn btn-primary btn-sm" onClick={() => treinar(p.esp)}>Treinar</button>
             </div>
           ))}
         </div>
       )}
 
-      <div style={{ textAlign: 'center' }}><button className="link small" style={{ color: 'var(--muted)' }} onClick={() => setApagar(true)}>Apagar histórico deste aparelho</button></div>
+      <div style={{ textAlign: 'center' }}><button className="link small" style={{ color: 'var(--muted)' }} onClick={() => setApagar(true)}>Apagar histórico</button></div>
 
       {ver === 'diaria' && <EvolucaoDiaria idx={idx} onClose={() => setVer(null)} />}
       {ver === 'areas' && <PorArea areas={areas} onClose={() => setVer(null)} treinar={treinar} />}
@@ -121,7 +124,7 @@ function Painel({ idx }: { idx: QIndex }) {
           <button className="btn btn-ghost" onClick={() => setApagar(false)}>Cancelar</button>
           <button className="btn btn-danger" onClick={() => { apagarHistorico(); setApagar(false); toast('Histórico apagado') }}>Apagar</button>
         </>}>
-          <p>Isso apaga suas respostas, o caderno de erros e os resultados dos simulados neste aparelho. Listas e flashcards ficam. Não dá para desfazer.</p>
+          <p>Isso apaga suas respostas, o caderno de erros e os resultados dos simulados neste aparelho e nos outros em que você entra com a sua conta. Listas e flashcards ficam, e o ranking continua contando as respostas antigas. Não dá para desfazer.</p>
         </Modal>
       )}
       {simErradas && <CriarDrawer idx={idx} ids={erradasIds} tipoInicial="simulado" nomeInicial="Simulado de revisão" onClose={() => setSimErradas(false)} />}
@@ -144,13 +147,15 @@ function porArea(idx: QIndex, ts: Tentativa[]): Area[] {
 }
 
 type Ponto = { esp: string; incidencia: number; acerto: number; n: number }
-function incidencia(idx: QIndex, ts: Tentativa[]): Ponto[] {
+function incidencia(idx: QIndex, ts: Tentativa[], alvo: number[] = []): Ponto[] {
   const noBanco = new Map<string, number>()
-  for (const r of idx.rows) { const e = idx.areaOf(r).esp; noBanco.set(e, (noBanco.get(e) || 0) + 1) }
+  const set = new Set(alvo)
+  const base = set.size ? idx.rows.filter(r => set.has(r.inst) && !r.titulo) : idx.rows
+  for (const r of base) { const e = idx.areaOf(r).esp; noBanco.set(e, (noBanco.get(e) || 0) + 1) }
   const meu = new Map<string, { c: number; n: number }>()
   for (const t of ts) { const r = idx.byId.get(t.q); if (!r) continue; const e = idx.areaOf(r).esp; const x = meu.get(e) || { c: 0, n: 0 }; x.n++; if (t.ok) x.c++; meu.set(e, x) }
   return [...meu.entries()].filter(([, v]) => v.n >= 3).map(([esp, v]) => ({
-    esp, incidencia: +((100 * (noBanco.get(esp) || 0)) / idx.rows.length).toFixed(1), acerto: pct(v.c, v.n), n: v.n,
+    esp, incidencia: +((100 * (noBanco.get(esp) || 0)) / Math.max(1, base.length)).toFixed(1), acerto: pct(v.c, v.n), n: v.n,
   }))
 }
 

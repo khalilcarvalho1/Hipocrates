@@ -3,6 +3,8 @@ import { Icon } from '@/ui/Icon'
 import { Drawer, Modal, dataHora, fmt, useToast } from '@/ui/kit'
 import { Flashcard, useStore } from '@/lib/store'
 import { MAX_QUESTOES } from './CriarDrawer'
+import { useAuthContext } from '@/contexts/AuthContext'
+import { TIPOS_AVISO, enviarAviso } from '@/lib/extras'
 
 /** Adicionar uma ou mais questões a uma lista existente ou a uma nova. */
 export function AddListaDrawer({ ids, onClose }: { ids: string[]; onClose: () => void }) {
@@ -113,6 +115,49 @@ export function HistoricoModal({ q, onClose }: { q: string; onClose: () => void 
           </tbody>
         </table>
       )}
+    </Modal>
+  )
+}
+
+/** Avisar um erro na questão: vira uma fila para revisar. */
+export function AvisoModal({ q, onClose }: { q: string; onClose: () => void }) {
+  const { user } = useAuthContext()
+  const toast = useToast()
+  const [tipo, setTipo] = useState('')
+  const [texto, setTexto] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  const [erro, setErro] = useState<string | null>(null)
+  const enviar = async () => {
+    if (!user || !tipo) return
+    setEnviando(true); setErro(null)
+    const e = await enviarAviso(user.id, q, tipo, texto)
+    setEnviando(false)
+    if (e) { setErro(e); return }
+    toast('Aviso enviado. Obrigado!')
+    onClose()
+  }
+  return (
+    <Modal title="Avisar erro nesta questão" onClose={onClose}
+      footer={user ? <button className="btn btn-primary" disabled={!tipo || enviando} onClick={enviar}>{enviando ? 'Enviando…' : 'Enviar aviso'}</button> : undefined}>
+      {!user ? (
+        <p className="muted">Entre na sua conta para avisar um erro. Assim dá para saber quem viu o problema e responder depois.</p>
+      ) : (<>
+        <p className="muted small mb-16">Questão {q}. O aviso vai para a revisão do banco.</p>
+        <div className="field">
+          <span>O que está errado?</span>
+          {TIPOS_AVISO.map(t => (
+            <label key={t.id} className="opt" style={{ cursor: 'pointer' }}>
+              <input type="radio" name="tipo-aviso" checked={tipo === t.id} onChange={() => setTipo(t.id)} />
+              <span>{t.label}</span>
+            </label>
+          ))}
+        </div>
+        <div className="field">
+          <span>Detalhes (opcional)</span>
+          <textarea className="input" rows={3} maxLength={1000} value={texto} onChange={e => setTexto(e.target.value)} placeholder="Ex.: o gabarito oficial definitivo é B" />
+        </div>
+        {erro && <div className="alert alert-err">{erro}</div>}
+      </>)}
     </Modal>
   )
 }
