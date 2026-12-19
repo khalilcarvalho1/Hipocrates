@@ -4,7 +4,7 @@ import { Icon } from '@/ui/Icon'
 import { Dropdown, Empty, Loading, Modal, dataCurta, fmt, pct, useIndex, useToast } from '@/ui/kit'
 import { usePageTitle } from '@/ui/Shell'
 import { Lista, UserData, useStore } from '@/lib/store'
-import { QIndex } from '@/lib/qindex'
+import { QIndex, QRow } from '@/lib/qindex'
 import { CriarDrawer } from './CriarDrawer'
 import { nomeUF, norm } from './BancoPage'
 
@@ -219,7 +219,23 @@ export function nomeFinalidade(nome: string) {
   return nome
 }
 
-interface ProvaAno { ano: number; ids: string[] }
+interface ProvaAno { chave: string; ano: number; caderno: string; ids: string[] }
+/** Nome legível do caderno a partir do id da prova (sem números, ano, instituição e marcas). */
+const MARCAS = new Set(['pr', 'pos', 'prelo', 'r', 'r1', 'tipo', 'prova', 'caderno', 'de', 'da', 'do', 'e', 'em', 'a', 'o'])
+const ACENTOS: Record<string, string> = {
+  clinica: 'clínica', medica: 'médica', area: 'área', atuacao: 'atuação', pre: 'pré', pediatrica: 'pediátrica', obstetricia: 'obstetrícia',
+  oncologica: 'oncológica', ginecologica: 'ginecológica', cardiologica: 'cardiológica', toracica: 'torácica', plastica: 'plástica',
+  urgencia: 'urgência', emergencia: 'emergência', familia: 'família', saude: 'saúde', imagem: 'imagem', anestesiologia: 'anestesiologia',
+}
+function nomeCaderno(id: string, inst: string, ano: number) {
+  const chaveInst = new Set(inst.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))
+  const partes = id.toLowerCase().split('-').filter(w => w && !/^\d+$/.test(w) && w !== String(ano) && !/^[0-9a-f]{6,}$/.test(w) && !/\d{6,}/.test(w) && !chaveInst.has(w))
+  while (partes.length && MARCAS.has(partes[0])) partes.shift()
+  while (partes.length && MARCAS.has(partes[partes.length - 1])) partes.pop()
+  const s = partes.map(w => ACENTOS[w] || w).join(' ').trim()
+  return s ? s[0].toUpperCase() + s.slice(1) : 'Caderno'
+}
+
 interface ProvaInst { inst: number; uf: number; anos: ProvaAno[]; total: number }
 interface ProvaFin { fin: number; insts: ProvaInst[]; provas: number; total: number }
 
@@ -240,20 +256,25 @@ function Provas({ idx }: { idx: QIndex }) {
   }
 
   const arvore = useMemo(() => {
-    const porFin = new Map<number, Map<number, { uf: Map<number, number>; anos: Map<number, string[]> }>>()
-    for (const r of idx.rows) {
+    // cada caderno do banco é uma prova; as questões de arquivo ficam juntas por ano
+    const porFin = new Map<number, Map<number, { uf: Map<number, number>; anos: Map<string, QRow[]> }>>()
+    for (const r of idx.todas) {
       if (idx.instituicoes[r.inst] === 'Sem instituição' || !r.ano) continue
       if (!porFin.has(r.fin)) porFin.set(r.fin, new Map())
       const insts = porFin.get(r.fin)!
       if (!insts.has(r.inst)) insts.set(r.inst, { uf: new Map(), anos: new Map() })
       const it = insts.get(r.inst)!
       it.uf.set(r.uf, (it.uf.get(r.uf) || 0) + 1)
-      if (!it.anos.has(r.ano)) it.anos.set(r.ano, [])
-      it.anos.get(r.ano)!.push(r.id)
+      const k = r.prova >= 0 ? `p${r.prova}` : `a${r.ano}`
+      if (!it.anos.has(k)) it.anos.set(k, [])
+      it.anos.get(k)!.push(r)
     }
     const fins: ProvaFin[] = [...porFin.entries()].map(([fin, insts]) => {
       const lista: ProvaInst[] = [...insts.entries()].map(([inst, v]) => {
-        const anos = [...v.anos.entries()].map(([ano, ids]) => ({ ano, ids })).sort((a, b) => b.ano - a.ano)
+        const anos = [...v.anos.entries()].map(([chave, rs]) => ({
+          chave, ano: rs[0].ano, caderno: rs[0].prova >= 0 ? nomeCaderno(idx.provas[rs[0].prova], idx.instituicoes[inst], rs[0].ano) : '',
+          ids: rs.slice().sort((a, b) => a.num - b.num).map(r => r.id),
+        })).sort((a, b) => b.ano - a.ano || a.caderno.localeCompare(b.caderno))
         const ufMais = [...v.uf.entries()].sort((a, b) => b[1] - a[1])[0][0]
         return { inst, uf: ufMais, anos, total: anos.reduce((s, a) => s + a.ids.length, 0) }
       }).sort((a, b) => idx.instituicoes[a.inst].localeCompare(idx.instituicoes[b.inst]))
@@ -357,12 +378,13 @@ function Provas({ idx }: { idx: QIndex }) {
       <div className="grid" style={{ gap: 10 }}>
         {instAtual.anos.map(a => {
           const f = feitas(a.ids)
-          const nome = `${nInst(instAtual.inst)} ${a.ano} · ${nomeFinalidade(idx.finalidades[finAtual.fin])}`
+          const varios = instAtual.anos.filter(x => x.ano === a.ano).length > 1
+          const nome = `${nInst(instAtual.inst)} ${a.ano} · ${nomeFinalidade(idx.finalidades[finAtual.fin])}${varios && a.caderno ? ` · ${a.caderno}` : ''}`
           return (
-            <div key={a.ano} className="card prova-ano">
+            <div key={a.chave} className="card prova-ano">
               <span className="lcard-ico"><Icon name="book" size={20} /></span>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <b>{a.ano}</b>
+                <b>{a.ano}</b>{varios && a.caderno && <span className="muted"> · {a.caderno}</span>}
                 <div className="muted small">{a.ids.length} {a.ids.length === 1 ? 'questão' : 'questões'}{f ? ` · ${pct(f, a.ids.length)}% feitas` : ''}</div>
               </div>
               <div className="row" style={{ gap: 6 }}>

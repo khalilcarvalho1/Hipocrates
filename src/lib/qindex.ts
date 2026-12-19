@@ -23,6 +23,10 @@ export interface QRow {
   anulada: boolean
   /** questão de prova de título de especialista (não de residência) */
   titulo: boolean
+  /** número da questão na prova (0 nas questões de arquivo) */
+  num: number
+  /** repetida de outra prova: aparece só na prova inteira, não conta no banco */
+  soProva: boolean
 }
 
 export interface Subject {
@@ -36,7 +40,10 @@ export interface Subject {
 }
 
 export interface QIndex {
+  /** questões do banco (sem as que aparecem só na prova inteira) */
   rows: QRow[]
+  /** todas, inclusive as que aparecem só na prova inteira */
+  todas: QRow[]
   byId: Map<string, QRow>
   subjects: Subject[]
   roots: number[]
@@ -91,9 +98,9 @@ function build(raw: any): QIndex {
   nomesInst.forEach((n, i) => { const k = chaveInst(n); if (!primeiraInst.has(k)) primeiraInst.set(k, i) })
   const instCanon = nomesInst.map(n => primeiraInst.get(chaveInst(n))!)
   const rows: QRow[] = raw.questoes.map((q: any[]) => ({
-    id: q[0], file: q[1], prova: -1, subj: q[2], inst: instCanon[q[3]] ?? q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10], titulo: false,
+    id: q[0], file: q[1], prova: -1, subj: q[2], inst: instCanon[q[3]] ?? q[3], ano: q[4], fin: q[5], uf: q[6], banca: q[7], dif: q[8], img: !!q[9], anulada: !!q[10], titulo: false, num: 0, soProva: false,
   }))
-  // questões do Supabase: [prova, número, assunto, marcas (1 imagem, 2 anulada, 4 prova de título), id quando foge do padrão]
+  // questões do Supabase: [prova, número, assunto, marcas (1 imagem, 2 anulada, 4 prova de título, 8 só na prova inteira), id quando foge do padrão]
   const provasRaw: any[][] = raw.provas || []
   const provas = provasRaw.map(p => p[0] as string)
   for (const q of (raw.qdb || []) as any[][]) {
@@ -101,10 +108,12 @@ function build(raw: any): QIndex {
     if (!p) continue
     rows.push({
       id: q[4] || `${p[0]}-q${String(q[1]).padStart(3, '0')}`, file: -1, prova: q[0], subj: q[2],
-      inst: instCanon[p[1]] ?? p[1], ano: p[2], fin: p[3], uf: p[4], banca: p[5], dif: 0, img: !!(q[3] & 1), anulada: !!(q[3] & 2), titulo: !!(q[3] & 4),
+      inst: instCanon[p[1]] ?? p[1], ano: p[2], fin: p[3], uf: p[4], banca: p[5], dif: 0, img: !!(q[3] & 1), anulada: !!(q[3] & 2), titulo: !!(q[3] & 4), num: q[1] || 0, soProva: !!(q[3] & 8),
     })
   }
-  const byId = new Map(rows.map(r => [r.id, r]))
+  const todas = rows
+  const byId = new Map(todas.map(r => [r.id, r]))
+  const banco = todas.filter(r => !r.soProva)
   const aliases = new Map<string, string>((raw.aliases || []) as [string, string][])
   for (const [velho, novo] of aliases) { const r = byId.get(novo); if (r && !byId.has(velho)) byId.set(velho, r) }
   const roots = subjects.filter(s => s.parent < 0).map(s => s.i)
@@ -116,7 +125,7 @@ function build(raw: any): QIndex {
     return { ga: subjects[gaI].label, esp: subjects[espI].label, gaI, espI }
   }
   return {
-    rows, byId, subjects, roots,
+    rows: banco, todas, byId, subjects, roots,
     instituicoes: nomesInst, instRepetida: instCanon.map((c, i) => c !== i), finalidades: raw.finalidades, ufs: raw.ufs, bancas: raw.bancas,
     arquivos: raw.arquivos, provas, aliases, flashcardFiles: raw.flashcards || [], areaOf,
   }

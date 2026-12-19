@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-r
 import { AuthProvider, useAuthContext } from '@/contexts/AuthContext'
 import { StoreProvider } from '@/lib/store'
 import { ToastProvider, Empty, Loading } from '@/ui/kit'
-import { Shell } from '@/ui/Shell'
+import { Shell, usePageTitle } from '@/ui/Shell'
 import { InicioPage } from '@/app/InicioPage'
 import { BancoPage } from '@/app/BancoPage'
 import { ResolverPage } from '@/app/ResolverPage'
@@ -14,6 +14,11 @@ import { FlashcardsPage } from '@/app/FlashcardsPage'
 const DesempenhoPage = lazy(() => import('@/app/DesempenhoPage').then(m => ({ default: m.DesempenhoPage })))
 const RankingPage = lazy(() => import('@/app/RankingPage'))
 import { AuthCallbackPage, CadastroPage, EsqueciSenhaPage, LoginPage, NovaSenhaPage } from '@/app/AuthPages'
+
+function NaoEncontrada() {
+  usePageTitle('Página não encontrada')
+  return <div className="page"><Empty title="Página não encontrada" text="O endereço pode ter mudado." /></div>
+}
 
 function StoreDoUsuario({ children }: { children: ReactNode }) {
   const { user } = useAuthContext()
@@ -51,7 +56,7 @@ export default function App() {
                 <Route path="/banco" element={<Navigate to="/questoes" replace />} />
                 <Route path="/dashboard" element={<Navigate to="/desempenho" replace />} />
                 <Route path="/revisao-erros" element={<Navigate to="/caderno-de-erros" replace />} />
-                <Route path="*" element={<div className="page"><Empty title="Página não encontrada" text="O endereço pode ter mudado." /></div>} />
+                <Route path="*" element={<NaoEncontrada />} />
               </Route>
             </Routes>
           </ToastProvider>
