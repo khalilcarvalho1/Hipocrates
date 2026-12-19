@@ -59,6 +59,8 @@ export interface QIndex {
   /** id antigo -> id atual (questões oficiais que saíram dos arquivos e vieram do banco) */
   aliases: Map<string, string>
   flashcardFiles: { f: string; n: number; esp: string }[]
+  /** quantas questões do banco têm dificuldade (o filtro só aparece quando a maioria tem) */
+  comDificuldade: number
   /** rótulo das grandes áreas e especialidades de uma questão */
   areaOf: (r: QRow) => { ga: string; esp: string; gaI: number; espI: number }
 }
@@ -103,14 +105,19 @@ function build(raw: any): QIndex {
   // questões do Supabase: [prova, número, assunto, marcas (1 imagem, 2 anulada, 4 prova de título, 8 só na prova inteira), id quando foge do padrão]
   const provasRaw: any[][] = raw.provas || []
   const provas = provasRaw.map(p => p[0] as string)
+  const posDb: (QRow | undefined)[] = []
   for (const q of (raw.qdb || []) as any[][]) {
     const p = provasRaw[q[0]]
-    if (!p) continue
+    if (!p) { posDb.push(undefined); continue }
+    posDb.push(undefined)
     rows.push({
       id: q[4] || `${p[0]}-q${String(q[1]).padStart(3, '0')}`, file: -1, prova: q[0], subj: q[2],
       inst: instCanon[p[1]] ?? p[1], ano: p[2], fin: p[3], uf: p[4], banca: p[5], dif: 0, img: !!(q[3] & 1), anulada: !!(q[3] & 2), titulo: !!(q[3] & 4), num: q[1] || 0, soProva: !!(q[3] & 8),
     })
+    posDb[posDb.length - 1] = rows[rows.length - 1]
   }
+  // dificuldade pelo acerto real dos alunos: [posição em qdb, 1 fácil | 2 média | 3 difícil]
+  for (const [i, dif] of (raw.qdif || []) as [number, number][]) { const r = posDb[i]; if (r) r.dif = dif }
   const todas = rows
   const byId = new Map(todas.map(r => [r.id, r]))
   const banco = todas.filter(r => !r.soProva)
@@ -125,7 +132,7 @@ function build(raw: any): QIndex {
     return { ga: subjects[gaI].label, esp: subjects[espI].label, gaI, espI }
   }
   return {
-    rows: banco, todas, byId, subjects, roots,
+    rows: banco, todas, byId, subjects, roots, comDificuldade: banco.filter(r => r.dif > 0).length,
     instituicoes: nomesInst, instRepetida: instCanon.map((c, i) => c !== i), finalidades: raw.finalidades, ufs: raw.ufs, bancas: raw.bancas,
     arquivos: raw.arquivos, provas, aliases, flashcardFiles: raw.flashcards || [], areaOf,
   }
@@ -232,16 +239,21 @@ export interface Filtro {
   incluirAnuladas: boolean
   /** esconde as questões de provas de título de especialista */
   esconderTitulo: boolean
+  /** só as questões marcadas com estrela */
+  somenteFavoritas: boolean
+  /** só as questões em que o aluno escreveu uma anotação */
+  somenteAnotadas: boolean
 }
 
 export const FILTRO_VAZIO: Filtro = {
   assuntos: [], instituicoes: [], anos: [], ufs: [], finalidades: [], bancas: [], dificuldades: [],
   situacao: ['nao_resolvi', 'acertei', 'errei'], somenteComImagem: false, incluirAnuladas: false, esconderTitulo: false,
+  somenteFavoritas: false, somenteAnotadas: false,
 }
 
 export type Dim = 'assuntos' | 'instituicoes' | 'anos' | 'ufs' | 'finalidades' | 'bancas' | 'dificuldades' | 'avancados'
 
-export type StatusFn = (id: string) => Situacao
+export type StatusFn = ((id: string) => Situacao) & { fav?: (id: string) => boolean; anotada?: (id: string) => boolean }
 
 function matches(idx: QIndex, r: QRow, f: Filtro, status: StatusFn, skip: Dim | null, assuntoSet: Set<number> | null) {
   if (skip !== 'assuntos' && assuntoSet && assuntoSet.size) {
@@ -258,6 +270,8 @@ function matches(idx: QIndex, r: QRow, f: Filtro, status: StatusFn, skip: Dim | 
     if (f.somenteComImagem && !r.img) return false
     if (!f.incluirAnuladas && r.anulada) return false
     if (f.esconderTitulo && r.titulo) return false
+    if (f.somenteFavoritas && !status.fav?.(r.id)) return false
+    if (f.somenteAnotadas && !status.anotada?.(r.id)) return false
     if (f.situacao.length < 3 && !f.situacao.includes(status(r.id))) return false
   }
   return true
@@ -292,7 +306,8 @@ export const DIFICULDADES: Record<number, string> = { 0: 'Sem classificação', 
 
 export function filtroVazio(f: Filtro) {
   return !f.assuntos.length && !f.instituicoes.length && !f.anos.length && !f.ufs.length && !f.finalidades.length &&
-    !f.bancas.length && !f.dificuldades.length && f.situacao.length === 3 && !f.somenteComImagem && !f.incluirAnuladas && !f.esconderTitulo
+    !f.bancas.length && !f.dificuldades.length && f.situacao.length === 3 && !f.somenteComImagem && !f.incluirAnuladas && !f.esconderTitulo &&
+    !f.somenteFavoritas && !f.somenteAnotadas
 }
 
 /** Embaralha de forma determinística quando há semente (para listas reprodutíveis). */

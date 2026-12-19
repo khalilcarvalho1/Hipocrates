@@ -75,7 +75,7 @@ function Filtros({ idx }: { idx: QIndex }) {
           </div>
 
           <div className="card navlist" aria-label="Filtros">
-            {FILTROS.map(x => {
+            {FILTROS.filter(x => x.id !== 'dificuldades' || idx.comDificuldade >= idx.rows.length * 0.2 || f.dificuldades.length > 0).map(x => {
               const r = resumo[x.id]
               return (
                 <LinhaNav
@@ -278,14 +278,16 @@ function arvoreRegioes(idx: QIndex, f: Filtro, set: (p: Partial<Filtro>) => void
 }
 
 // ── Filtros avançados ───────────────────────────────────────────────────────
-const avancadoMudou = (f: Filtro) => f.situacao.length < 3 || f.somenteComImagem || f.incluirAnuladas || f.esconderTitulo
+const avancadoMudou = (f: Filtro) => f.situacao.length < 3 || f.somenteComImagem || f.incluirAnuladas || f.esconderTitulo || f.somenteFavoritas || f.somenteAnotadas
 function textoAvancado(f: Filtro) {
-  if (!avancadoMudou(f)) return 'Situação, imagem, anuladas e provas de título'
+  if (!avancadoMudou(f)) return 'Situação, imagem, favoritas, anuladas e provas de título'
   const p: string[] = []
   if (f.situacao.length < 3) p.push(SITUACOES.filter(s => f.situacao.includes(s.id)).map(s => s.label).join(' e '))
   if (f.somenteComImagem) p.push('só com imagem')
   if (f.incluirAnuladas) p.push('com anuladas')
   if (f.esconderTitulo) p.push('sem provas de título')
+  if (f.somenteFavoritas) p.push('só favoritas')
+  if (f.somenteAnotadas) p.push('só com anotação')
   return p.join(' · ')
 }
 
@@ -295,7 +297,7 @@ function Avancados({ f, set, total, onClose }: { f: Filtro; set: (p: Partial<Fil
     if (has && f.situacao.length === 1) return
     set({ situacao: has ? f.situacao.filter(x => x !== s) : [...f.situacao, s] })
   }
-  const limpar = () => set({ situacao: FILTRO_VAZIO.situacao, somenteComImagem: false, incluirAnuladas: false, esconderTitulo: false })
+  const limpar = () => set({ situacao: FILTRO_VAZIO.situacao, somenteComImagem: false, incluirAnuladas: false, esconderTitulo: false, somenteFavoritas: false, somenteAnotadas: false })
   return (
     <Tela
       title="Filtros avançados" onBack={onClose}
@@ -314,6 +316,11 @@ function Avancados({ f, set, total, onClose }: { f: Filtro; set: (p: Partial<Fil
         <div className="adv-line"><span>Somente questões com imagem</span><Toggle on={f.somenteComImagem} onChange={v => set({ somenteComImagem: v })} /></div>
         <div className="adv-line"><span>Esconder questões de provas de título de especialista</span><Toggle on={f.esconderTitulo} onChange={v => set({ esconderTitulo: v })} label="Esconder provas de título" /></div>
         <p className="muted small">Ligue se você estuda para a residência: as questões de título continuam nos temas, mas saem da sua seleção.</p>
+      </div>
+      <div className="adv-group">
+        <h4>Suas marcações</h4>
+        <div className="adv-line"><span>Só as questões favoritas</span><Toggle on={f.somenteFavoritas} onChange={v => set({ somenteFavoritas: v })} label="Só favoritas" /></div>
+        <div className="adv-line"><span>Só as questões com anotação sua</span><Toggle on={f.somenteAnotadas} onChange={v => set({ somenteAnotadas: v })} label="Só com anotação" /></div>
       </div>
       <div className="adv-group">
         <h4>Vigência</h4>

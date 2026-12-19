@@ -5,22 +5,52 @@ import { Empty, Loading, Modal, fmt, useIndex } from '@/ui/kit'
 import { usePageTitle } from '@/ui/Shell'
 import { Origem, errosParaRevisar, useStore } from '@/lib/store'
 import { QIndex, Question, aplicarFiltro, embaralhar, getQuestions } from '@/lib/qindex'
+import { buscarNosEnunciados } from '@/lib/extras'
+import { PdfDrawer } from './PdfDrawer'
 import { EstadoQ, QuestionCard } from './QuestionCard'
 import { AddListaDrawer } from './modais'
 import { Sheet } from '@/ui/Tela'
 import { statsLista } from './ListasPage'
 import { BarraQuestao, useCelular, useModoQuestao } from '@/ui/Foco'
 
-type Modo = 'filtro' | 'ids' | 'lista' | 'caderno'
+type Modo = 'filtro' | 'ids' | 'lista' | 'caderno' | 'favoritas' | 'anotadas' | 'busca'
 
 export function ResolverPage({ modo }: { modo: Modo }) {
   const { idx, erro } = useIndex()
   if (erro) return <div className="page"><Empty title="Não consegui carregar o banco" text={erro} /></div>
   if (!idx) return <div className="page"><Loading /></div>
+  if (modo === 'busca') return <Busca idx={idx} />
   return <Resolver idx={idx} modo={modo} />
 }
 
-function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
+/** Busca por palavra nos enunciados (no Supabase) e abre o resultado como uma lista. */
+function Busca({ idx }: { idx: QIndex }) {
+  const [sp] = useSearchParams()
+  const termo = (sp.get('busca') || '').trim()
+  const { status, data } = useStore()
+  const [res, setRes] = useState<{ ids: string[]; erro?: string } | null>(null)
+  useEffect(() => {
+    let vivo = true
+    setRes(null)
+    buscarNosEnunciados(termo).then(r => vivo && setRes(r))
+    return () => { vivo = false }
+  }, [termo])
+  usePageTitle(`Busca: ${termo}`, 'Questões com a palavra no enunciado ou nas alternativas')
+  if (!res) return <div className="page"><Loading text="Buscando nos enunciados…" /></div>
+  // respeita os filtros avançados de vigência e de provas de título
+  const ids = res.ids.filter(id => {
+    const r = idx.byId.get(id)
+    if (!r || r.soProva) return false
+    if (!data.filtro.incluirAnuladas && r.anulada) return false
+    if (data.filtro.esconderTitulo && r.titulo) return false
+    return true
+  })
+  void status
+  if (res.erro || !ids.length) return <div className="page"><Empty title={res.erro ? 'A busca não funcionou' : `Nada encontrado para “${termo}”`} text={res.erro || 'Tente outra palavra ou a forma sem acento.'} action={<Link className="btn btn-primary" to="/questoes">Voltar ao banco</Link>} /></div>
+  return <Resolver key={`busca-${termo}`} idx={idx} modo="busca" idsFixos={ids} termo={termo} />
+}
+
+function Resolver({ idx, modo, idsFixos, termo }: { idx: QIndex; modo: Modo; idsFixos?: string[]; termo?: string }) {
   const { data, status, setPrefs, editarLista, responder, ultima } = useStore()
   const { id: listaId } = useParams()
   const [sp] = useSearchParams()
@@ -28,8 +58,8 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
   const lista = modo === 'lista' ? data.listas.find(l => l.id === listaId) : undefined
   const prefs = data.prefs
 
-  const titulo = modo === 'lista' ? (lista?.nome || 'Lista') : modo === 'caderno' ? 'Revisão do caderno de erros' : 'Resolver questões'
-  usePageTitle(titulo, modo === 'filtro' ? 'Questões do seu filtro' : modo === 'lista' ? 'Lista de questões' : modo === 'caderno' ? 'Questões que voltaram para revisão hoje' : undefined)
+  const titulo = modo === 'lista' ? (lista?.nome || 'Lista') : modo === 'caderno' ? 'Revisão do caderno de erros' : modo === 'favoritas' ? 'Questões favoritas' : modo === 'anotadas' ? 'Questões com anotação' : modo === 'busca' ? `Busca: ${termo}` : 'Resolver questões'
+  usePageTitle(titulo, modo === 'filtro' ? 'Questões do seu filtro' : modo === 'lista' ? 'Lista de questões' : modo === 'caderno' ? 'Questões que voltaram para revisão hoje' : modo === 'busca' ? `${idsFixos?.length || 0} questões com “${termo}”` : undefined)
 
   // a lista de IDs é congelada ao abrir a página, para não mudar enquanto você responde
   const [seed] = useState(() => Math.floor(Math.random() * 1e9))
@@ -37,6 +67,9 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
     if (modo === 'ids') return (sp.get('ids') || '').split(',').map(s => s.trim()).filter(id => idx.byId.has(id))
     if (modo === 'lista') return lista?.questoes.filter(id => idx.byId.has(id)) || []
     if (modo === 'caderno') return errosParaRevisar(data).map(i => i.q).filter(id => idx.byId.has(id))
+    if (idsFixos) return idsFixos
+    if (modo === 'favoritas') return Object.entries(data.favoritas || {}).sort((a, b) => b[1].localeCompare(a[1])).map(([q]) => q).filter(id => idx.byId.has(id))
+    if (modo === 'anotadas') return Object.entries(data.anotacoes || {}).sort((a, b) => b[1].em.localeCompare(a[1].em)).map(([q]) => q).filter(id => idx.byId.has(id))
     let rows = aplicarFiltro(idx, data.filtro, status)
     if (prefs.ordem === 'padrao') rows = rows.slice().sort((a, b) => a.subj - b.subj || b.ano - a.ano || a.prova - b.prova || a.num - b.num)
     if (prefs.ordem === 'recentes') rows = rows.slice().sort((a, b) => b.ano - a.ano)
@@ -72,6 +105,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
   const [atalhos, setAtalhos] = useState(false)
   const [addTodas, setAddTodas] = useState(false)
   const [mapa, setMapa] = useState(false)
+  const [pdf, setPdf] = useState(false)
   const topo = useRef<HTMLDivElement>(null)
 
   const irPara = (p: number) => {
@@ -80,7 +114,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
     if (celular) document.querySelector('.main')?.scrollTo(0, 0)
     else topo.current?.scrollIntoView({ behavior: 'smooth' })
   }
-  const voltar = () => navigate(modo === 'lista' ? '/listas' : modo === 'caderno' ? '/caderno-de-erros' : '/questoes')
+  const voltar = () => navigate(modo === 'lista' ? '/listas' : modo === 'caderno' ? '/caderno-de-erros' : modo === 'favoritas' || modo === 'anotadas' ? '/favoritas' : '/questoes')
   const fonteMenos = () => setPrefs({ fonte: Math.max(0.85, +(prefs.fonte - 0.1).toFixed(2)) })
   const fonteMais = () => setPrefs({ fonte: Math.min(1.5, +(prefs.fonte + 0.1).toFixed(2)) })
   const origem: Origem = modo === 'lista' ? 'lista' : modo === 'caderno' ? 'caderno' : 'banco'
@@ -136,7 +170,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
       ) : (<>
       <div className="row between wrap">
         <button className="link row" style={{ gap: 6 }} onClick={voltar}>
-          <Icon name="chevronL" size={16} />{modo === 'lista' ? 'Minhas listas' : modo === 'caderno' ? 'Caderno de erros' : 'Voltar ao filtro'}
+          <Icon name="chevronL" size={16} />{modo === 'lista' ? 'Minhas listas' : modo === 'caderno' ? 'Caderno de erros' : modo === 'favoritas' || modo === 'anotadas' ? 'Favoritas e anotações' : 'Voltar ao filtro'}
         </button>
         <div className="row wrap small" style={{ gap: 8 }}>
           <span className="pill">{fmt(ids.length)} questões</span>
@@ -172,6 +206,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
         <button className="icon-btn" title="Aumentar letra" onClick={fonteMais}><span style={{ fontWeight: 800, fontSize: 15 }}>A+</span></button>
         <button className="icon-btn hide-m" title="Atalhos de teclado" onClick={() => setAtalhos(true)}><Icon name="keyboard" size={18} /></button>
         <div style={{ flex: 1 }} />
+        <button className="btn btn-ghost btn-sm" onClick={() => setPdf(true)}><Icon name="download" size={15} />Baixar PDF</button>
         <button className="btn btn-ghost btn-sm" onClick={() => setAddTodas(true)}><Icon name="plus" size={15} />Página na lista</button>
       </div>
       </>)}
@@ -227,6 +262,10 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
                 </select>
               </label>
             )}
+            <div className="row mb-16" style={{ gap: 8, padding: '0 10px' }}>
+              <button className="btn btn-outline btn-sm" onClick={() => { setMapa(false); setPdf(true) }}><Icon name="download" size={15} />Baixar PDF</button>
+              <button className="btn btn-ghost btn-sm" onClick={() => { setMapa(false); setAddTodas(true) }}><Icon name="plus" size={15} />Questão na lista</button>
+            </div>
             <div className="qmapa-leg small muted"><span className="qm ok" /> certa <span className="qm err" /> errada <span className="qm" /> sem resposta</div>
             <div className="qmapa">
               {ids.map((qid, i) => {
@@ -265,6 +304,7 @@ function Resolver({ idx, modo }: { idx: QIndex; modo: Modo }) {
         </Modal>
       )}
       {addTodas && <AddListaDrawer ids={doPag} onClose={() => setAddTodas(false)} />}
+      {pdf && <PdfDrawer idx={idx} ids={ids} nome={titulo} onClose={() => setPdf(false)} />}
     </div>
   )
 }

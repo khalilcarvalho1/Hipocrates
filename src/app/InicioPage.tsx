@@ -1,4 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { useToast } from '@/ui/kit'
+import { montarTreino } from '@/lib/treino'
 import { useMemo } from 'react'
 import { Icon } from '@/ui/Icon'
 import { SELO, Stepper, fmt, nomeDoAluno, pct, useIndex } from '@/ui/kit'
@@ -10,7 +12,8 @@ import { statsLista } from './ListasPage'
 
 export function InicioPage() {
   usePageTitle('Início')
-  const { data, setPrefs } = useStore()
+  const { data, setPrefs, criarLista } = useStore()
+  const toast = useToast()
   const { idx } = useIndex()
   const { user, profile } = useAuthContext()
   const base = useBaseFlashcards()
@@ -26,6 +29,18 @@ export function InicioPage() {
   const recentes = data.listas.slice(0, 4)
   const certasTotal = data.tentativas.filter(t => t.ok).length
 
+  // treino do dia: reabre o de hoje se já existe, senão monta um novo
+  const nomeTreino = `Treino do dia · ${new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`
+  const treinoHoje = data.listas.find(l => l.nome === nomeTreino)
+  const abrirTreino = () => {
+    if (treinoHoje) { navigate(`/listas/${treinoHoje.id}`); return }
+    if (!idx) return
+    const t = montarTreino(idx, data)
+    if (!t.ids.length) { toast('Não achei questões novas para o treino'); return }
+    const l = criarLista({ nome: nomeTreino, pasta: null, questoes: t.ids, tipo: 'lista' })
+    navigate(`/listas/${l.id}`)
+  }
+
   const emAndamento = useMemo(() => data.listas.find(l => {
     const s = statsLista(data, l)
     return s.status.startsWith('Em')
@@ -37,7 +52,7 @@ export function InicioPage() {
         <div>
           <div className="eyebrow" style={{ color: '#e6c57d' }}>{new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
           <h1 className="mt-8">{nome ? `Olá, ${nome}` : 'Bem-vindo ao Hipócrates'}</h1>
-          <p>{idx ? `${fmt(idx.rows.length)} questões para você treinar para a residência.` : 'Seu banco de questões para a residência.'}</p>
+          <p>{idx ? `${fmt(idx.todas.length)} questões para você treinar para a residência.` : 'Seu banco de questões para a residência.'}</p>
           <div className="row wrap mt-16">
             <button className="btn btn-primary btn-lg" onClick={() => navigate('/questoes')}><Icon name="questoes" size={18} />Resolver questões</button>
             {emAndamento && <button className="btn btn-outline" onClick={() => navigate(emAndamento.tipo === 'simulado' ? `/simulados/${emAndamento.id}` : `/listas/${emAndamento.id}`)}><Icon name="play" size={16} />Continuar “{emAndamento.nome.slice(0, 28)}”</button>}
@@ -45,6 +60,15 @@ export function InicioPage() {
         </div>
         <img src={SELO} alt="" />
       </section>
+
+      <button className="evo-cta mb-24" onClick={abrirTreino} disabled={!idx}>
+        <span className="evo-cta-ico"><Icon name="bolt" size={22} /></span>
+        <span style={{ flex: 1, textAlign: 'left' }}>
+          <b>{treinoHoje ? 'Continuar o treino do dia' : 'Treino do dia'}</b>
+          <small>{treinoHoje ? `${treinoHoje.questoes.length} questões montadas hoje` : `${meta} questões: erros que voltaram hoje, seus temas mais fracos e o que mais cai${(data.prefs.provasAlvo || []).length ? ' nas suas provas-alvo' : ''}`}</small>
+        </span>
+        <Icon name="arrowR" size={20} />
+      </button>
 
       <div className="grid mb-24" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
         <div className="card card-pad">
@@ -75,6 +99,8 @@ export function InicioPage() {
         <Link className="card" to="/questoes"><span className="ico"><Icon name="filter" size={20} /></span><b>Filtrar questões</b><span>Por assunto, instituição, ano e região</span></Link>
         <Link className="card" to="/listas?aba=provas"><span className="ico"><Icon name="book" size={20} /></span><b>Provas na íntegra</b><span>Resolva uma prova inteira</span></Link>
         <Link className="card" to="/listas"><span className="ico"><Icon name="simulado" size={20} /></span><b>Listas e simulados</b><span>{data.listas.length ? `${data.listas.length} criados por você` : 'Crie a partir do filtro'}</span></Link>
+        <Link className="card" to="/prova-alvo"><span className="ico"><Icon name="target" size={20} /></span><b>Prova-alvo</b><span>{(data.prefs.provasAlvo || []).length ? (data.prefs.provasAlvo || []).slice(0, 3).join(', ') : 'O que mais cai na prova que você vai fazer'}</span></Link>
+        <Link className="card" to="/favoritas"><span className="ico"><Icon name="star" size={20} /></span><b>Favoritas e anotações</b><span>{Object.keys(data.favoritas || {}).length} favoritas · {Object.keys(data.anotacoes || {}).length} anotadas</span></Link>
         <Link className="card" to="/desempenho"><span className="ico"><Icon name="desempenho" size={20} /></span><b>Meu desempenho</b><span>{data.tentativas.length ? `${pct(certasTotal, data.tentativas.length)}% de acerto geral` : 'Acerto por área e evolução'}</span></Link>
       </div>
 

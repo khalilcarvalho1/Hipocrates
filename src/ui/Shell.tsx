@@ -9,6 +9,7 @@ import { FILTRO_VAZIO } from '@/lib/qindex'
 import { useBaseFlashcards } from '@/lib/flashcards'
 import { useViewportVisivel } from './Foco'
 import { useEnviarRespostas } from '@/lib/ranking'
+import { useEstadoSync, useSincronizar } from '@/lib/sync'
 
 // ── Título da página na barra superior ──────────────────────────────────────
 type T = { title: string; sub?: string }
@@ -42,6 +43,8 @@ export function Shell() {
   const { tema, alternar } = useTema()
   useViewportVisivel()
   useEnviarRespostas()
+  useSincronizar()
+  const sync = useEstadoSync()
   const { user, profile, signOut } = useAuthContext()
   const { data } = useStore()
   const base = useBaseFlashcards()
@@ -90,6 +93,7 @@ export function Shell() {
                 {close => (
                   <>
                     <div className="label">{nome}</div>
+                    <div className="label sync-pill"><Icon name="cloud" size={13} />{sync.estado === 'ok' ? 'Dados salvos na conta' : sync.estado === 'sincronizando' ? 'Sincronizando…' : sync.estado === 'sem-tabela' ? 'Sincronização ainda desligada' : sync.estado === 'erro' ? 'Não consegui sincronizar' : 'Só neste aparelho'}</div>
                     <button onClick={() => { close(); navigate('/desempenho') }}><Icon name="desempenho" size={16} />Meu desempenho</button>
                     <div className="sep" />
                     <button className="danger" onClick={() => { close(); signOut() }}><Icon name="logout" size={16} />Sair</button>
@@ -200,14 +204,19 @@ function BuscaGlobal() {
       <span className="ico"><Icon name="search" size={17} /></span>
       <input
         type="search" enterKeyHint="search"
-        value={q} placeholder="Buscar assunto, lista ou ID da questão"
+        value={q} placeholder="Buscar palavra, assunto, lista ou ID"
         onChange={e => { setQ(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)}
+        onKeyDown={e => { if (e.key === 'Enter' && q.trim().length >= 3 && !res?.questao) { const t = q.trim(); fechar(); navigate(`/questoes/resolver?busca=${encodeURIComponent(t)}`) } }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         autoFocus={aberta}
       />
       {aberta && q && <button type="button" className="search-limpar" onMouseDown={e => { e.preventDefault(); setQ('') }} aria-label="Limpar"><Icon name="x" size={16} /></button>}
       {open && res && (
         <div className="search-results">
+          {q.trim().length >= 3 && (<>
+            <div className="grp">Nos enunciados</div>
+            <button onMouseDown={() => ir(() => navigate(`/questoes/resolver?busca=${encodeURIComponent(q.trim())}`))}>Buscar “{q.trim()}” dentro das questões</button>
+          </>)}
           {res.questao && (<>
             <div className="grp">Questão</div>
             <button onMouseDown={() => ir(() => navigate(`/questoes/resolver?ids=${encodeURIComponent(res.questao!.id)}`))}>Abrir {res.questao.id}</button>
@@ -224,7 +233,7 @@ function BuscaGlobal() {
             <div className="grp">Minhas listas</div>
             {res.listas.map(l => <button key={l.id} onMouseDown={() => ir(() => navigate(l.tipo === 'simulado' ? `/simulados/${l.id}` : `/listas/${l.id}`))}>{l.nome} <span>· {l.questoes.length} questões</span></button>)}
           </>)}
-          {!res.questao && !res.assuntos.length && !res.listas.length && <div className="grp" style={{ textTransform: 'none', letterSpacing: 0 }}>Nada encontrado para “{q}”.</div>}
+          {q.trim().length < 3 && !res.questao && !res.assuntos.length && !res.listas.length && <div className="grp" style={{ textTransform: 'none', letterSpacing: 0 }}>Nada encontrado para “{q}”.</div>}
         </div>
       )}
     </div>

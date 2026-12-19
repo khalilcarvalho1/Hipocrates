@@ -22,6 +22,7 @@ export function useEnviarRespostas() {
   // respostas e listas antigas guardadas com o id da prova oficial em arquivo passam para o id do banco
   useEffect(() => { if (idx?.aliases.size) trocarIds(idx.aliases) }, [idx, data.tentativas, data.listas, data.caderno]) // eslint-disable-line react-hooks/exhaustive-deps
   const parado = useRef(false) // se o banco ainda não tem a tabela, para de tentar nesta sessão
+  const comRef = useRef<boolean | null>(null) // hip_tentativas já tem a coluna ref (lista ou simulado de origem)?
   const enviando = useRef(false)
 
   useEffect(() => {
@@ -32,6 +33,7 @@ export function useEnviarRespostas() {
       if (enviando.current) return
       enviando.current = true
       try {
+        if (comRef.current === null) { const t = await supabase.from('hip_tentativas').select('ref').limit(1); comRef.current = !t.error }
         for (let i = 0; i < pendentes.length; i += 500) {
           const lote = pendentes.slice(i, i + 500)
           const linhas = lote.map(x => {
@@ -39,6 +41,7 @@ export function useEnviarRespostas() {
             return {
               user_id: user.id, questao_id: idx.aliases.get(x.q) ?? x.q, alternativa: x.alt, correta: x.ok, origem: x.origem,
               respondida_em: x.em, grande_area: r ? idx.areaOf(r).ga : null,
+              ...(comRef.current ? { ref: x.ref ?? null } : {}),
             }
           })
           const { error } = await supabase.from('hip_tentativas').upsert(linhas, { onConflict: 'user_id,questao_id,respondida_em', ignoreDuplicates: true })
